@@ -5,13 +5,13 @@
 | Name                         |    Stmts |     Miss |   Branch |   BrPart |      Cover |   Missing |
 |----------------------------- | -------: | -------: | -------: | -------: | ---------: | --------: |
 | LightWave2D/execution.py     |       71 |        3 |       26 |        3 |     93.81% |76, 109, 113 |
-| LightWave2D/experiment.py    |      140 |        8 |       12 |        1 |     94.08% |69, 137, 151, 158, 165, 307-310 |
+| LightWave2D/experiment.py    |      139 |        5 |       12 |        1 |     96.03% |68, 331, 443, 499, 554 |
 | LightWave2D/helper.py        |       19 |        6 |        6 |        3 |     64.00% |37-45, 53-\>56, 57 |
 | LightWave2D/monitors.py      |       67 |        8 |       28 |        9 |     82.11% |11, 13, 18, 21, 25-\>27, 59, 83, 109, 139, 147-\>149 |
-| LightWave2D/result.py        |       42 |        1 |        4 |        1 |     95.65% |        92 |
+| LightWave2D/result.py        |       59 |        1 |        6 |        1 |     96.92% |       180 |
 | LightWave2D/utils.py         |       29 |        2 |       10 |        1 |     92.31% |     52-53 |
-| LightWave2D/visualization.py |       78 |        7 |       22 |        7 |     86.00% |29-\>33, 73, 141, 143, 145, 209-210, 250 |
-| **TOTAL**                    |  **457** |   **35** |  **108** |   **25** | **89.38%** |           |
+| LightWave2D/visualization.py |      108 |        7 |       42 |        8 |     90.00% |30-\>34, 107, 110, 117, 194, 196, 198, 303 |
+| **TOTAL**                    |  **503** |   **32** |  **130** |   **26** | **90.84%** |           |
 
 1 file skipped due to complete coverage.
 
