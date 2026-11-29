@@ -4,14 +4,17 @@
 
 | Name                         |    Stmts |     Miss |   Branch |   BrPart |      Cover |   Missing |
 |----------------------------- | -------: | -------: | -------: | -------: | ---------: | --------: |
-| LightWave2D/execution.py     |       71 |        3 |       26 |        3 |     93.81% |76, 109, 113 |
-| LightWave2D/experiment.py    |      139 |        5 |       12 |        1 |     96.03% |68, 331, 443, 499, 554 |
+| LightWave2D/execution.py     |       93 |        3 |       40 |        3 |     95.49% |80, 125, 129 |
+| LightWave2D/experiment.py    |      158 |        7 |       12 |        1 |     95.29% |72, 356-359, 480-483, 542-545 |
+| LightWave2D/field\_maps.py   |       55 |       10 |       18 |        7 |     76.71% |22-33, 79, 83, 94, 95-\>97, 116, 124, 126 |
+| LightWave2D/guided\_modes.py |       76 |       13 |       28 |       11 |     76.92% |47, 49, 52, 55, 59-63, 79, 88, 95, 101, 111, 121, 135 |
 | LightWave2D/helper.py        |       19 |        6 |        6 |        3 |     64.00% |37-45, 53-\>56, 57 |
+| LightWave2D/materials.py     |       27 |        3 |       14 |        4 |     82.93% |23, 43, 48, 49-\>51 |
 | LightWave2D/monitors.py      |       67 |        8 |       28 |        9 |     82.11% |11, 13, 18, 21, 25-\>27, 59, 83, 109, 139, 147-\>149 |
-| LightWave2D/result.py        |       59 |        1 |        6 |        1 |     96.92% |       180 |
+| LightWave2D/result.py        |       73 |        5 |        6 |        1 |     92.41% |88-89, 108-109, 228 |
 | LightWave2D/utils.py         |       29 |        2 |       10 |        1 |     92.31% |     52-53 |
-| LightWave2D/visualization.py |      108 |        7 |       42 |        8 |     90.00% |30-\>34, 107, 110, 117, 194, 196, 198, 303 |
-| **TOTAL**                    |  **503** |   **32** |  **130** |   **26** | **90.84%** |           |
+| LightWave2D/visualization.py |      108 |        7 |       42 |        8 |     90.00% |30-\>34, 108, 111, 118, 195, 197, 199, 304 |
+| **TOTAL**                    |  **716** |   **64** |  **204** |   **48** | **87.83%** |           |
 
 1 file skipped due to complete coverage.
 
