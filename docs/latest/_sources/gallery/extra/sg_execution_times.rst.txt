@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**01:21.088** total execution time for 3 files **from gallery/extra**:
+**01:04.451** total execution time for 3 files **from gallery/extra**:
 
 .. container::
 
@@ -33,11 +33,11 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_extra_resonator.py` (``resonator.py``)
-     - 00:44.801
+     - 00:35.190
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_lens.py` (``lens.py``)
-     - 00:33.964
+     - 00:24.736
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_waveguide.py` (``waveguide.py``)
-     - 00:02.323
+     - 00:04.524
      - 0.0

@@ -375,7 +375,7 @@ Plot the experiment layout
      25.2 25.3 25.4 25.5 25.6 25.7 25.8 25.9 26.  26.1 26.2 26.3 26.4 26.5
      26.6 26.7 26.8 26.9 27.  27.1 27.2 27.3 27.4 27.5 27.6 27.7 27.8 27.9
      28.  28.1 28.2 28.3 28.4 28.5 28.6 28.7 28.8 28.9 29.  29.1 29.2 29.3
-     29.4 29.5 29.6 29.7 29.8 29.9], 'micrometer')>), components=(<LightWave2D.components.RingResonator object at 0x7fc3ca713170>, <LightWave2D.components.Waveguide object at 0x7fc3ca711d30>), sources=(<LightWave2D.source.LineWaveSource object at 0x7fc3ca713b30>,), detectors=(), detector_time_stamp=<Quantity([0.00000000e+00 2.35865434e-16 4.71730867e-16 7.07596301e-16
+     29.4 29.5 29.6 29.7 29.8 29.9], 'micrometer')>), components=(<LightWave2D.components.RingResonator object at 0x73da8a94a1b0>, <LightWave2D.components.Waveguide object at 0x73da8a949ef0>), sources=(<LightWave2D.source.LineWaveSource object at 0x73da8a94b470>,), detectors=(), detector_time_stamp=<Quantity([0.00000000e+00 2.35865434e-16 4.71730867e-16 7.07596301e-16
      9.43461735e-16 1.17932717e-15 1.41519260e-15 1.65105804e-15
      1.88692347e-15 2.12278890e-15 2.35865434e-15 2.59451977e-15
      2.83038520e-15 3.06625064e-15 3.30211607e-15 3.53798151e-15
@@ -424,7 +424,7 @@ Plot the experiment layout
      4.33992398e-14 4.36351052e-14 4.38709707e-14 4.41068361e-14
      4.43427015e-14 4.45785670e-14 4.48144324e-14 4.50502978e-14
      4.52861633e-14 4.55220287e-14 4.57578941e-14 4.59937596e-14
-     4.62296250e-14 4.64654904e-14 4.67013559e-14 4.69372213e-14], 'second')>, flux=(), field_path=None)
+     4.62296250e-14 4.64654904e-14 4.67013559e-14 4.69372213e-14], 'second')>, flux=(), field_path=None, flux_monitors=())
 
 
 
@@ -445,7 +445,7 @@ Plot the last time frame of the computed fields
 
 
 .. image-sg:: /gallery/extra/images/sphx_glr_resonator_002.png
-   :alt: resonator
+   :alt: time: 4.69372e-14 second
    :srcset: /gallery/extra/images/sphx_glr_resonator_002.png
    :class: sphx-glr-single-img
 
@@ -489,7 +489,7 @@ Render an animation of the field propagation over time
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 44.801 seconds)
+   **Total running time of the script:** (0 minutes 35.190 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_resonator.py:

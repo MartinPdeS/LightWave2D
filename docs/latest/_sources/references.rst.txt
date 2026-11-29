@@ -5,7 +5,20 @@
 References
 ==========
 
-Here is a list of useful references:
+Numerical methods
+-----------------
+
+* Kane S. Yee (1966). `Numerical Solution of Initial Boundary Value Problems
+  Involving Maxwell’s Equations in Isotropic Media
+  <https://doi.org/10.1109/TAP.1966.1138693>`_. Introduces the staggered
+  field sampling behind the finite-difference time-domain method.
+* Jean-Pierre Bérenger (1994). `A Perfectly Matched Layer for the Absorption
+  of Electromagnetic Waves <https://doi.org/10.1006/jcph.1994.1159>`_.
+  Develops the matched-layer boundary formulation. For the graded boundary
+  implemented in LightWave2D and its measured performance, see :doc:`theory`.
+
+Optics and scattering
+---------------------
 
 1. ref[1]: `Gerard Gouesbet <https://www.springer.com/gp/book/9783642171932>`_
 

@@ -29,8 +29,8 @@ measurements on large grids.
 
 .. code-block:: Python
 
+    import matplotlib.pyplot as plt
     from TypedUnit import ureg
-
     from LightWave2D.experiment import Experiment
     from LightWave2D.grid import Grid
 
@@ -61,7 +61,7 @@ measurements on large grids.
  .. code-block:: none
 
 
-    <LightWave2D.pml.PML object at 0x7fc3c9ff5230>
+    <LightWave2D.pml.PML object at 0x73daa1f65ab0>
 
 
 
@@ -70,13 +70,17 @@ measurements on large grids.
 Keep one sample every five solver steps. ``Ez_t`` remains ``None`` after this
 run, while the detector retains both the samples and their physical times.
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-40
+.. GENERATED FROM PYTHON SOURCE LINES 37-44
 
 .. code-block:: Python
 
-    experiment.run(store_fields=False, store_every=5)
+    result = experiment.run(store_fields=False, detector_every=5)
 
-    detector.plot_data()
+    trace = result.trace(detector)
+    figure, axes = plt.subplots()
+    axes.plot(trace.time.to("femtosecond").magnitude, trace.ez)
+    axes.set(xlabel="Time (fs)", ylabel="Electric field (solver units)")
+    plt.show()
 
 
 
@@ -92,7 +96,7 @@ run, while the detector retains both the samples and their physical times.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.196 seconds)
+   **Total running time of the script:** (0 minutes 0.138 seconds)
 
 
 .. _sphx_glr_download_gallery_detector_detector_only.py:

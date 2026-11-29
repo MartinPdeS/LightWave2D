@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Source code structures &#8212; LightWave2D 0.10.8 documentation</title>
+    <title>Python API reference &#8212; LightWave2D 0.11.0 documentation</title>
   
   
   
@@ -26,35 +26,35 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=95318798" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=a8cc01cd" />
     <link rel="stylesheet" type="text/css" href="_static/layout.css?v=dc96f8db" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=34007e98"></script>
+    <script src="_static/documentation_options.js?v=1a9b1e2b"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'code';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.10.8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,11 +63,11 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="References" href="references.html" />
-    <link rel="prev" title="Theoretical Background" href="theory.html" />
+    <link rel="prev" title="Fields, materials and numerical accuracy" href="theory.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.10.8" />
+  <meta name="docsearch:version" content="0.11.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -115,7 +115,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -137,8 +137,8 @@
     
     
     
-    <img src="_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.10.8 documentation - Home"/>
-    <img src="_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.10.8 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.0 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.0 documentation - Home"/>
   
   
 </a></div>
@@ -155,21 +155,28 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="getting_started.html">
-    Start
+    First simulation
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="simulation_design.html">
-    Design
+    Simulation design
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="usage.html">
-    Usage
+    Recording results
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="measurements.html">
+    Measurements
   </a>
 </li>
 
@@ -180,13 +187,30 @@
   </a>
 </li>
 
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="troubleshooting.html">
+    Troubleshooting
+  </a>
+</li>
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="reference.html">
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="reference.html">
     Reference
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -230,14 +254,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -294,7 +318,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -308,7 +332,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -326,21 +350,28 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="getting_started.html">
-    Start
+    First simulation
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="simulation_design.html">
-    Design
+    Simulation design
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="usage.html">
-    Usage
+    Recording results
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="measurements.html">
+    Measurements
   </a>
 </li>
 
@@ -348,6 +379,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="gallery.html">
     Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="troubleshooting.html">
+    Troubleshooting
   </a>
 </li>
 
@@ -392,14 +430,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -458,8 +496,8 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="theory.html">Theoretical Background</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Source code structures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Fields, materials and numerical accuracy</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Python API reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul>
 </div>
@@ -498,13 +536,13 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
     <li class="breadcrumb-item"><a href="reference.html" class="nav-link">Reference</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Source code structures</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Python API reference</span></li>
   </ul>
 </nav>
 </div>
@@ -521,8 +559,26 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="source-code-structures">
-<h1>Source code structures<a class="headerlink" href="#source-code-structures" title="Link to this heading">#</a></h1>
+  <section id="python-api-reference">
+<h1>Python API reference<a class="headerlink" href="#python-api-reference" title="Link to this heading">#</a></h1>
+<p>Create a <a class="reference internal" href="#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><code class="xref py py-class docutils literal notranslate"><span class="pre">Grid</span></code></a>, pass it to
+<a class="reference internal" href="#LightWave2D.experiment.Experiment" title="LightWave2D.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">Experiment</span></code></a>, then keep the
+<a class="reference internal" href="#LightWave2D.result.SimulationResult" title="LightWave2D.result.SimulationResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationResult</span></code></a> returned by
+<a class="reference internal" href="#LightWave2D.experiment.Experiment.run" title="LightWave2D.experiment.Experiment.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">run()</span></code></a>.</p>
+<ul class="simple">
+<li><p>Use <a class="reference internal" href="#LightWave2D.experiment.Experiment.add_circle" title="LightWave2D.experiment.Experiment.add_circle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_circle()</span></code></a> for a circular
+inclusion or <a class="reference internal" href="#LightWave2D.experiment.Experiment.add_waveguide" title="LightWave2D.experiment.Experiment.add_waveguide"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_waveguide()</span></code></a> for
+a strip between two endpoints.</p></li>
+<li><p>Use <a class="reference internal" href="#LightWave2D.experiment.Experiment.add_line_source" title="LightWave2D.experiment.Experiment.add_line_source"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_line_source()</span></code></a> for continuous
+illumination and <a class="reference internal" href="#LightWave2D.experiment.Experiment.add_line_pulse" title="LightWave2D.experiment.Experiment.add_line_pulse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_line_pulse()</span></code></a>
+for a Gaussian pulse.</p></li>
+<li><p>Register a <a class="reference internal" href="#LightWave2D.experiment.Experiment.add_point_detector" title="LightWave2D.experiment.Experiment.add_point_detector"><code class="xref py py-meth docutils literal notranslate"><span class="pre">point</span> <span class="pre">detector</span></code></a>
+for a local field or a <a class="reference internal" href="#LightWave2D.experiment.Experiment.add_flux_monitor" title="LightWave2D.experiment.Experiment.add_flux_monitor"><code class="xref py py-meth docutils literal notranslate"><span class="pre">flux</span> <span class="pre">monitor</span></code></a>
+for power through a line.</p></li>
+</ul>
+<p>Configure an experiment
+Native components and sources
+————————————————</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Experiment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment" title="Link to this definition">#</a></dt>
@@ -530,91 +586,334 @@
 <p>Class representing an FDTD simulation experiment.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>grid</strong> (<em>Grid</em>)</p>
+<dd class="field-odd"><p><strong>grid</strong> (<a class="reference internal" href="#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><em>Grid</em></a>)</p>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_circle">
-<span class="sig-name descname"><span class="pre">add_circle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_circle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_circle" title="Link to this definition">#</a></dt>
-<dd><p>Method to add a components.Circle to the simulation.</p>
+<span class="sig-name descname"><span class="pre">add_circle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;Quantity(0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'siemens</span> <span class="pre">/</span> <span class="pre">meter')&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lightblue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'blue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_circle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_circle" title="Link to this definition">#</a></dt>
+<dd><p>Add a dielectric circle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>tuple</em>) – Physical (x, y) lengths, axis names, or percentages of the sampled extent.</p></li>
+<li><p><strong>radius</strong> (<em>quantity</em>) – Distance from the center to the circle boundary. For example, 1 micrometer.</p></li>
+<li><p><strong>epsilon_r</strong> (<em>float</em>) – Relative permittivity inside the component, dimensionless.</p></li>
+<li><p><strong>sigma</strong> (<em>quantity</em>) – Material conductivity in S/m. Defaults to zero.</p></li>
+<li><p><strong>facecolor</strong> (<em>color</em>) – Matplotlib fill or marker color.</p></li>
+<li><p><strong>edgecolor</strong> (<em>color</em>) – Edge color accepted by the native model.</p></li>
+<li><p><strong>alpha</strong> (<em>float</em>) – Appearance opacity between zero and one.</p></li>
+<li><p><strong>rotation</strong> (<em>float</em>) – Rotation angle in degrees.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured object on the experiment grid.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.components.Circle" title="LightWave2D.components.Circle">Circle</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_ellipse">
-<span class="sig-name descname"><span class="pre">add_ellipse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_ellipse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_ellipse" title="Link to this definition">#</a></dt>
-<dd><p>Method to add a components.Ellipse to the simulation.</p>
+<span class="sig-name descname"><span class="pre">add_ellipse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;Quantity(0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'siemens</span> <span class="pre">/</span> <span class="pre">meter')&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lightblue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'blue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_ellipse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_ellipse" title="Link to this definition">#</a></dt>
+<dd><p>Add a dielectric ellipse.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>tuple</em>) – Physical (x, y) lengths, axis names, or percentages of the sampled extent.</p></li>
+<li><p><strong>width</strong> (<em>quantity</em>) – Physical width. For example, 1 micrometer.</p></li>
+<li><p><strong>height</strong> (<em>quantity</em>) – Full height of the ellipse. For example, 1 micrometer.</p></li>
+<li><p><strong>epsilon_r</strong> (<em>float</em>) – Relative permittivity inside the component, dimensionless.</p></li>
+<li><p><strong>sigma</strong> (<em>quantity</em>) – Material conductivity in S/m. Defaults to zero.</p></li>
+<li><p><strong>facecolor</strong> (<em>color</em>) – Matplotlib fill or marker color.</p></li>
+<li><p><strong>edgecolor</strong> (<em>color</em>) – Edge color accepted by the native model.</p></li>
+<li><p><strong>alpha</strong> (<em>float</em>) – Appearance opacity between zero and one.</p></li>
+<li><p><strong>rotation</strong> (<em>float</em>) – Rotation angle in degrees.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured object on the experiment grid.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.components.Ellipse" title="LightWave2D.components.Ellipse">Ellipse</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_flux_monitor">
-<span class="sig-name descname"><span class="pre">add_flux_monitor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_flux_monitor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_flux_monitor" title="Link to this definition">#</a></dt>
-<dd><p>Add an axis-aligned power-flux line; see monitors.FluxMonitor.</p>
+<span class="sig-name descname"><span class="pre">add_flux_monitor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">position_0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position_1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_flux_monitor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_flux_monitor" title="Link to this definition">#</a></dt>
+<dd><p>Record power flux along an axis-aligned line.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position_0</strong> (<em>tuple</em>) – Start (x, y) in physical lengths, axis names, or percentages.</p></li>
+<li><p><strong>position_1</strong> (<em>tuple</em>) – End (x, y) in physical lengths, axis names, or percentages.</p></li>
+<li><p><strong>normal</strong> (<em>int</em>) – Orientation (+1 or -1) along x for vertical lines or y for horizontal lines.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured object on the experiment grid.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.monitors.FluxMonitor" title="LightWave2D.monitors.FluxMonitor">FluxMonitor</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_grating">
-<span class="sig-name descname"><span class="pre">add_grating</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_grating"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_grating" title="Link to this definition">#</a></dt>
-<dd><p>Method to add a components.Grating to the simulation.</p>
+<span class="sig-name descname"><span class="pre">add_grating</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duty_cycle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_periods</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;Quantity(0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'siemens</span> <span class="pre">/</span> <span class="pre">meter')&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lightblue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'blue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_grating"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_grating" title="Link to this definition">#</a></dt>
+<dd><p>Add a dielectric grating.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>tuple</em>) – Physical (x, y) lengths, axis names, or percentages of the sampled extent. Marks the start of the first period.</p></li>
+<li><p><strong>period</strong> (<em>quantity</em>) – Spacing between adjacent grating bars. For example, 1 micrometer.</p></li>
+<li><p><strong>duty_cycle</strong> (<em>float</em>) – Fraction of each period occupied by a bar, in (0, 1].</p></li>
+<li><p><strong>num_periods</strong> (<em>int</em>) – Number of grating periods.</p></li>
+<li><p><strong>epsilon_r</strong> (<em>float</em>) – Relative permittivity inside the component, dimensionless.</p></li>
+<li><p><strong>sigma</strong> (<em>quantity</em>) – Material conductivity in S/m. Defaults to zero.</p></li>
+<li><p><strong>facecolor</strong> (<em>color</em>) – Matplotlib fill or marker color.</p></li>
+<li><p><strong>edgecolor</strong> (<em>color</em>) – Edge color accepted by the native model.</p></li>
+<li><p><strong>alpha</strong> (<em>float</em>) – Appearance opacity between zero and one.</p></li>
+<li><p><strong>rotation</strong> (<em>float</em>) – Rotation angle in degrees.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured object on the experiment grid.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.components.Grating" title="LightWave2D.components.Grating">Grating</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_lens">
-<span class="sig-name descname"><span class="pre">add_lens</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_lens"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_lens" title="Link to this definition">#</a></dt>
-<dd><p>Add a lens to the simulation.</p>
+<span class="sig-name descname"><span class="pre">add_lens</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">curvature</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;Quantity(0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'siemens</span> <span class="pre">/</span> <span class="pre">meter')&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lightblue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'blue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_lens"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_lens" title="Link to this definition">#</a></dt>
+<dd><p>Add a dielectric lens.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>tuple</em>) – Physical (x, y) lengths, axis names, or percentages of the sampled extent.</p></li>
+<li><p><strong>curvature</strong> (<em>quantity</em>) – Radius of curvature of the lens surfaces. For example, 1 micrometer.</p></li>
+<li><p><strong>width</strong> (<em>quantity</em>) – Physical width. For example, 1 micrometer.</p></li>
+<li><p><strong>epsilon_r</strong> (<em>float</em>) – Relative permittivity inside the component, dimensionless.</p></li>
+<li><p><strong>sigma</strong> (<em>quantity</em>) – Material conductivity in S/m. Defaults to zero.</p></li>
+<li><p><strong>facecolor</strong> (<em>color</em>) – Matplotlib fill or marker color.</p></li>
+<li><p><strong>edgecolor</strong> (<em>color</em>) – Edge color accepted by the native model.</p></li>
+<li><p><strong>alpha</strong> (<em>float</em>) – Appearance opacity between zero and one.</p></li>
+<li><p><strong>rotation</strong> (<em>float</em>) – Rotation angle in degrees.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured object on the experiment grid.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.components.Lens" title="LightWave2D.components.Lens">Lens</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_line_pulse">
-<span class="sig-name descname"><span class="pre">add_line_pulse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_line_pulse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_line_pulse" title="Link to this definition">#</a></dt>
-<dd><p>Add a line pulse source to the simulation.</p>
+<span class="sig-name descname"><span class="pre">add_line_pulse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">position_0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position_1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amplitude</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'red'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'red'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_line_pulse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_line_pulse" title="Link to this definition">#</a></dt>
+<dd><p>Add a Gaussian line pulse.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position_0</strong> (<em>tuple</em>) – Start (x, y) in physical lengths, axis names, or percentages.</p></li>
+<li><p><strong>position_1</strong> (<em>tuple</em>) – End (x, y) in physical lengths, axis names, or percentages.</p></li>
+<li><p><strong>duration</strong> (<a class="reference internal" href="#LightWave2D.result.DetectorTrace.time" title="LightWave2D.result.DetectorTrace.time"><em>time</em></a>) – Time from the pulse peak to its 1/e amplitude.</p></li>
+<li><p><strong>amplitude</strong> (<em>float</em>) – Peak electric-field amplitude in solver units.</p></li>
+<li><p><strong>delay</strong> (<a class="reference internal" href="#LightWave2D.result.DetectorTrace.time" title="LightWave2D.result.DetectorTrace.time"><em>time</em></a>) – Time of the pulse peak. Defaults to zero seconds.</p></li>
+<li><p><strong>edgecolor</strong> (<em>color</em>) – Edge color accepted by the native model.</p></li>
+<li><p><strong>facecolor</strong> (<em>color</em>) – Matplotlib fill or marker color.</p></li>
+<li><p><strong>alpha</strong> (<em>float</em>) – Appearance opacity between zero and one.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured object on the experiment grid.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.source.LinePulseSource" title="LightWave2D.source.LinePulseSource">LinePulseSource</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_line_source">
-<span class="sig-name descname"><span class="pre">add_line_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_line_source"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_line_source" title="Link to this definition">#</a></dt>
-<dd><p>Method to add a source.LineSource to the simulation.</p>
+<span class="sig-name descname"><span class="pre">add_line_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">position_0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position_1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amplitude</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'red'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'red'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_line_source"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_line_source" title="Link to this definition">#</a></dt>
+<dd><p>Add a continuous line source at one or more wavelengths.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position_0</strong> (<em>tuple</em>) – Start (x, y) in physical lengths, axis names, or percentages.</p></li>
+<li><p><strong>position_1</strong> (<em>tuple</em>) – End (x, y) in physical lengths, axis names, or percentages.</p></li>
+<li><p><strong>wavelength</strong> (<em>length</em><em> or </em><em>array</em><em> of </em><em>lengths</em>) – Vacuum wavelength(s), one per amplitude.</p></li>
+<li><p><strong>amplitude</strong> (<em>float</em><em> or </em><em>1-D array</em>) – Electric-field amplitude in solver units, one per wavelength.</p></li>
+<li><p><strong>edgecolor</strong> (<em>color</em>) – Edge color accepted by the native model.</p></li>
+<li><p><strong>facecolor</strong> (<em>color</em>) – Matplotlib fill or marker color.</p></li>
+<li><p><strong>alpha</strong> (<em>float</em>) – Appearance opacity between zero and one.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured object on the experiment grid.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.source.LineWaveSource" title="LightWave2D.source.LineWaveSource">LineWaveSource</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_pml">
-<span class="sig-name descname"><span class="pre">add_pml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_pml"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_pml" title="Link to this definition">#</a></dt>
-<dd><p>Add a Perfectly Matched Layer (PML) to the simulation.</p>
+<span class="sig-name descname"><span class="pre">add_pml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'10%'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;Quantity(0.045</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'siemens</span> <span class="pre">/</span> <span class="pre">meter')&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_pml"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_pml" title="Link to this definition">#</a></dt>
+<dd><p>Configure the graded absorbing layer on all four boundaries.</p>
 <dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>width</strong> (<em>str</em><em> or </em><em>float</em>) – Percentage of each axis at each edge, strictly between 0 and 50.</p></li>
+<li><p><strong>sigma_max</strong> (<em>quantity</em>) – Peak conductivity at the boundary, in S/m.</p></li>
+<li><p><strong>order</strong> (<em>int</em>) – Positive polynomial grading order.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured object on the experiment grid.</p>
+</dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.pml.PML" title="LightWave2D.pml.PML"><em>PML</em></a></p>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.pml.PML" title="LightWave2D.pml.PML">PML</a></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_point_detector">
-<span class="sig-name descname"><span class="pre">add_point_detector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_point_detector"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_point_detector" title="Link to this definition">#</a></dt>
-<dd><p>Method to add a PointDetector to the simulation.</p>
+<span class="sig-name descname"><span class="pre">add_point_detector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coherent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'green'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'green'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_point_detector"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_point_detector" title="Link to this definition">#</a></dt>
+<dd><p>Sample the electric field at one grid cell.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>tuple</em>) – Physical (x, y) lengths, axis names, or percentages of the sampled extent.</p></li>
+<li><p><strong>coherent</strong> (<em>bool</em>) – Keep signed samples in detector.data, or magnitudes when False.</p></li>
+<li><p><strong>facecolor</strong> (<em>color</em>) – Matplotlib fill or marker color.</p></li>
+<li><p><strong>edgecolor</strong> (<em>color</em>) – Edge color accepted by the native model.</p></li>
+<li><p><strong>alpha</strong> (<em>float</em>) – Appearance opacity between zero and one.</p></li>
+<li><p><strong>rotation</strong> (<em>float</em>) – Rotation angle in degrees.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured object on the experiment grid.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PointDetector</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_point_pulse">
-<span class="sig-name descname"><span class="pre">add_point_pulse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_point_pulse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_point_pulse" title="Link to this definition">#</a></dt>
-<dd><p>Add a point pulse source to the simulation.</p>
+<span class="sig-name descname"><span class="pre">add_point_pulse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amplitude</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'red'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'red'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_point_pulse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_point_pulse" title="Link to this definition">#</a></dt>
+<dd><p>Add a Gaussian point pulse.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>tuple</em>) – Physical (x, y) lengths, axis names, or percentages of the sampled extent.</p></li>
+<li><p><strong>duration</strong> (<a class="reference internal" href="#LightWave2D.result.DetectorTrace.time" title="LightWave2D.result.DetectorTrace.time"><em>time</em></a>) – Time from the pulse peak to its 1/e amplitude.</p></li>
+<li><p><strong>amplitude</strong> (<em>float</em>) – Peak electric-field amplitude in solver units.</p></li>
+<li><p><strong>delay</strong> (<a class="reference internal" href="#LightWave2D.result.DetectorTrace.time" title="LightWave2D.result.DetectorTrace.time"><em>time</em></a>) – Time of the pulse peak. Defaults to zero seconds.</p></li>
+<li><p><strong>edgecolor</strong> (<em>color</em>) – Edge color accepted by the native model.</p></li>
+<li><p><strong>facecolor</strong> (<em>color</em>) – Matplotlib fill or marker color.</p></li>
+<li><p><strong>alpha</strong> (<em>float</em>) – Appearance opacity between zero and one.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured object on the experiment grid.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.source.PointPulseSource" title="LightWave2D.source.PointPulseSource">PointPulseSource</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_point_source">
-<span class="sig-name descname"><span class="pre">add_point_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_point_source"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_point_source" title="Link to this definition">#</a></dt>
-<dd><p>Method to add a source.PointSource to the simulation.</p>
+<span class="sig-name descname"><span class="pre">add_point_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amplitude</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'red'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'red'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_point_source"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_point_source" title="Link to this definition">#</a></dt>
+<dd><p>Add a continuous point source at one or more wavelengths.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>tuple</em>) – Physical (x, y) lengths, axis names, or percentages of the sampled extent.</p></li>
+<li><p><strong>wavelength</strong> (<em>length</em><em> or </em><em>array</em><em> of </em><em>lengths</em>) – Vacuum wavelength(s), one per amplitude.</p></li>
+<li><p><strong>amplitude</strong> (<em>float</em><em> or </em><em>1-D array</em>) – Electric-field amplitude in solver units, one per wavelength.</p></li>
+<li><p><strong>edgecolor</strong> (<em>color</em>) – Edge color accepted by the native model.</p></li>
+<li><p><strong>facecolor</strong> (<em>color</em>) – Matplotlib fill or marker color.</p></li>
+<li><p><strong>alpha</strong> (<em>float</em>) – Appearance opacity between zero and one.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured object on the experiment grid.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.source.PointWaveSource" title="LightWave2D.source.PointWaveSource">PointWaveSource</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_ring_resonator">
-<span class="sig-name descname"><span class="pre">add_ring_resonator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_ring_resonator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_ring_resonator" title="Link to this definition">#</a></dt>
-<dd><p>Method to add a components.RingResonator to the simulation.</p>
+<span class="sig-name descname"><span class="pre">add_ring_resonator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inner_radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;Quantity(0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'siemens</span> <span class="pre">/</span> <span class="pre">meter')&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lightblue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'blue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_ring_resonator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_ring_resonator" title="Link to this definition">#</a></dt>
+<dd><p>Add a dielectric ring resonator.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>tuple</em>) – Physical (x, y) lengths, axis names, or percentages of the sampled extent.</p></li>
+<li><p><strong>inner_radius</strong> (<em>quantity</em>) – Distance from the ring center to its inner edge. For example, 1 micrometer.</p></li>
+<li><p><strong>width</strong> (<em>quantity</em>) – Radial thickness of the ring. For example, 1 micrometer.</p></li>
+<li><p><strong>epsilon_r</strong> (<em>float</em>) – Relative permittivity inside the component, dimensionless.</p></li>
+<li><p><strong>sigma</strong> (<em>quantity</em>) – Material conductivity in S/m. Defaults to zero.</p></li>
+<li><p><strong>facecolor</strong> (<em>color</em>) – Matplotlib fill or marker color.</p></li>
+<li><p><strong>edgecolor</strong> (<em>color</em>) – Edge color accepted by the native model.</p></li>
+<li><p><strong>alpha</strong> (<em>float</em>) – Appearance opacity between zero and one.</p></li>
+<li><p><strong>rotation</strong> (<em>float</em>) – Rotation angle in degrees.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured object on the experiment grid.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.components.RingResonator" title="LightWave2D.components.RingResonator">RingResonator</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_square">
-<span class="sig-name descname"><span class="pre">add_square</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_square"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_square" title="Link to this definition">#</a></dt>
-<dd><p>open()
-Method to add a components.Square to the simulation.</p>
+<span class="sig-name descname"><span class="pre">add_square</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">side_length</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;Quantity(0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'siemens</span> <span class="pre">/</span> <span class="pre">meter')&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lightblue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'blue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_square"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_square" title="Link to this definition">#</a></dt>
+<dd><p>Add a dielectric square.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>tuple</em>) – Physical (x, y) lengths, axis names, or percentages of the sampled extent.</p></li>
+<li><p><strong>side_length</strong> (<em>quantity</em>) – Length of one side. For example, 1 micrometer.</p></li>
+<li><p><strong>epsilon_r</strong> (<em>float</em>) – Relative permittivity inside the component, dimensionless.</p></li>
+<li><p><strong>sigma</strong> (<em>quantity</em>) – Material conductivity in S/m. Defaults to zero.</p></li>
+<li><p><strong>facecolor</strong> (<em>color</em>) – Matplotlib fill or marker color.</p></li>
+<li><p><strong>edgecolor</strong> (<em>color</em>) – Edge color accepted by the native model.</p></li>
+<li><p><strong>alpha</strong> (<em>float</em>) – Appearance opacity between zero and one.</p></li>
+<li><p><strong>rotation</strong> (<em>float</em>) – Rotation angle in degrees.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured object on the experiment grid.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.components.Square" title="LightWave2D.components.Square">Square</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -634,14 +933,55 @@ Method to add a components.Square to the simulation.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_triangle">
-<span class="sig-name descname"><span class="pre">add_triangle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_triangle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_triangle" title="Link to this definition">#</a></dt>
-<dd><p>Method to add a components.Triangle to the simulation.</p>
+<span class="sig-name descname"><span class="pre">add_triangle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">side_length</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;Quantity(0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'siemens</span> <span class="pre">/</span> <span class="pre">meter')&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lightblue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'blue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_triangle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_triangle" title="Link to this definition">#</a></dt>
+<dd><p>Add a dielectric triangle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>tuple</em>) – Physical (x, y) lengths, axis names, or percentages of the sampled extent.</p></li>
+<li><p><strong>side_length</strong> (<em>quantity</em>) – Length of one side. For example, 1 micrometer.</p></li>
+<li><p><strong>epsilon_r</strong> (<em>float</em>) – Relative permittivity inside the component, dimensionless.</p></li>
+<li><p><strong>sigma</strong> (<em>quantity</em>) – Material conductivity in S/m. Defaults to zero.</p></li>
+<li><p><strong>facecolor</strong> (<em>color</em>) – Matplotlib fill or marker color.</p></li>
+<li><p><strong>edgecolor</strong> (<em>color</em>) – Edge color accepted by the native model.</p></li>
+<li><p><strong>alpha</strong> (<em>float</em>) – Appearance opacity between zero and one.</p></li>
+<li><p><strong>rotation</strong> (<em>float</em>) – Rotation angle in degrees.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured object on the experiment grid.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.components.Triangle" title="LightWave2D.components.Triangle">Triangle</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_waveguide">
-<span class="sig-name descname"><span class="pre">add_waveguide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_waveguide"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_waveguide" title="Link to this definition">#</a></dt>
-<dd><p>Method to add a components.Waveguide to the simulation.</p>
+<span class="sig-name descname"><span class="pre">add_waveguide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position_0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position_1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;Quantity(0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">'siemens</span> <span class="pre">/</span> <span class="pre">meter')&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lightblue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'blue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_waveguide"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_waveguide" title="Link to this definition">#</a></dt>
+<dd><p>Add a dielectric waveguide.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position_0</strong> (<em>tuple</em>) – Start (x, y) in physical lengths, axis names, or percentages.</p></li>
+<li><p><strong>position_1</strong> (<em>tuple</em>) – End (x, y) in physical lengths, axis names, or percentages.</p></li>
+<li><p><strong>width</strong> (<em>quantity</em>) – Physical width. For example, 1 micrometer.</p></li>
+<li><p><strong>epsilon_r</strong> (<em>float</em>) – Relative permittivity inside the component, dimensionless.</p></li>
+<li><p><strong>sigma</strong> (<em>quantity</em>) – Material conductivity in S/m. Defaults to zero.</p></li>
+<li><p><strong>facecolor</strong> (<em>color</em>) – Matplotlib fill or marker color.</p></li>
+<li><p><strong>edgecolor</strong> (<em>color</em>) – Edge color accepted by the native model.</p></li>
+<li><p><strong>alpha</strong> (<em>float</em>) – Appearance opacity between zero and one.</p></li>
+<li><p><strong>rotation</strong> (<em>float</em>) – Rotation angle in degrees.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured object on the experiment grid.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.components.Waveguide" title="LightWave2D.components.Waveguide">Waveguide</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -694,7 +1034,7 @@ Method to add a components.Square to the simulation.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.grid">
-<span class="sig-name descname"><span class="pre">grid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Grid</span></span><a class="headerlink" href="#LightWave2D.experiment.Experiment.grid" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">grid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><span class="pre">Grid</span></a></span><a class="headerlink" href="#LightWave2D.experiment.Experiment.grid" title="Link to this definition">#</a></dt>
 <dd><p>The grid of the simulation mesh.</p>
 </dd></dl>
 
@@ -706,34 +1046,39 @@ Method to add a components.Square to the simulation.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.plot_frame">
-<span class="sig-name descname"><span class="pre">plot_frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frame_number</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enhance_contrast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_intensity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colormap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;matplotlib.colors.LinearSegmentedColormap</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.plot_frame"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.plot_frame" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">plot_frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frame_number</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enhance_contrast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_intensity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colormap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;matplotlib.colors.LinearSegmentedColormap</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#LightWave2D.experiment.Experiment.plot_frame" title="Link to this definition">#</a></dt>
 <dd><p>Plot a specific frame from the FDTD simulation.</p>
 <p>This method visualizes the electric field distribution for a specified frame, including
 the components, sources, and detectors present in the simulation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>frame_number</strong> (<em>int</em>) – The index of the frame to be visualized.</p></li>
-<li><p><strong>enhance_contrast</strong> (<em>float</em><em>, </em><em>optional</em>) – The maximum scale factor for the color limits of the field. Default is 5.</p></li>
-<li><p><strong>show_intensity</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, displays the intensity instead of the amplitude. Default is False.</p></li>
+<li><p><strong>frame_number</strong> (<em>int</em>) – Stored frame index (negative indices count from the end). Supply either
+frame_number or time.</p></li>
+<li><p><strong>enhance_contrast</strong> (<em>float</em><em>, </em><em>optional</em>) – The maximum scale factor for the color limits of the field. Default is 1.</p></li>
+<li><p><strong>show_intensity</strong> (<em>bool</em><em>, </em><em>optional</em>) – Compatibility alias for quantity=”abs_ez” when True.</p></li>
+<li><p><strong>time</strong> (<em>quantity</em><em>, </em><em>optional</em>) – Physical time. Selects the nearest stored frame, including the nearest
+endpoint outside the recording. Ties select the earlier frame.</p></li>
+<li><p><strong>quantity</strong> (<em>{&quot;ez&quot;</em><em>, </em><em>&quot;abs_ez&quot;}</em><em>, </em><em>optional</em>) – Signed field (default) or absolute field magnitude.</p></li>
 <li><p><strong>colormap</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>str</em><em>, </em><em>object</em><em>]</em><em>]</em><em>, </em><em>optional</em>) – The colormap used for visualization. Default is a blue-black-red colormap from the Polytechnique collection.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
+<dd class="field-even"><p><em>Figure</em></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.render_propagation">
-<span class="sig-name descname"><span class="pre">render_propagation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">skip_frame</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enhance_contrast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_adjust_clim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_as</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colormap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;matplotlib.colors.LinearSegmentedColormap</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.render_propagation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.render_propagation" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">render_propagation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">skip_frame</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enhance_contrast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_adjust_clim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_as</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colormap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;matplotlib.colors.LinearSegmentedColormap</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ez'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#LightWave2D.experiment.Experiment.render_propagation" title="Link to this definition">#</a></dt>
 <dd><p>Render an animation of the field propagation.</p>
 <p>This method sets up the scene, initializes the field display, and creates
 an animation showing the evolution of the field over time.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
+<li><p><strong>quantity</strong> (<em>{&quot;ez&quot;</em><em>, </em><em>&quot;abs_ez&quot;}</em><em>, </em><em>optional</em>) – Signed field or absolute field magnitude.</p></li>
 <li><p><strong>skip_frame</strong> (<em>int</em><em>, </em><em>optional</em>) – The number of time steps to skip between frames in the animation. Default is 10.</p></li>
 <li><p><strong>enhance_contrast</strong> (<em>float</em><em>, </em><em>optional</em>) – The maximum scale factor for the color limits of the field amplitude. Default is 1.</p></li>
 <li><p><strong>auto_adjust_clim</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, automatically adjusts color limits based on field amplitude for each frame. Default is False.</p></li>
@@ -779,7 +1124,7 @@ See execution.run for parameter details.</p>
 
 <hr class="docutils" />
 <p id="module-LightWave2D.components">Native optical components for LightWave2D.</p>
-<p>Components rasterize physical shapes onto a <code class="xref py py-class docutils literal notranslate"><span class="pre">LightWave2D.grid.Grid</span></code> and
+<p>Components rasterize physical shapes onto a <a class="reference internal" href="#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><code class="xref py py-class docutils literal notranslate"><span class="pre">LightWave2D.grid.Grid</span></code></a> and
 apply relative permittivity or conductivity to simulation meshes.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="LightWave2D.components.BaseComponent">
@@ -1365,7 +1710,7 @@ wave reflections.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>grid</strong> (<em>LightWave2D.grid.Grid</em>) – Grid on which to build the boundary profiles.</p></li>
+<li><p><strong>grid</strong> (<a class="reference internal" href="#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><em>LightWave2D.grid.Grid</em></a>) – Grid on which to build the boundary profiles.</p></li>
 <li><p><strong>width</strong> (<em>str</em><em>, </em><em>default=&quot;10%&quot;</em>) – Width of each absorbing boundary region as a percentage below 50.</p></li>
 <li><p><strong>sigma_max</strong> (<em>pint.Quantity</em><em>, </em><em>default=0.045 S/m</em>) – Conductivity at the outer boundary.</p></li>
 <li><p><strong>order</strong> (<em>int</em><em>, </em><em>default=3</em>) – Positive polynomial grading order.</p></li>
@@ -1424,9 +1769,223 @@ wave reflections.</p>
 
 </dd></dl>
 
+<section id="grid-and-coordinates">
+<h2>Grid and coordinates<a class="headerlink" href="#grid-and-coordinates" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Grid</span></span><a class="headerlink" href="#LightWave2D.grid.Grid" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">pybind11_object</span></code></p>
+<p>Cell-aligned two-dimensional FDTD grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>resolution</strong> (<em>pint.Quantity</em>) – Positive spatial cell size.</p></li>
+<li><p><strong>size_x</strong> (<em>pint.Quantity</em>) – Positive physical extents of the grid.</p></li>
+<li><p><strong>size_y</strong> (<em>pint.Quantity</em>) – Positive physical extents of the grid.</p></li>
+<li><p><strong>n_steps</strong> (<em>int</em><em>, </em><em>default=200</em>) – Number of temporal samples.</p></li>
+<li><p><strong>strict_positions</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Raise ValueError for placements outside the sampled extent. By default
+coordinates are clipped to the first and last samples on each axis.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.dt">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dt</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.dt" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.dx">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dx</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.dx" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.dy">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dy</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.dy" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.field_mesh">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">field_mesh</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.field_mesh" title="Link to this definition">#</a></dt>
+<dd><p>Unit-bearing (X, Y) coordinate views, each shaped (nx, ny) like one field frame.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.get_coordinate">
+<span class="sig-name descname"><span class="pre">get_coordinate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><span class="pre">LightWave2D.grid.Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#LightWave2D.grid.Grid.get_coordinate" title="Link to this definition">#</a></dt>
+<dd><p>Resolve named or physical coordinates to cell-aligned values and indexes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>str</em><em> or </em><em>pint.Quantity</em><em>, </em><em>optional</em>) – Physical coordinates, named boundaries, <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>, or percentages.</p></li>
+<li><p><strong>y</strong> (<em>str</em><em> or </em><em>pint.Quantity</em><em>, </em><em>optional</em>) – Physical coordinates, named boundaries, <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>, or percentages.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Contains supplied coordinates and corresponding integer indexes.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>types.SimpleNamespace</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.get_distance_grid">
+<span class="sig-name descname"><span class="pre">get_distance_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><span class="pre">LightWave2D.grid.Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">x0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#LightWave2D.grid.Grid.get_distance_grid" title="Link to this definition">#</a></dt>
+<dd><p>Return distances from a physical point.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x0</strong> (<em>float</em><em> or </em><em>pint.Quantity</em>) – Reference coordinates.</p></li>
+<li><p><strong>y0</strong> (<em>float</em><em> or </em><em>pint.Quantity</em>) – Reference coordinates.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Unit-bearing distance mesh.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.n_steps">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">n_steps</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.n_steps" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.n_x">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">n_x</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.n_x" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.n_y">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">n_y</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.n_y" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.parse_x_position">
+<span class="sig-name descname"><span class="pre">parse_x_position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><span class="pre">LightWave2D.grid.Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">arg0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#LightWave2D.grid.Grid.parse_x_position" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.parse_y_position">
+<span class="sig-name descname"><span class="pre">parse_y_position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><span class="pre">LightWave2D.grid.Grid</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">arg0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#LightWave2D.grid.Grid.parse_y_position" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.polygon">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">polygon</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.polygon" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.resolution">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">resolution</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.resolution" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.shape">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">shape</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.shape" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.size_x">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">size_x</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.size_x" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.size_y">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">size_y</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.size_y" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.strict_positions">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">strict_positions</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.strict_positions" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.time_stamp">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">time_stamp</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.time_stamp" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.x_mesh">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">x_mesh</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.x_mesh" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.x_stamp">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">x_stamp</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.x_stamp" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.y_mesh">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">y_mesh</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.y_mesh" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="LightWave2D.grid.Grid.y_stamp">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">y_stamp</span></span><a class="headerlink" href="#LightWave2D.grid.Grid.y_stamp" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="measurements-and-run-results">
+<h2>Measurements and run results<a class="headerlink" href="#measurements-and-run-results" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="LightWave2D.result.DetectorTrace">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DetectorTrace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ez</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/result.html#DetectorTrace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.result.DetectorTrace" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Point samples from one simulation run.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>time</strong> (<em>quantity</em>) – Physical detector timestamps of shape (n_samples,).</p></li>
+<li><p><strong>ez</strong> (<em>numpy.ndarray</em>) – Signed electric field in solver units, of shape (n_samples,).
+This is a view of the corresponding column in the run’s detector_data.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>time</strong> (<em>Any</em>)</p></li>
+<li><p><strong>ez</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="LightWave2D.result.DetectorTrace.ez">
+<span class="sig-name descname"><span class="pre">ez</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#LightWave2D.result.DetectorTrace.ez" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="LightWave2D.result.DetectorTrace.spectrum">
+<span class="sig-name descname"><span class="pre">spectrum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'hann'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/result.html#DetectorTrace.spectrum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.result.DetectorTrace.spectrum" title="Link to this definition">#</a></dt>
+<dd><p>Compute the one-sided spectrum of this signed detector trace.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>window</strong> (<em>{&quot;hann&quot;</em><em>, </em><em>&quot;boxcar&quot;}</em>) – Window applied to the uniformly spaced time samples.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Frequencies in Hz and complex amplitudes in solver units.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.monitors.FieldSpectrum" title="LightWave2D.monitors.FieldSpectrum">FieldSpectrum</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="LightWave2D.result.DetectorTrace.time">
+<span class="sig-name descname"><span class="pre">time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#LightWave2D.result.DetectorTrace.time" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="LightWave2D.result.SimulationResult">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SimulationResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Ez_t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recorded_time_stamp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detector_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">components</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sources</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detectors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detector_time_stamp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flux</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/result.html#SimulationResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.result.SimulationResult" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SimulationResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Ez_t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recorded_time_stamp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detector_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">components</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sources</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detectors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detector_time_stamp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flux</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flux_monitors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/result.html#SimulationResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.result.SimulationResult" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>One run’s field history, timestamps, and detector samples.</p>
 <p><code class="docutils literal notranslate"><span class="pre">detector_data</span></code> has shape (detector samples, detectors), in insertion order,
@@ -1448,6 +2007,7 @@ references to the configured objects; array contents remain user-editable.</p>
 <li><p><strong>detector_time_stamp</strong> (<em>Any</em>)</p></li>
 <li><p><strong>flux</strong> (<em>tuple</em>)</p></li>
 <li><p><strong>field_path</strong> (<em>Any</em>)</p></li>
+<li><p><strong>flux_monitors</strong> (<em>tuple</em>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -1469,7 +2029,7 @@ references to the configured objects; array contents remain user-editable.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.result.SimulationResult.detector_spectrum">
 <span class="sig-name descname"><span class="pre">detector_spectrum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'hann'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/result.html#SimulationResult.detector_spectrum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.result.SimulationResult.detector_spectrum" title="Link to this definition">#</a></dt>
-<dd><p>Return frequency bins in Hz and complex point-detector amplitudes.</p>
+<dd><p>Return Hz bins and complex field amplitudes for a detector or column.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1492,6 +2052,28 @@ references to the configured objects; array contents remain user-editable.</p>
 <span class="sig-name descname"><span class="pre">flux</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">()</span></span><a class="headerlink" href="#LightWave2D.result.SimulationResult.flux" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="LightWave2D.result.SimulationResult.flux_monitors">
+<span class="sig-name descname"><span class="pre">flux_monitors</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">()</span></span><a class="headerlink" href="#LightWave2D.result.SimulationResult.flux_monitors" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="LightWave2D.result.SimulationResult.flux_record">
+<span class="sig-name descname"><span class="pre">flux_record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">monitor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/result.html#SimulationResult.flux_record"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.result.SimulationResult.flux_record" title="Link to this definition">#</a></dt>
+<dd><p>Retrieve the flux samples for a monitor in this run.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>monitor</strong> (<a class="reference internal" href="#LightWave2D.monitors.FluxMonitor" title="LightWave2D.monitors.FluxMonitor"><em>FluxMonitor</em></a>) – Object returned by add_flux_monitor before this run.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Centered electric and magnetic samples and their time coordinates.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.monitors.FluxRecord" title="LightWave2D.monitors.FluxRecord">FluxRecord</a></p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.result.SimulationResult.from_experiment">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_experiment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detector_data</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">detector_time_stamp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flux</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/result.html#SimulationResult.from_experiment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.result.SimulationResult.from_experiment" title="Link to this definition">#</a></dt>
@@ -1512,8 +2094,27 @@ Missing metadata indicates an incomplete recording.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.result.SimulationResult.plot_frame">
-<span class="sig-name descname"><span class="pre">plot_frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/result.html#SimulationResult.plot_frame"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.result.SimulationResult.plot_frame" title="Link to this definition">#</a></dt>
-<dd><p>Plot a recorded frame; accepts visualization.plot_frame arguments.</p>
+<span class="sig-name descname"><span class="pre">plot_frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frame_number</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enhance_contrast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_intensity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colormap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;matplotlib.colors.LinearSegmentedColormap</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#LightWave2D.result.SimulationResult.plot_frame" title="Link to this definition">#</a></dt>
+<dd><p>Plot a specific frame from the FDTD simulation.</p>
+<p>This method visualizes the electric field distribution for a specified frame, including
+the components, sources, and detectors present in the simulation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frame_number</strong> (<em>int</em>) – Stored frame index (negative indices count from the end). Supply either
+frame_number or time.</p></li>
+<li><p><strong>enhance_contrast</strong> (<em>float</em><em>, </em><em>optional</em>) – The maximum scale factor for the color limits of the field. Default is 1.</p></li>
+<li><p><strong>show_intensity</strong> (<em>bool</em><em>, </em><em>optional</em>) – Compatibility alias for quantity=”abs_ez” when True.</p></li>
+<li><p><strong>time</strong> (<em>quantity</em><em>, </em><em>optional</em>) – Physical time. Selects the nearest stored frame, including the nearest
+endpoint outside the recording. Ties select the earlier frame.</p></li>
+<li><p><strong>quantity</strong> (<em>{&quot;ez&quot;</em><em>, </em><em>&quot;abs_ez&quot;}</em><em>, </em><em>optional</em>) – Signed field (default) or absolute field magnitude.</p></li>
+<li><p><strong>colormap</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>str</em><em>, </em><em>object</em><em>]</em><em>]</em><em>, </em><em>optional</em>) – The colormap used for visualization. Default is a blue-black-red colormap from the Polytechnique collection.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Figure</em></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1523,14 +2124,57 @@ Missing metadata indicates an incomplete recording.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.result.SimulationResult.render_propagation">
-<span class="sig-name descname"><span class="pre">render_propagation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/result.html#SimulationResult.render_propagation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.result.SimulationResult.render_propagation" title="Link to this definition">#</a></dt>
-<dd><p>Animate recorded frames; accepts visualization.render_propagation arguments.</p>
+<span class="sig-name descname"><span class="pre">render_propagation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">skip_frame</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enhance_contrast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_adjust_clim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_as</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colormap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;matplotlib.colors.LinearSegmentedColormap</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ez'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#LightWave2D.result.SimulationResult.render_propagation" title="Link to this definition">#</a></dt>
+<dd><p>Render an animation of the field propagation.</p>
+<p>This method sets up the scene, initializes the field display, and creates
+an animation showing the evolution of the field over time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>quantity</strong> (<em>{&quot;ez&quot;</em><em>, </em><em>&quot;abs_ez&quot;}</em><em>, </em><em>optional</em>) – Signed field or absolute field magnitude.</p></li>
+<li><p><strong>skip_frame</strong> (<em>int</em><em>, </em><em>optional</em>) – The number of time steps to skip between frames in the animation. Default is 10.</p></li>
+<li><p><strong>enhance_contrast</strong> (<em>float</em><em>, </em><em>optional</em>) – The maximum scale factor for the color limits of the field amplitude. Default is 1.</p></li>
+<li><p><strong>auto_adjust_clim</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, automatically adjusts color limits based on field amplitude for each frame. Default is False.</p></li>
+<li><p><strong>fps</strong> (<em>int</em><em>, </em><em>optional</em>) – The frames per second for the animation. Default is 10.</p></li>
+<li><p><strong>colormap</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>str</em><em>, </em><em>object</em><em>]</em><em>]</em><em>, </em><em>optional</em>) – The colormap used for visualizing the data. Default is a predefined blue-black-red colormap.</p></li>
+<li><p><strong>save_as</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em><em>, </em><em>optional</em>) – If provided, saves the animation to the specified file. Default is None.</p></li>
+<li><p><strong>show</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, displays the animation after rendering. Default is True.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The animation object that can be displayed or saved.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>animation.FuncAnimation</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="LightWave2D.result.SimulationResult.sources">
 <span class="sig-name descname"><span class="pre">sources</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">()</span></span><a class="headerlink" href="#LightWave2D.result.SimulationResult.sources" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="LightWave2D.result.SimulationResult.trace">
+<span class="sig-name descname"><span class="pre">trace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detector</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/result.html#SimulationResult.trace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.result.SimulationResult.trace" title="Link to this definition">#</a></dt>
+<dd><p>Look up a point detector’s signed field and time axis for this run.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>detector</strong> (<em>PointDetector</em>) – Object returned by this experiment’s add_point_detector method.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Samples at the detector cadence, including for detector-only runs.
+The signed field is available even for magnitude-mode detectors.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#LightWave2D.result.DetectorTrace" title="LightWave2D.result.DetectorTrace">DetectorTrace</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the detector was not recorded in this result.</p>
+</dd>
+</dl>
+</dd></dl>
 
 </dd></dl>
 
@@ -1665,6 +2309,7 @@ ratio when both monitors point along incident propagation.</p>
 </dd></dl>
 
 </section>
+</section>
 
 
                 </article>
@@ -1682,7 +2327,7 @@ ratio when both monitors point along incident propagation.</p>
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Theoretical Background</p>
+        <p class="prev-next-title">Fields, materials and numerical accuracy</p>
       </div>
     </a>
     <a class="right-next"
@@ -1701,7 +2346,7 @@ ratio when both monitors point along incident propagation.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -1899,49 +2544,89 @@ ratio when both monitors point along incident propagation.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.pml.PML.width_stop"><code class="docutils literal notranslate"><span class="pre">PML.width_stop</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult"><code class="docutils literal notranslate"><span class="pre">SimulationResult</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.Ez_t"><code class="docutils literal notranslate"><span class="pre">SimulationResult.Ez_t</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.components"><code class="docutils literal notranslate"><span class="pre">SimulationResult.components</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.detector_data"><code class="docutils literal notranslate"><span class="pre">SimulationResult.detector_data</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.detector_spectrum"><code class="docutils literal notranslate"><span class="pre">SimulationResult.detector_spectrum()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.detector_time_stamp"><code class="docutils literal notranslate"><span class="pre">SimulationResult.detector_time_stamp</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.detectors"><code class="docutils literal notranslate"><span class="pre">SimulationResult.detectors</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.field_path"><code class="docutils literal notranslate"><span class="pre">SimulationResult.field_path</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.flux"><code class="docutils literal notranslate"><span class="pre">SimulationResult.flux</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.from_experiment"><code class="docutils literal notranslate"><span class="pre">SimulationResult.from_experiment()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.grid"><code class="docutils literal notranslate"><span class="pre">SimulationResult.grid</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.load_fields"><code class="docutils literal notranslate"><span class="pre">SimulationResult.load_fields()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.plot_frame"><code class="docutils literal notranslate"><span class="pre">SimulationResult.plot_frame()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.recorded_time_stamp"><code class="docutils literal notranslate"><span class="pre">SimulationResult.recorded_time_stamp</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.render_propagation"><code class="docutils literal notranslate"><span class="pre">SimulationResult.render_propagation()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.sources"><code class="docutils literal notranslate"><span class="pre">SimulationResult.sources</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grid-and-coordinates">Grid and coordinates</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid"><code class="docutils literal notranslate"><span class="pre">Grid</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.dt"><code class="docutils literal notranslate"><span class="pre">Grid.dt</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.dx"><code class="docutils literal notranslate"><span class="pre">Grid.dx</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.dy"><code class="docutils literal notranslate"><span class="pre">Grid.dy</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.field_mesh"><code class="docutils literal notranslate"><span class="pre">Grid.field_mesh</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.get_coordinate"><code class="docutils literal notranslate"><span class="pre">Grid.get_coordinate()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.get_distance_grid"><code class="docutils literal notranslate"><span class="pre">Grid.get_distance_grid()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.n_steps"><code class="docutils literal notranslate"><span class="pre">Grid.n_steps</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.n_x"><code class="docutils literal notranslate"><span class="pre">Grid.n_x</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.n_y"><code class="docutils literal notranslate"><span class="pre">Grid.n_y</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.parse_x_position"><code class="docutils literal notranslate"><span class="pre">Grid.parse_x_position()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.parse_y_position"><code class="docutils literal notranslate"><span class="pre">Grid.parse_y_position()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.polygon"><code class="docutils literal notranslate"><span class="pre">Grid.polygon</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.resolution"><code class="docutils literal notranslate"><span class="pre">Grid.resolution</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.shape"><code class="docutils literal notranslate"><span class="pre">Grid.shape</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.size_x"><code class="docutils literal notranslate"><span class="pre">Grid.size_x</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.size_y"><code class="docutils literal notranslate"><span class="pre">Grid.size_y</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.strict_positions"><code class="docutils literal notranslate"><span class="pre">Grid.strict_positions</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.time_stamp"><code class="docutils literal notranslate"><span class="pre">Grid.time_stamp</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.x_mesh"><code class="docutils literal notranslate"><span class="pre">Grid.x_mesh</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.x_stamp"><code class="docutils literal notranslate"><span class="pre">Grid.x_stamp</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.y_mesh"><code class="docutils literal notranslate"><span class="pre">Grid.y_mesh</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.grid.Grid.y_stamp"><code class="docutils literal notranslate"><span class="pre">Grid.y_stamp</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FieldSpectrum"><code class="docutils literal notranslate"><span class="pre">FieldSpectrum</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FieldSpectrum.amplitude"><code class="docutils literal notranslate"><span class="pre">FieldSpectrum.amplitude</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FieldSpectrum.frequency"><code class="docutils literal notranslate"><span class="pre">FieldSpectrum.frequency</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxMonitor"><code class="docutils literal notranslate"><span class="pre">FluxMonitor</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxMonitor.add_to_ax"><code class="docutils literal notranslate"><span class="pre">FluxMonitor.add_to_ax()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measurements-and-run-results">Measurements and run results</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.DetectorTrace"><code class="docutils literal notranslate"><span class="pre">DetectorTrace</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.DetectorTrace.ez"><code class="docutils literal notranslate"><span class="pre">DetectorTrace.ez</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.DetectorTrace.spectrum"><code class="docutils literal notranslate"><span class="pre">DetectorTrace.spectrum()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.DetectorTrace.time"><code class="docutils literal notranslate"><span class="pre">DetectorTrace.time</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord"><code class="docutils literal notranslate"><span class="pre">FluxRecord</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.data"><code class="docutils literal notranslate"><span class="pre">FluxRecord.data</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.indexes"><code class="docutils literal notranslate"><span class="pre">FluxRecord.indexes</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.normal"><code class="docutils literal notranslate"><span class="pre">FluxRecord.normal</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.spacing"><code class="docutils literal notranslate"><span class="pre">FluxRecord.spacing</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.spectrum"><code class="docutils literal notranslate"><span class="pre">FluxRecord.spectrum()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.time_stamp"><code class="docutils literal notranslate"><span class="pre">FluxRecord.time_stamp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult"><code class="docutils literal notranslate"><span class="pre">SimulationResult</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.Ez_t"><code class="docutils literal notranslate"><span class="pre">SimulationResult.Ez_t</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.components"><code class="docutils literal notranslate"><span class="pre">SimulationResult.components</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.detector_data"><code class="docutils literal notranslate"><span class="pre">SimulationResult.detector_data</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.detector_spectrum"><code class="docutils literal notranslate"><span class="pre">SimulationResult.detector_spectrum()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.detector_time_stamp"><code class="docutils literal notranslate"><span class="pre">SimulationResult.detector_time_stamp</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.detectors"><code class="docutils literal notranslate"><span class="pre">SimulationResult.detectors</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.field_path"><code class="docutils literal notranslate"><span class="pre">SimulationResult.field_path</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.flux"><code class="docutils literal notranslate"><span class="pre">SimulationResult.flux</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.flux_monitors"><code class="docutils literal notranslate"><span class="pre">SimulationResult.flux_monitors</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.flux_record"><code class="docutils literal notranslate"><span class="pre">SimulationResult.flux_record()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.from_experiment"><code class="docutils literal notranslate"><span class="pre">SimulationResult.from_experiment()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.grid"><code class="docutils literal notranslate"><span class="pre">SimulationResult.grid</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.load_fields"><code class="docutils literal notranslate"><span class="pre">SimulationResult.load_fields()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.plot_frame"><code class="docutils literal notranslate"><span class="pre">SimulationResult.plot_frame()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.recorded_time_stamp"><code class="docutils literal notranslate"><span class="pre">SimulationResult.recorded_time_stamp</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.render_propagation"><code class="docutils literal notranslate"><span class="pre">SimulationResult.render_propagation()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.sources"><code class="docutils literal notranslate"><span class="pre">SimulationResult.sources</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.trace"><code class="docutils literal notranslate"><span class="pre">SimulationResult.trace()</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxSpectrum"><code class="docutils literal notranslate"><span class="pre">FluxSpectrum</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxSpectrum.frequency"><code class="docutils literal notranslate"><span class="pre">FluxSpectrum.frequency</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxSpectrum.normalized"><code class="docutils literal notranslate"><span class="pre">FluxSpectrum.normalized()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxSpectrum.power"><code class="docutils literal notranslate"><span class="pre">FluxSpectrum.power</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FieldSpectrum"><code class="docutils literal notranslate"><span class="pre">FieldSpectrum</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FieldSpectrum.amplitude"><code class="docutils literal notranslate"><span class="pre">FieldSpectrum.amplitude</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FieldSpectrum.frequency"><code class="docutils literal notranslate"><span class="pre">FieldSpectrum.frequency</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.fourier"><code class="docutils literal notranslate"><span class="pre">fourier()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxMonitor"><code class="docutils literal notranslate"><span class="pre">FluxMonitor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxMonitor.add_to_ax"><code class="docutils literal notranslate"><span class="pre">FluxMonitor.add_to_ax()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord"><code class="docutils literal notranslate"><span class="pre">FluxRecord</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.data"><code class="docutils literal notranslate"><span class="pre">FluxRecord.data</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.indexes"><code class="docutils literal notranslate"><span class="pre">FluxRecord.indexes</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.normal"><code class="docutils literal notranslate"><span class="pre">FluxRecord.normal</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.spacing"><code class="docutils literal notranslate"><span class="pre">FluxRecord.spacing</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.spectrum"><code class="docutils literal notranslate"><span class="pre">FluxRecord.spectrum()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.time_stamp"><code class="docutils literal notranslate"><span class="pre">FluxRecord.time_stamp</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxSpectrum"><code class="docutils literal notranslate"><span class="pre">FluxSpectrum</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxSpectrum.frequency"><code class="docutils literal notranslate"><span class="pre">FluxSpectrum.frequency</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxSpectrum.normalized"><code class="docutils literal notranslate"><span class="pre">FluxSpectrum.normalized()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxSpectrum.power"><code class="docutils literal notranslate"><span class="pre">FluxSpectrum.power</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.fourier"><code class="docutils literal notranslate"><span class="pre">fourier()</span></code></a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
@@ -1949,7 +2634,7 @@ ratio when both monitors point along incident propagation.</p>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/LightWave2D/edit/v0.10.8/docs/source/code.rst">
+    <a href="https://github.com/MartinPdeS/LightWave2D/edit/v0.11.0/docs/source/code.rst">
       <i class="fa-solid fa-pencil"></i>
       
       
@@ -1983,8 +2668,8 @@ ratio when both monitors point along incident propagation.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

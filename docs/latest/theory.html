@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Theoretical Background &#8212; LightWave2D 0.10.8 documentation</title>
+    <title>Fields, materials and numerical accuracy &#8212; LightWave2D 0.11.0 documentation</title>
   
   
   
@@ -26,36 +26,36 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=95318798" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=a8cc01cd" />
     <link rel="stylesheet" type="text/css" href="_static/layout.css?v=dc96f8db" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=34007e98"></script>
+    <script src="_static/documentation_options.js?v=1a9b1e2b"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'theory';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.10.8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,12 +63,12 @@
     <link rel="icon" href="_static/lightwave2d-favicon.svg"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Source code structures" href="code.html" />
+    <link rel="next" title="Python API reference" href="code.html" />
     <link rel="prev" title="Reference" href="reference.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.10.8" />
+  <meta name="docsearch:version" content="0.11.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -116,7 +116,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -138,8 +138,8 @@
     
     
     
-    <img src="_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.10.8 documentation - Home"/>
-    <img src="_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.10.8 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.0 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.0 documentation - Home"/>
   
   
 </a></div>
@@ -156,21 +156,28 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="getting_started.html">
-    Start
+    First simulation
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="simulation_design.html">
-    Design
+    Simulation design
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="usage.html">
-    Usage
+    Recording results
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="measurements.html">
+    Measurements
   </a>
 </li>
 
@@ -181,13 +188,30 @@
   </a>
 </li>
 
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="troubleshooting.html">
+    Troubleshooting
+  </a>
+</li>
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="reference.html">
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="reference.html">
     Reference
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -231,14 +255,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -295,7 +319,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -309,7 +333,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -327,21 +351,28 @@
     
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="getting_started.html">
-    Start
+    First simulation
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="simulation_design.html">
-    Design
+    Simulation design
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="usage.html">
-    Usage
+    Recording results
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="measurements.html">
+    Measurements
   </a>
 </li>
 
@@ -349,6 +380,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="gallery.html">
     Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="troubleshooting.html">
+    Troubleshooting
   </a>
 </li>
 
@@ -393,14 +431,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -459,8 +497,8 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Theoretical Background</a></li>
-<li class="toctree-l1"><a class="reference internal" href="code.html">Source code structures</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Fields, materials and numerical accuracy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="code.html">Python API reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul>
 </div>
@@ -499,13 +537,13 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
     <li class="breadcrumb-item"><a href="reference.html" class="nav-link">Reference</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Theoretical Background</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Fields, materials and numerical accuracy</span></li>
   </ul>
 </nav>
 </div>
@@ -522,140 +560,76 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="theoretical-background">
-<h1>Theoretical Background<a class="headerlink" href="#theoretical-background" title="Link to this heading">#</a></h1>
-<section id="finite-difference-time-domain-method-fdtd">
-<h2>Finite-Difference Time-Domain Method (FDTD)<a class="headerlink" href="#finite-difference-time-domain-method-fdtd" title="Link to this heading">#</a></h2>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The Finite-Difference Time-Domain (FDTD) method is a numerical analysis technique used to model computational electrodynamics. It is particularly useful for solving Maxwell’s equations for complex structures and media.
-LightWave2D employs the FDTD method to simulate the interaction of electromagnetic waves with various components in a two-dimensional grid. This allows for the accurate analysis of wave propagation, scattering, and diffraction.</p>
-<p>The FDTD method discretizes both the spatial and temporal domains. It uses central-difference approximations to Maxwell’s curl equations. By stepping through time iteratively, it updates the electric and magnetic fields within the simulation grid.</p>
-</div>
+  <section id="fields-materials-and-numerical-accuracy">
+<h1>Fields, materials and numerical accuracy<a class="headerlink" href="#fields-materials-and-numerical-accuracy" title="Link to this heading">#</a></h1>
+<section id="polarization-and-field-updates">
+<h2>Polarization and field updates<a class="headerlink" href="#polarization-and-field-updates" title="Link to this heading">#</a></h2>
+<p>The model has two spatial coordinates, x and y. The electric field points out
+of the plane (Ez), and the magnetic field has in-plane components (Hx, Hy).
+A circle on this grid describes a cross-section invariant along z. A comparison
+with a three-dimensional sphere would require a different physical model.</p>
+<p>In a source-free, lossless, nonmagnetic region the equations reduce to</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}&amp;\frac{\partial \vec{E}}{\partial t} = \frac{1}{\epsilon} \nabla \times \vec{H} - \frac{\sigma}{\epsilon} \vec{E} \\
-&amp;\frac{\partial \vec{H}}{\partial t} = -\frac{1}{\mu} \nabla \times \vec{E}\end{split}\]</div>
-<p>Here, E and H represent the electric and magnetic fields, respectively. <span class="math notranslate nohighlight">\(\epsilon\)</span> and <span class="math notranslate nohighlight">\(\mu\)</span> are the permittivity and permeability of the medium, and <span class="math notranslate nohighlight">\(\sigma\)</span> is the electrical conductivity.</p>
+\[\begin{split}\partial_t H_x &amp;= -\mu_0^{-1}\,\partial_y E_z, \\
+\partial_t H_y &amp;=  \mu_0^{-1}\,\partial_x E_z, \\
+\partial_t E_z &amp;= (\epsilon_0\epsilon_r)^{-1}
+                    (\partial_x H_y - \partial_y H_x).\end{split}\]</div>
+<p>The solver advances the magnetic and electric fields with staggered
+finite differences. Sources add their excitation to Ez at the selected
+cells. Field frames and point probes record Ez after this update. A flux
+monitor also uses the magnetic field. It averages neighboring magnetic samples
+in space and consecutive electric samples in time so they describe a common
+location and half-step. Its timestamps therefore precede the corresponding
+point-probe timestamps by half a solver time step.</p>
 </section>
-<section id="component-modeling">
-<h2>Component Modeling<a class="headerlink" href="#component-modeling" title="Link to this heading">#</a></h2>
-</section>
-<section id="waveguide">
-<h2>Waveguide<a class="headerlink" href="#waveguide" title="Link to this heading">#</a></h2>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>A waveguide in LightWave2D guides electromagnetic waves from one point to another with minimal loss. The waveguide’s width and height can be specified in grid cells or set to ‘full’ to occupy the entire grid dimension.</p>
-</div>
+<section id="cell-size-time-step-and-duration">
+<h2>Cell size, time step and duration<a class="headerlink" href="#cell-size-time-step-and-duration" title="Link to this heading">#</a></h2>
+<p>The grid takes the integer part of each physical dimension divided by the
+requested resolution to obtain the cell counts. It then divides each full
+dimension by its cell count to obtain the actual spacings, dx and dy. For a
+domain that does not divide evenly, inspect <code class="docutils literal notranslate"><span class="pre">grid.dx</span></code> and <code class="docutils literal notranslate"><span class="pre">grid.dy</span></code>.</p>
+<p>The vacuum Courant time step is</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}&amp;\epsilon_r(x, y) =
-\begin{cases}
-    \epsilon_{r, \text{wg}} &amp; \text{if } (x, y) \in \text{Waveguide} \\
-    \epsilon_{r, \text{bg}} &amp; \text{otherwise}
-\end{cases}\end{split}\]</div>
+\[\Delta t = \frac{1}{c\sqrt{\Delta x^{-2}+\Delta y^{-2}}}.\]</div>
+<p>With N steps, timestamps run from zero through (N − 1) Δt. On a finer grid,
+the same step count covers a shorter physical time. Increase the step count
+when comparing pulse arrival times or spectra across resolutions.</p>
 </section>
-<section id="square-scatterer">
-<h2>Square Scatterer<a class="headerlink" href="#square-scatterer" title="Link to this heading">#</a></h2>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The square scatterer is a simple component with a uniform relative permittivity. It is defined by its center position and side length.</p>
-</div>
-<div class="math notranslate nohighlight">
-\[\begin{split}&amp;\epsilon_r(x, y) =
-\begin{cases}
-    \epsilon_{r, \text{sq}} &amp; \text{if } (x, y) \in \text{Square} \\
-    \epsilon_{r, \text{bg}} &amp; \text{otherwise}
-\end{cases}\end{split}\]</div>
+<section id="material-masks-and-interfaces">
+<h2>Material masks and interfaces<a class="headerlink" href="#material-masks-and-interfaces" title="Link to this heading">#</a></h2>
+<p>The background has relative permittivity one. Each component selects grid
+samples inside its geometry and writes its relative permittivity and
+conductivity there. Later components set the values where masks overlap.
+A curved interface therefore changes in discrete steps as the grid is refined.
+In a lossless nonmagnetic material, the local wavelength is the vacuum
+wavelength divided by the square root of the relative permittivity.</p>
+<p>The boundary layer grades the conductivity toward the edges. Its width is a
+percentage of each axis, so a rectangular domain can have different physical
+layer thicknesses along x and y. Components that extend into the layer can
+overwrite its conductivity within their masks.</p>
 </section>
-<section id="circle-scatterer">
-<h2>Circle Scatterer<a class="headerlink" href="#circle-scatterer" title="Link to this heading">#</a></h2>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>A circular scatterer is another basic component defined by its center position and radius. It scatters incident waves uniformly.</p>
-</div>
-<div class="math notranslate nohighlight">
-\[\begin{split}&amp;\epsilon_r(x, y) =
-\begin{cases}
-    \epsilon_{r, \text{circle}} &amp; \text{if } (x, y) \in \text{Circle} \\
-    \epsilon_{r, \text{bg}} &amp; \text{otherwise}
-\end{cases}\end{split}\]</div>
-</section>
-<section id="ellipse-scatterer">
-<h2>Ellipse Scatterer<a class="headerlink" href="#ellipse-scatterer" title="Link to this heading">#</a></h2>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>An elliptical scatterer is defined by its center position, width, height, and rotation angle. It provides an anisotropic scattering effect.</p>
-</div>
-<div class="math notranslate nohighlight">
-\[\begin{split}&amp;\epsilon_r(x, y) =
-\begin{cases}
-    \epsilon_{r, \text{ellipse}} &amp; \text{if } (x, y) \in \text{Ellipse} \\
-    \epsilon_{r, \text{bg}} &amp; \text{otherwise}
-\end{cases}\end{split}\]</div>
-</section>
-<section id="triangle-scatterer">
-<h2>Triangle Scatterer<a class="headerlink" href="#triangle-scatterer" title="Link to this heading">#</a></h2>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>A triangular scatterer is defined by its center position and side length. It provides a unique scattering pattern due to its geometric shape.</p>
-</div>
-<div class="math notranslate nohighlight">
-\[\begin{split}&amp;\epsilon_r(x, y) =
-\begin{cases}
-    \epsilon_{r, \text{triangle}} &amp; \text{if } (x, y) \in \text{Triangle} \\
-    \epsilon_{r, \text{bg}} &amp; \text{otherwise}
-\end{cases}\end{split}\]</div>
-</section>
-<section id="lens">
-<h2>Lens<a class="headerlink" href="#lens" title="Link to this heading">#</a></h2>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>A lens in LightWave2D focuses or defocuses waves based on its radius of curvature and width. It can be either convex or concave.</p>
-</div>
-<div class="math notranslate nohighlight">
-\[\begin{split}&amp;\epsilon_r(x, y) =
-\begin{cases}
-    \epsilon_{r, \text{lens}} &amp; \text{if } (x, y) \in \text{Lens} \\
-    \epsilon_{r, \text{bg}} &amp; \text{otherwise}
-\end{cases}\end{split}\]</div>
-</section>
-<section id="grating">
-<h2>Grating<a class="headerlink" href="#grating" title="Link to this heading">#</a></h2>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>A grating is used to diffract light and study diffraction patterns. It is defined by its period, duty cycle, and number of periods.</p>
-</div>
-<div class="math notranslate nohighlight">
-\[\begin{split}&amp;\epsilon_r(x, y) =
-\begin{cases}
-    \epsilon_{r, \text{grating}} &amp; \text{if } (x, y) \in \text{Grating} \\
-    \epsilon_{r, \text{bg}} &amp; \text{otherwise}
-\end{cases}\end{split}\]</div>
-</section>
-<section id="ring-resonator">
-<h2>Ring Resonator<a class="headerlink" href="#ring-resonator" title="Link to this heading">#</a></h2>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>A ring resonator is used to study resonant effects. It is defined by its inner and outer radius.</p>
-</div>
-<div class="math notranslate nohighlight">
-\[\begin{split}&amp;\epsilon_r(x, y) =
-\begin{cases}
-    \epsilon_{r, \text{ring}} &amp; \text{if } (x, y) \in \text{Ring Resonator} \\
-    \epsilon_{r, \text{bg}} &amp; \text{otherwise}
-\end{cases}\end{split}\]</div>
-</section>
-<section id="rectangular-waveguide">
-<h2>Rectangular Waveguide<a class="headerlink" href="#rectangular-waveguide" title="Link to this heading">#</a></h2>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>A rectangular waveguide is used to guide electromagnetic waves with a defined width, height, and length.</p>
-</div>
-<div class="math notranslate nohighlight">
-\[\begin{split}&amp;\epsilon_r(x, y) =
-\begin{cases}
-    \epsilon_{r, \text{rect}} &amp; \text{if } (x, y) \in \text{Rectangular Waveguide} \\
-    \epsilon_{r, \text{bg}} &amp; \text{otherwise}
-\end{cases}\end{split}\]</div>
+<section id="check-a-numerical-prediction">
+<h2>Check a numerical prediction<a class="headerlink" href="#check-a-numerical-prediction" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Pulse speed.</strong> In a vacuum reference run, record the same pulse at two
+separated probes. Divide their separation by the difference in arrival
+times. Use the same pulse feature at both probes and exclude later returns.</p></li>
+<li><p><strong>Normal incidence.</strong> For a lossless planar interface from refractive index
+1 to 2, the electric-field reflection amplitude is −1/3. The reflected
+power fraction is 1/9. The repository’s plane-wave regression tests use
+this distinction when comparing a field trace and a flux spectrum.</p></li>
+<li><p><strong>Boundary return.</strong> Run the empty domain, then change the distance to the
+boundary or its layer thickness. A delayed feature that moves when the
+boundary moves can contaminate a measurement. In the repository’s graded
+boundary pulse test, the acceptance threshold is 30% of the bare-boundary
+return amplitude for that particular setup.</p></li>
+<li><p><strong>Mesh convergence.</strong> Repeat the measurement with smaller cells while
+keeping the physical geometry, source waveform and observation time fixed.
+Compare the quantity you intend to report, such as pulse arrival time or
+reflected power over a frequency band.</p></li>
+</ul>
+<p>See <a class="reference internal" href="simulation_design.html"><span class="doc">Designing a simulation</span></a> for placement and <a class="reference internal" href="measurements.html"><span class="doc">Spectra and power-flux monitors</span></a> for the
+reference subtraction and flux sign conventions used in a two-run experiment.</p>
 </section>
 </section>
 
@@ -683,7 +657,7 @@ LightWave2D employs the FDTD method to simulate the interaction of electromagnet
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Source code structures</p>
+        <p class="prev-next-title">Python API reference</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -694,7 +668,7 @@ LightWave2D employs the FDTD method to simulate the interaction of electromagnet
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -706,17 +680,10 @@ LightWave2D employs the FDTD method to simulate the interaction of electromagnet
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finite-difference-time-domain-method-fdtd">Finite-Difference Time-Domain Method (FDTD)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#component-modeling">Component Modeling</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#waveguide">Waveguide</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#square-scatterer">Square Scatterer</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#circle-scatterer">Circle Scatterer</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ellipse-scatterer">Ellipse Scatterer</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#triangle-scatterer">Triangle Scatterer</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lens">Lens</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grating">Grating</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ring-resonator">Ring Resonator</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rectangular-waveguide">Rectangular Waveguide</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polarization-and-field-updates">Polarization and field updates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cell-size-time-step-and-duration">Cell size, time step and duration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#material-masks-and-interfaces">Material masks and interfaces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-a-numerical-prediction">Check a numerical prediction</a></li>
 </ul>
   </nav></div>
 
@@ -724,7 +691,7 @@ LightWave2D employs the FDTD method to simulate the interaction of electromagnet
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/LightWave2D/edit/v0.10.8/docs/source/theory.rst">
+    <a href="https://github.com/MartinPdeS/LightWave2D/edit/v0.11.0/docs/source/theory.rst">
       <i class="fa-solid fa-pencil"></i>
       
       
@@ -758,8 +725,8 @@ LightWave2D employs the FDTD method to simulate the interaction of electromagnet
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

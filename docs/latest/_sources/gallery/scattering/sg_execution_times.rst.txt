@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**04:07.425** total execution time for 5 files **from gallery/scattering**:
+**04:02.011** total execution time for 5 files **from gallery/scattering**:
 
 .. container::
 
@@ -33,17 +33,17 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_scattering_spherical.py` (``spherical.py``)
-     - 02:49.993
-     - 0.0
-   * - :ref:`sphx_glr_gallery_scattering_ellipse.py` (``ellipse.py``)
-     - 00:30.669
+     - 02:27.519
      - 0.0
    * - :ref:`sphx_glr_gallery_scattering_spherical_pulse.py` (``spherical_pulse.py``)
-     - 00:27.266
+     - 00:42.763
      - 0.0
    * - :ref:`sphx_glr_gallery_scattering_square.py` (``square.py``)
-     - 00:18.333
+     - 00:27.315
+     - 0.0
+   * - :ref:`sphx_glr_gallery_scattering_ellipse.py` (``ellipse.py``)
+     - 00:23.672
      - 0.0
    * - :ref:`sphx_glr_gallery_scattering_pulse_response.py` (``pulse_response.py``)
-     - 00:01.164
+     - 00:00.743
      - 0.0

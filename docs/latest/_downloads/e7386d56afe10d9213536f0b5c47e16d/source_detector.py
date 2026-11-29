@@ -9,8 +9,8 @@ frames are not needed.
 
 # %%
 # Importing the necessary packages
+import matplotlib.pyplot as plt
 from TypedUnit import ureg
-
 from LightWave2D.grid import Grid
 from LightWave2D.experiment import Experiment
 
@@ -50,8 +50,12 @@ experiment.add_pml(
 
 # %%
 # Retain the field history while acquiring the detector trace.
-experiment.run()
+result = experiment.run()
 
 # %%
 # The detector signal is the only result shown on this page.
-detector.plot_data()
+trace = result.trace(detector)
+figure, axes = plt.subplots()
+axes.plot(trace.time.to("femtosecond").magnitude, trace.ez)
+axes.set(xlabel="Time (fs)", ylabel="Electric field (solver units)")
+plt.show()

@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="dark">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LightWave2D.experiment &#8212; LightWave2D 0.11.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=95318798" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=a8cc01cd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=dc96f8db" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=1a9b1e2b"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/LightWave2D/experiment';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/lightwave2d-favicon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.11.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="dark">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.0 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.0 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    First simulation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../simulation_design.html">
+    Simulation design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Recording results
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../measurements.html">
+    Measurements
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../gallery.html">
+    Examples
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../troubleshooting.html">
+    Troubleshooting
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/LightWave2D" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/LightWave2D/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/LightWave2D" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    First simulation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../simulation_design.html">
+    Simulation design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Recording results
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../measurements.html">
+    Measurements
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../gallery.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../troubleshooting.html">
+    Troubleshooting
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/LightWave2D" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/LightWave2D/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/LightWave2D" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">LightWave2D.experiment</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for LightWave2D.experiment</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">wraps</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic.dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.monitors</span><span class="w"> </span><span class="kn">import</span> <span class="n">FluxMonitor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.result</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimulationResult</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">Physics</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Grid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D</span><span class="w"> </span><span class="kn">import</span> <span class="n">visualization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D</span><span class="w"> </span><span class="kn">import</span> <span class="n">components</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D</span><span class="w"> </span><span class="kn">import</span> <span class="n">source</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.detector</span><span class="w"> </span><span class="kn">import</span> <span class="n">PointDetector</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.pml</span><span class="w"> </span><span class="kn">import</span> <span class="n">PML</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.binary</span><span class="w"> </span><span class="kn">import</span> <span class="n">interface_simulator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">config_dict</span>
+
+
+<span class="n">LOGGER</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="Experiment">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config_dict</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Experiment</span><span class="p">(</span><span class="n">interface_simulator</span><span class="o">.</span><span class="n">FDTDSimulator</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Class representing an FDTD simulation experiment."""</span>
+
+    <span class="n">grid</span><span class="p">:</span> <span class="n">Grid</span>
+<span class="w">    </span><span class="sd">"""The grid of the simulation mesh."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sources</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">components</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">detectors</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">flux_monitors</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Ez_t</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">recorded_time_stamp</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">epsilon</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">*</span> <span class="n">Physics</span><span class="o">.</span><span class="n">epsilon_0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pml</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+
+<div class="viewcode-block" id="Experiment.get_gradient">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.get_gradient">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_gradient</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">field</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Compute the gradient of the field along the specified axis.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        field : numpy.ndarray)</span>
+<span class="sd">            The field to compute the gradient for.</span>
+<span class="sd">        axis : str</span>
+<span class="sd">            The axis along which to compute the gradient ('x' or 'y').</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        numpy.ndarray</span>
+<span class="sd">            The computed gradient.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">axis</span> <span class="o">==</span> <span class="s2">"x"</span><span class="p">:</span>
+            <span class="n">gradient</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">dx</span>
+        <span class="k">elif</span> <span class="n">axis</span> <span class="o">==</span> <span class="s2">"y"</span><span class="p">:</span>
+            <span class="n">gradient</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">dy</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Axis must be 'x' or 'y'."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">gradient</span></div>
+
+
+<div class="viewcode-block" id="Experiment.plot">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.plot">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Plot the simulation setup; see visualization.plot."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot</span>
+
+        <span class="k">return</span> <span class="n">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_to_component">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_to_component">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_to_component</span><span class="p">(</span><span class="n">function</span><span class="p">):</span>
+        <span class="nd">@wraps</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+            <span class="n">component</span> <span class="o">=</span> <span class="n">function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">component</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">component</span>
+
+        <span class="k">return</span> <span class="n">wrapper</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_to_source">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_to_source">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_to_source</span><span class="p">(</span><span class="n">function</span><span class="p">):</span>
+        <span class="nd">@wraps</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+            <span class="n">source</span> <span class="o">=</span> <span class="n">function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">sources</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">source</span>
+
+        <span class="k">return</span> <span class="n">wrapper</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_to_detector">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_to_detector">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_to_detector</span><span class="p">(</span><span class="n">function</span><span class="p">):</span>
+        <span class="nd">@wraps</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+            <span class="n">detector</span> <span class="o">=</span> <span class="n">function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">detectors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">detector</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">detector</span>
+
+        <span class="k">return</span> <span class="n">wrapper</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_pml">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_pml">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_pml</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">width</span><span class="o">=</span><span class="s2">"10%"</span><span class="p">,</span>
+        <span class="n">sigma_max</span><span class="o">=</span><span class="mf">0.045</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">order</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PML</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Configure the graded absorbing layer on all four boundaries.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        width : str or float</span>
+<span class="sd">            Percentage of each axis at each edge, strictly between 0 and 50.</span>
+<span class="sd">        sigma_max : quantity</span>
+<span class="sd">            Peak conductivity at the boundary, in S/m.</span>
+<span class="sd">        order : int</span>
+<span class="sd">            Positive polynomial grading order.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        PML</span>
+<span class="sd">            Configured object on the experiment grid.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pml</span> <span class="o">=</span> <span class="n">PML</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span>
+            <span class="n">sigma_max</span><span class="o">=</span><span class="n">sigma_max</span><span class="p">,</span>
+            <span class="n">order</span><span class="o">=</span><span class="n">order</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pml</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_circle">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_circle">[docs]</a>
+    <span class="nd">@add_to_component</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_circle</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">position</span><span class="p">,</span>
+        <span class="n">radius</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+        <span class="n">rotation</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">components</span><span class="o">.</span><span class="n">Circle</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add a dielectric circle.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        position : tuple</span>
+<span class="sd">            Physical (x, y) lengths, axis names, or percentages of the sampled extent.</span>
+<span class="sd">        radius : quantity</span>
+<span class="sd">            Distance from the center to the circle boundary. For example, 1 micrometer.</span>
+<span class="sd">        epsilon_r : float</span>
+<span class="sd">            Relative permittivity inside the component, dimensionless.</span>
+<span class="sd">        sigma : quantity</span>
+<span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
+<span class="sd">        facecolor : color</span>
+<span class="sd">            Matplotlib fill or marker color.</span>
+<span class="sd">        edgecolor : color</span>
+<span class="sd">            Edge color accepted by the native model.</span>
+<span class="sd">        alpha : float</span>
+<span class="sd">            Appearance opacity between zero and one.</span>
+<span class="sd">        rotation : float</span>
+<span class="sd">            Rotation angle in degrees.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Circle</span>
+<span class="sd">            Configured object on the experiment grid.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">Circle</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
+            <span class="n">radius</span><span class="o">=</span><span class="n">radius</span><span class="p">,</span>
+            <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span>
+            <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="n">facecolor</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="n">edgecolor</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+            <span class="n">rotation</span><span class="o">=</span><span class="n">rotation</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_ellipse">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_ellipse">[docs]</a>
+    <span class="nd">@add_to_component</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_ellipse</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">position</span><span class="p">,</span>
+        <span class="n">width</span><span class="p">,</span>
+        <span class="n">height</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+        <span class="n">rotation</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">components</span><span class="o">.</span><span class="n">Ellipse</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add a dielectric ellipse.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        position : tuple</span>
+<span class="sd">            Physical (x, y) lengths, axis names, or percentages of the sampled extent.</span>
+<span class="sd">        width : quantity</span>
+<span class="sd">            Physical width. For example, 1 micrometer.</span>
+<span class="sd">        height : quantity</span>
+<span class="sd">            Full height of the ellipse. For example, 1 micrometer.</span>
+<span class="sd">        epsilon_r : float</span>
+<span class="sd">            Relative permittivity inside the component, dimensionless.</span>
+<span class="sd">        sigma : quantity</span>
+<span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
+<span class="sd">        facecolor : color</span>
+<span class="sd">            Matplotlib fill or marker color.</span>
+<span class="sd">        edgecolor : color</span>
+<span class="sd">            Edge color accepted by the native model.</span>
+<span class="sd">        alpha : float</span>
+<span class="sd">            Appearance opacity between zero and one.</span>
+<span class="sd">        rotation : float</span>
+<span class="sd">            Rotation angle in degrees.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Ellipse</span>
+<span class="sd">            Configured object on the experiment grid.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">Ellipse</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
+            <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span>
+            <span class="n">height</span><span class="o">=</span><span class="n">height</span><span class="p">,</span>
+            <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span>
+            <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="n">facecolor</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="n">edgecolor</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+            <span class="n">rotation</span><span class="o">=</span><span class="n">rotation</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_square">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_square">[docs]</a>
+    <span class="nd">@add_to_component</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_square</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">position</span><span class="p">,</span>
+        <span class="n">side_length</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+        <span class="n">rotation</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">components</span><span class="o">.</span><span class="n">Square</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add a dielectric square.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        position : tuple</span>
+<span class="sd">            Physical (x, y) lengths, axis names, or percentages of the sampled extent.</span>
+<span class="sd">        side_length : quantity</span>
+<span class="sd">            Length of one side. For example, 1 micrometer.</span>
+<span class="sd">        epsilon_r : float</span>
+<span class="sd">            Relative permittivity inside the component, dimensionless.</span>
+<span class="sd">        sigma : quantity</span>
+<span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
+<span class="sd">        facecolor : color</span>
+<span class="sd">            Matplotlib fill or marker color.</span>
+<span class="sd">        edgecolor : color</span>
+<span class="sd">            Edge color accepted by the native model.</span>
+<span class="sd">        alpha : float</span>
+<span class="sd">            Appearance opacity between zero and one.</span>
+<span class="sd">        rotation : float</span>
+<span class="sd">            Rotation angle in degrees.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Square</span>
+<span class="sd">            Configured object on the experiment grid.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">Square</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
+            <span class="n">side_length</span><span class="o">=</span><span class="n">side_length</span><span class="p">,</span>
+            <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span>
+            <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="n">facecolor</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="n">edgecolor</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+            <span class="n">rotation</span><span class="o">=</span><span class="n">rotation</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_triangle">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_triangle">[docs]</a>
+    <span class="nd">@add_to_component</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_triangle</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">position</span><span class="p">,</span>
+        <span class="n">side_length</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+        <span class="n">rotation</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">components</span><span class="o">.</span><span class="n">Triangle</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add a dielectric triangle.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        position : tuple</span>
+<span class="sd">            Physical (x, y) lengths, axis names, or percentages of the sampled extent.</span>
+<span class="sd">        side_length : quantity</span>
+<span class="sd">            Length of one side. For example, 1 micrometer.</span>
+<span class="sd">        epsilon_r : float</span>
+<span class="sd">            Relative permittivity inside the component, dimensionless.</span>
+<span class="sd">        sigma : quantity</span>
+<span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
+<span class="sd">        facecolor : color</span>
+<span class="sd">            Matplotlib fill or marker color.</span>
+<span class="sd">        edgecolor : color</span>
+<span class="sd">            Edge color accepted by the native model.</span>
+<span class="sd">        alpha : float</span>
+<span class="sd">            Appearance opacity between zero and one.</span>
+<span class="sd">        rotation : float</span>
+<span class="sd">            Rotation angle in degrees.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Triangle</span>
+<span class="sd">            Configured object on the experiment grid.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">Triangle</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
+            <span class="n">side_length</span><span class="o">=</span><span class="n">side_length</span><span class="p">,</span>
+            <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span>
+            <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="n">facecolor</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="n">edgecolor</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+            <span class="n">rotation</span><span class="o">=</span><span class="n">rotation</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_lens">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_lens">[docs]</a>
+    <span class="nd">@add_to_component</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_lens</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">position</span><span class="p">,</span>
+        <span class="n">curvature</span><span class="p">,</span>
+        <span class="n">width</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+        <span class="n">rotation</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">components</span><span class="o">.</span><span class="n">Lens</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add a dielectric lens.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        position : tuple</span>
+<span class="sd">            Physical (x, y) lengths, axis names, or percentages of the sampled extent.</span>
+<span class="sd">        curvature : quantity</span>
+<span class="sd">            Radius of curvature of the lens surfaces. For example, 1 micrometer.</span>
+<span class="sd">        width : quantity</span>
+<span class="sd">            Physical width. For example, 1 micrometer.</span>
+<span class="sd">        epsilon_r : float</span>
+<span class="sd">            Relative permittivity inside the component, dimensionless.</span>
+<span class="sd">        sigma : quantity</span>
+<span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
+<span class="sd">        facecolor : color</span>
+<span class="sd">            Matplotlib fill or marker color.</span>
+<span class="sd">        edgecolor : color</span>
+<span class="sd">            Edge color accepted by the native model.</span>
+<span class="sd">        alpha : float</span>
+<span class="sd">            Appearance opacity between zero and one.</span>
+<span class="sd">        rotation : float</span>
+<span class="sd">            Rotation angle in degrees.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Lens</span>
+<span class="sd">            Configured object on the experiment grid.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">Lens</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
+            <span class="n">curvature</span><span class="o">=</span><span class="n">curvature</span><span class="p">,</span>
+            <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span>
+            <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span>
+            <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="n">facecolor</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="n">edgecolor</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+            <span class="n">rotation</span><span class="o">=</span><span class="n">rotation</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_grating">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_grating">[docs]</a>
+    <span class="nd">@add_to_component</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_grating</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">position</span><span class="p">,</span>
+        <span class="n">period</span><span class="p">,</span>
+        <span class="n">duty_cycle</span><span class="p">,</span>
+        <span class="n">num_periods</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+        <span class="n">rotation</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">components</span><span class="o">.</span><span class="n">Grating</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add a dielectric grating.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        position : tuple</span>
+<span class="sd">            Physical (x, y) lengths, axis names, or percentages of the sampled extent. Marks the start of the first period.</span>
+<span class="sd">        period : quantity</span>
+<span class="sd">            Spacing between adjacent grating bars. For example, 1 micrometer.</span>
+<span class="sd">        duty_cycle : float</span>
+<span class="sd">            Fraction of each period occupied by a bar, in (0, 1].</span>
+<span class="sd">        num_periods : int</span>
+<span class="sd">            Number of grating periods.</span>
+<span class="sd">        epsilon_r : float</span>
+<span class="sd">            Relative permittivity inside the component, dimensionless.</span>
+<span class="sd">        sigma : quantity</span>
+<span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
+<span class="sd">        facecolor : color</span>
+<span class="sd">            Matplotlib fill or marker color.</span>
+<span class="sd">        edgecolor : color</span>
+<span class="sd">            Edge color accepted by the native model.</span>
+<span class="sd">        alpha : float</span>
+<span class="sd">            Appearance opacity between zero and one.</span>
+<span class="sd">        rotation : float</span>
+<span class="sd">            Rotation angle in degrees.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Grating</span>
+<span class="sd">            Configured object on the experiment grid.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">Grating</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
+            <span class="n">period</span><span class="o">=</span><span class="n">period</span><span class="p">,</span>
+            <span class="n">duty_cycle</span><span class="o">=</span><span class="n">duty_cycle</span><span class="p">,</span>
+            <span class="n">num_periods</span><span class="o">=</span><span class="n">num_periods</span><span class="p">,</span>
+            <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span>
+            <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="n">facecolor</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="n">edgecolor</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+            <span class="n">rotation</span><span class="o">=</span><span class="n">rotation</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_ring_resonator">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_ring_resonator">[docs]</a>
+    <span class="nd">@add_to_component</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_ring_resonator</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">position</span><span class="p">,</span>
+        <span class="n">inner_radius</span><span class="p">,</span>
+        <span class="n">width</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+        <span class="n">rotation</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">components</span><span class="o">.</span><span class="n">RingResonator</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add a dielectric ring resonator.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        position : tuple</span>
+<span class="sd">            Physical (x, y) lengths, axis names, or percentages of the sampled extent.</span>
+<span class="sd">        inner_radius : quantity</span>
+<span class="sd">            Distance from the ring center to its inner edge. For example, 1 micrometer.</span>
+<span class="sd">        width : quantity</span>
+<span class="sd">            Radial thickness of the ring. For example, 1 micrometer.</span>
+<span class="sd">        epsilon_r : float</span>
+<span class="sd">            Relative permittivity inside the component, dimensionless.</span>
+<span class="sd">        sigma : quantity</span>
+<span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
+<span class="sd">        facecolor : color</span>
+<span class="sd">            Matplotlib fill or marker color.</span>
+<span class="sd">        edgecolor : color</span>
+<span class="sd">            Edge color accepted by the native model.</span>
+<span class="sd">        alpha : float</span>
+<span class="sd">            Appearance opacity between zero and one.</span>
+<span class="sd">        rotation : float</span>
+<span class="sd">            Rotation angle in degrees.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        RingResonator</span>
+<span class="sd">            Configured object on the experiment grid.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">RingResonator</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
+            <span class="n">inner_radius</span><span class="o">=</span><span class="n">inner_radius</span><span class="p">,</span>
+            <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span>
+            <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span>
+            <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="n">facecolor</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="n">edgecolor</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+            <span class="n">rotation</span><span class="o">=</span><span class="n">rotation</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_waveguide">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_waveguide">[docs]</a>
+    <span class="nd">@add_to_component</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_waveguide</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">position_0</span><span class="p">,</span>
+        <span class="n">position_1</span><span class="p">,</span>
+        <span class="n">width</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+        <span class="n">rotation</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">components</span><span class="o">.</span><span class="n">Waveguide</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add a dielectric waveguide.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        position_0 : tuple</span>
+<span class="sd">            Start (x, y) in physical lengths, axis names, or percentages.</span>
+<span class="sd">        position_1 : tuple</span>
+<span class="sd">            End (x, y) in physical lengths, axis names, or percentages.</span>
+<span class="sd">        width : quantity</span>
+<span class="sd">            Physical width. For example, 1 micrometer.</span>
+<span class="sd">        epsilon_r : float</span>
+<span class="sd">            Relative permittivity inside the component, dimensionless.</span>
+<span class="sd">        sigma : quantity</span>
+<span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
+<span class="sd">        facecolor : color</span>
+<span class="sd">            Matplotlib fill or marker color.</span>
+<span class="sd">        edgecolor : color</span>
+<span class="sd">            Edge color accepted by the native model.</span>
+<span class="sd">        alpha : float</span>
+<span class="sd">            Appearance opacity between zero and one.</span>
+<span class="sd">        rotation : float</span>
+<span class="sd">            Rotation angle in degrees.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Waveguide</span>
+<span class="sd">            Configured object on the experiment grid.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">Waveguide</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">position_0</span><span class="o">=</span><span class="n">position_0</span><span class="p">,</span>
+            <span class="n">position_1</span><span class="o">=</span><span class="n">position_1</span><span class="p">,</span>
+            <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span>
+            <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span>
+            <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="n">facecolor</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="n">edgecolor</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+            <span class="n">rotation</span><span class="o">=</span><span class="n">rotation</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_point_source">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_point_source">[docs]</a>
+    <span class="nd">@add_to_source</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_point_source</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">position</span><span class="p">,</span>
+        <span class="n">wavelength</span><span class="p">,</span>
+        <span class="n">amplitude</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">source</span><span class="o">.</span><span class="n">PointWaveSource</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add a continuous point source at one or more wavelengths.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        position : tuple</span>
+<span class="sd">            Physical (x, y) lengths, axis names, or percentages of the sampled extent.</span>
+<span class="sd">        wavelength : length or array of lengths</span>
+<span class="sd">            Vacuum wavelength(s), one per amplitude.</span>
+<span class="sd">        amplitude : float or 1-D array</span>
+<span class="sd">            Electric-field amplitude in solver units, one per wavelength.</span>
+<span class="sd">        edgecolor : color</span>
+<span class="sd">            Edge color accepted by the native model.</span>
+<span class="sd">        facecolor : color</span>
+<span class="sd">            Matplotlib fill or marker color.</span>
+<span class="sd">        alpha : float</span>
+<span class="sd">            Appearance opacity between zero and one.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        PointWaveSource</span>
+<span class="sd">            Configured object on the experiment grid.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">source</span><span class="o">.</span><span class="n">PointWaveSource</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
+            <span class="n">wavelength</span><span class="o">=</span><span class="n">wavelength</span><span class="p">,</span>
+            <span class="n">amplitude</span><span class="o">=</span><span class="n">amplitude</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="n">edgecolor</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="n">facecolor</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_point_pulse">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_point_pulse">[docs]</a>
+    <span class="nd">@add_to_source</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_point_pulse</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">position</span><span class="p">,</span>
+        <span class="n">duration</span><span class="p">,</span>
+        <span class="n">amplitude</span><span class="p">,</span>
+        <span class="n">delay</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">source</span><span class="o">.</span><span class="n">PointPulseSource</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add a Gaussian point pulse.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        position : tuple</span>
+<span class="sd">            Physical (x, y) lengths, axis names, or percentages of the sampled extent.</span>
+<span class="sd">        duration : time</span>
+<span class="sd">            Time from the pulse peak to its 1/e amplitude.</span>
+<span class="sd">        amplitude : float</span>
+<span class="sd">            Peak electric-field amplitude in solver units.</span>
+<span class="sd">        delay : time</span>
+<span class="sd">            Time of the pulse peak. Defaults to zero seconds.</span>
+<span class="sd">        edgecolor : color</span>
+<span class="sd">            Edge color accepted by the native model.</span>
+<span class="sd">        facecolor : color</span>
+<span class="sd">            Matplotlib fill or marker color.</span>
+<span class="sd">        alpha : float</span>
+<span class="sd">            Appearance opacity between zero and one.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        PointPulseSource</span>
+<span class="sd">            Configured object on the experiment grid.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">source</span><span class="o">.</span><span class="n">PointPulseSource</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
+            <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span>
+            <span class="n">amplitude</span><span class="o">=</span><span class="n">amplitude</span><span class="p">,</span>
+            <span class="n">delay</span><span class="o">=</span><span class="n">delay</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="n">edgecolor</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="n">facecolor</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_line_source">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_line_source">[docs]</a>
+    <span class="nd">@add_to_source</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_line_source</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">position_0</span><span class="p">,</span>
+        <span class="n">position_1</span><span class="p">,</span>
+        <span class="n">wavelength</span><span class="p">,</span>
+        <span class="n">amplitude</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">source</span><span class="o">.</span><span class="n">LineWaveSource</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add a continuous line source at one or more wavelengths.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        position_0 : tuple</span>
+<span class="sd">            Start (x, y) in physical lengths, axis names, or percentages.</span>
+<span class="sd">        position_1 : tuple</span>
+<span class="sd">            End (x, y) in physical lengths, axis names, or percentages.</span>
+<span class="sd">        wavelength : length or array of lengths</span>
+<span class="sd">            Vacuum wavelength(s), one per amplitude.</span>
+<span class="sd">        amplitude : float or 1-D array</span>
+<span class="sd">            Electric-field amplitude in solver units, one per wavelength.</span>
+<span class="sd">        edgecolor : color</span>
+<span class="sd">            Edge color accepted by the native model.</span>
+<span class="sd">        facecolor : color</span>
+<span class="sd">            Matplotlib fill or marker color.</span>
+<span class="sd">        alpha : float</span>
+<span class="sd">            Appearance opacity between zero and one.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        LineWaveSource</span>
+<span class="sd">            Configured object on the experiment grid.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">source</span><span class="o">.</span><span class="n">LineWaveSource</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">position_0</span><span class="o">=</span><span class="n">position_0</span><span class="p">,</span>
+            <span class="n">position_1</span><span class="o">=</span><span class="n">position_1</span><span class="p">,</span>
+            <span class="n">wavelength</span><span class="o">=</span><span class="n">wavelength</span><span class="p">,</span>
+            <span class="n">amplitude</span><span class="o">=</span><span class="n">amplitude</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="n">edgecolor</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="n">facecolor</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_line_pulse">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_line_pulse">[docs]</a>
+    <span class="nd">@add_to_source</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_line_pulse</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">position_0</span><span class="p">,</span>
+        <span class="n">position_1</span><span class="p">,</span>
+        <span class="n">duration</span><span class="p">,</span>
+        <span class="n">amplitude</span><span class="p">,</span>
+        <span class="n">delay</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">source</span><span class="o">.</span><span class="n">LinePulseSource</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add a Gaussian line pulse.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        position_0 : tuple</span>
+<span class="sd">            Start (x, y) in physical lengths, axis names, or percentages.</span>
+<span class="sd">        position_1 : tuple</span>
+<span class="sd">            End (x, y) in physical lengths, axis names, or percentages.</span>
+<span class="sd">        duration : time</span>
+<span class="sd">            Time from the pulse peak to its 1/e amplitude.</span>
+<span class="sd">        amplitude : float</span>
+<span class="sd">            Peak electric-field amplitude in solver units.</span>
+<span class="sd">        delay : time</span>
+<span class="sd">            Time of the pulse peak. Defaults to zero seconds.</span>
+<span class="sd">        edgecolor : color</span>
+<span class="sd">            Edge color accepted by the native model.</span>
+<span class="sd">        facecolor : color</span>
+<span class="sd">            Matplotlib fill or marker color.</span>
+<span class="sd">        alpha : float</span>
+<span class="sd">            Appearance opacity between zero and one.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        LinePulseSource</span>
+<span class="sd">            Configured object on the experiment grid.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">source</span><span class="o">.</span><span class="n">LinePulseSource</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">position_0</span><span class="o">=</span><span class="n">position_0</span><span class="p">,</span>
+            <span class="n">position_1</span><span class="o">=</span><span class="n">position_1</span><span class="p">,</span>
+            <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span>
+            <span class="n">amplitude</span><span class="o">=</span><span class="n">amplitude</span><span class="p">,</span>
+            <span class="n">delay</span><span class="o">=</span><span class="n">delay</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="n">edgecolor</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="n">facecolor</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_point_detector">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_point_detector">[docs]</a>
+    <span class="nd">@add_to_detector</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_point_detector</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">position</span><span class="p">,</span>
+        <span class="n">coherent</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"green"</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"green"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+        <span class="n">rotation</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PointDetector</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Sample the electric field at one grid cell.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        position : tuple</span>
+<span class="sd">            Physical (x, y) lengths, axis names, or percentages of the sampled extent.</span>
+<span class="sd">        coherent : bool</span>
+<span class="sd">            Keep signed samples in detector.data, or magnitudes when False.</span>
+<span class="sd">        facecolor : color</span>
+<span class="sd">            Matplotlib fill or marker color.</span>
+<span class="sd">        edgecolor : color</span>
+<span class="sd">            Edge color accepted by the native model.</span>
+<span class="sd">        alpha : float</span>
+<span class="sd">            Appearance opacity between zero and one.</span>
+<span class="sd">        rotation : float</span>
+<span class="sd">            Rotation angle in degrees.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        PointDetector</span>
+<span class="sd">            Configured object on the experiment grid.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">PointDetector</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
+            <span class="n">coherent</span><span class="o">=</span><span class="n">coherent</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="n">facecolor</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="n">edgecolor</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+            <span class="n">rotation</span><span class="o">=</span><span class="n">rotation</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_flux_monitor">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_flux_monitor">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_flux_monitor</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">position_0</span><span class="p">,</span>
+        <span class="n">position_1</span><span class="p">,</span>
+        <span class="n">normal</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FluxMonitor</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Record power flux along an axis-aligned line.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        position_0 : tuple</span>
+<span class="sd">            Start (x, y) in physical lengths, axis names, or percentages.</span>
+<span class="sd">        position_1 : tuple</span>
+<span class="sd">            End (x, y) in physical lengths, axis names, or percentages.</span>
+<span class="sd">        normal : int</span>
+<span class="sd">            Orientation (+1 or -1) along x for vertical lines or y for horizontal lines.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        FluxMonitor</span>
+<span class="sd">            Configured object on the experiment grid.</span>
+<span class="sd">        """</span>
+        <span class="n">monitor</span> <span class="o">=</span> <span class="n">FluxMonitor</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">position_0</span><span class="o">=</span><span class="n">position_0</span><span class="p">,</span>
+            <span class="n">position_1</span><span class="o">=</span><span class="n">position_1</span><span class="p">,</span>
+            <span class="n">normal</span><span class="o">=</span><span class="n">normal</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">flux_monitors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">monitor</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">monitor</span></div>
+
+
+<div class="viewcode-block" id="Experiment.get_sigma">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.get_sigma">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_sigma</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Retrieve the sigma values for the PML.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        tuple[numpy.ndarray, numpy.ndarray]</span>
+<span class="sd">            Conductivity meshes for the x and y directions.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pml</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">sigma_x</span><span class="p">,</span> <span class="n">sigma_y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pml</span><span class="o">.</span><span class="n">sigma_x</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">pml</span><span class="o">.</span><span class="n">sigma_y</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">zero_conductivity</span> <span class="o">=</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span>
+            <span class="n">sigma_x</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">*</span> <span class="n">zero_conductivity</span>
+            <span class="n">sigma_y</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">*</span> <span class="n">zero_conductivity</span>
+
+        <span class="k">for</span> <span class="n">component</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">components</span><span class="p">:</span>
+            <span class="n">component</span><span class="o">.</span><span class="n">add_to_sigma_mesh</span><span class="p">(</span><span class="n">sigma_x</span><span class="p">)</span>
+            <span class="n">component</span><span class="o">.</span><span class="n">add_to_sigma_mesh</span><span class="p">(</span><span class="n">sigma_y</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">sigma_x</span><span class="p">,</span> <span class="n">sigma_y</span></div>
+
+
+<div class="viewcode-block" id="Experiment.get_epsilon">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.get_epsilon">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_epsilon</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Construct the epsilon mesh with contributions from all components.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        numpy.ndarray</span>
+<span class="sd">            The epsilon mesh.</span>
+<span class="sd">        """</span>
+        <span class="n">epsilon_r_mesh</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">component</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">components</span><span class="p">:</span>
+            <span class="n">component</span><span class="o">.</span><span class="n">add_to_epsilon_r_mesh</span><span class="p">(</span><span class="n">epsilon_r_mesh</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">epsilon_r_mesh</span> <span class="o">*</span> <span class="n">Physics</span><span class="o">.</span><span class="n">epsilon_0</span></div>
+
+
+<div class="viewcode-block" id="Experiment.run">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.run">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">store_fields</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">store_every</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">field_every</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">detector_every</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">field_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimulationResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Execute this setup and return a SimulationResult.</span>
+
+<span class="sd">        Set store_fields=False for detector/flux-only output. store_every is</span>
+<span class="sd">        the default cadence; field_every and detector_every override it</span>
+<span class="sd">        independently. field_path writes fields directly to a new .npy file</span>
+<span class="sd">        with a coordinate/timestamp sidecar. Existing files are never replaced.</span>
+<span class="sd">        Legacy Ez_t, recorded_time_stamp and detector.data remain available.</span>
+<span class="sd">        See execution.run for parameter details.</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.execution</span><span class="w"> </span><span class="kn">import</span> <span class="n">run</span>
+
+        <span class="k">return</span> <span class="n">run</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">store_fields</span><span class="o">=</span><span class="n">store_fields</span><span class="p">,</span>
+            <span class="n">store_every</span><span class="o">=</span><span class="n">store_every</span><span class="p">,</span>
+            <span class="n">field_every</span><span class="o">=</span><span class="n">field_every</span><span class="p">,</span>
+            <span class="n">detector_every</span><span class="o">=</span><span class="n">detector_every</span><span class="p">,</span>
+            <span class="n">field_path</span><span class="o">=</span><span class="n">field_path</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_require_field_history</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">Ez_t</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">"No field history was stored. Re-run with store_fields=True to plot or render fields."</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">Ez_t</span>
+
+    <span class="nd">@wraps</span><span class="p">(</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_frame</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_frame</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_require_field_history</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">plot_frame</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+    <span class="nd">@wraps</span><span class="p">(</span><span class="n">visualization</span><span class="o">.</span><span class="n">render_propagation</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_propagation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_require_field_history</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">render_propagation</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Martin Poinsinet de Sivry-Houle.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>
