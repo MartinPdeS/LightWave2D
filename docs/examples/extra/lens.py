@@ -1,67 +1,46 @@
 """
-Lens focusing
-=============
+Watch a wave pass through a convex lens
+=======================================
 
-Observe propagation through one dielectric lens. The animation is the single
-result of this example.
+Illuminate a dielectric lens with a vertical line source and follow the field
+past its exit surface. The incident wavefront spans the lens aperture. The
+stored time window includes propagation from the source, through the glass
+and into the region where the transmitted wavefront narrows.
 """
 
-# %%
-# Importing the necessary packages
 from TypedUnit import ureg
-from MPSPlots import colormaps
-
-from LightWave2D.grid import Grid
+from LightWave2D import Material
 from LightWave2D.experiment import Experiment
+from LightWave2D.grid import Grid
 
-# %%
-# Define the simulation grid
-grid = Grid(
-    resolution=0.1 * ureg.micrometer,  # Grid resolution in meters
-    size_x=60 * ureg.micrometer,  # Grid size in the x direction in meters
-    size_y=30 * ureg.micrometer,  # Grid size in the y direction in meters
-    n_steps=100,  # Number of time steps for the simulation
-)
-
-# Initialize the experiment with the defined grid
+um = ureg.micrometer
+grid = Grid(resolution=0.1 * um, size_x=24 * um, size_y=14 * um)
 experiment = Experiment(grid=grid)
-
-
-# %%
-# Add a lens scatterer to the experiment
-scatterer = experiment.add_lens(
-    position=("35%", "50%"),  # Center position of the lens
-    epsilon_r=2,  # Relative permittivity of the lens
-    curvature=10 * ureg.micrometer,  # Curvature of the lens in meters
-    width=5 * ureg.micrometer,  # Width of the lens in meters
+experiment.add_lens(
+    position=(9 * um, 7 * um),
+    curvature=6 * um,
+    width=3 * um,
+    material=Material(refractive_index=1.55),
 )
-
-# %%
-# Add a point source to the experiment
-source = experiment.add_point_source(
-    wavelength=1550 * ureg.nanometer,  # Wavelength of the source in meters
-    position=("10%", "50%"),  # Position of the source
-    amplitude=10,  # Amplitude of the source
+experiment.add_line_source(
+    position_0=(3 * um, 2 * um),
+    position_1=(3 * um, 12 * um),
+    wavelength=1.55 * um,
+    amplitude=1,
 )
+experiment.add_pml(width="10%", sigma_max=5000 * ureg.siemens / ureg.meter)
 
 # %%
-# Add a perfectly matched layer (PML) to absorb boundary reflections
-experiment.add_pml(
-    order=1,  # Order of the PML polynomial profile
-    width="10%",  # Width of the PML region as a percentage of grid size
-    sigma_max=500 * (ureg.siemens / ureg.meter),  # Maximum conductivity for the PML
-)
-
-
-# Run the FDTD simulation
-experiment.run()
+# A 100 fs exposure lets light travel about 30 µm in vacuum. Inspect the field
+# after it has crossed the lens. This is the instantaneous electric field;
+# positive and negative lobes alternate as the optical phase evolves.
+result = experiment.run(duration=100 * ureg.femtosecond, field_every=10)
+result.plot_frame(time=85 * ureg.femtosecond)
 
 # %%
-# Animate lens focusing.
-animation = experiment.render_propagation(
-    skip_frame=5,  # Number of frames to skip in the animation
-    colormap=colormaps.polytechnique.red_black_blue,  # Colormap for the animation
-    enhance_contrast=4,  # Enhance contrast for better visualization
-    save_as="./lens.gif",  # Save the animation as a GIF file
-    fps=30,
+# Animate every recorded frame. To estimate a focal position quantitatively,
+# sample a wavelength-resolved field along the optical axis and compare it
+# with an empty-domain run at the same illumination.
+animation = result.render_propagation(
+    skip_frame=1, enhance_contrast=2, save_as="lens.gif", fps=20
 )

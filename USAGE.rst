@@ -25,12 +25,17 @@ Choose a guide
 Runnable component examples
 ---------------------------
 
-The `circular scatterer <docs/examples/scattering/spherical.py>`,
-`lens <docs/examples/extra/lens.py>` and
-`ring resonator <docs/examples/extra/resonator.py>` scripts build their own
+The `circular scatterer <docs/examples/scattering/spherical.py>`_,
+`lens <docs/examples/extra/lens.py>`_ and
+`ring resonator <docs/examples/extra/resonator.py>`_ scripts build their own
 grids and save propagation animations. The
-`detector-only example <docs/examples/detector/detector_only.py>` records
+`detector-only example <docs/examples/detector/detector_only.py>`_ records
 a time trace without allocating field frames.
+
+For quantitative examples, compare the
+`launched and measured power of two guided modes <docs/examples/extra/guided_mode_power.py>`_,
+`reflection and transmission spectra <docs/examples/scattering/reference_flux.py>`_
+or `field maps at two wavelengths <docs/examples/detector/two_wavelength_maps.py>`_.
 
 For build requirements, test commands and contribution instructions, see the
 `contributor guide <CONTRIBUTING.md>`_.

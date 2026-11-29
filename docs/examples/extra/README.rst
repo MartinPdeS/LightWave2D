@@ -1,8 +1,9 @@
 .. _extra_index:
 
-Guided-wave components
-----------------------
+Optical components
+------------------
 
-One page, one component: :doc:`lens` covers focusing geometry,
-:doc:`waveguide` covers guided propagation, and :doc:`resonator` covers the
-ring-resonator layout.
+Use :doc:`lens` to follow a wavefront across a convex lens and
+:doc:`waveguide` to explore a straight dielectric guide.
+:doc:`guided_mode_power` compares two incident modes at the same requested
+power. :doc:`resonator` shows where the guided field couples to a nearby ring.

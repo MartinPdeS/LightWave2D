@@ -88,3 +88,7 @@ Measurements
 Add a point detector before running the experiment. Retrieve its signed field
 and physical sample times together with ``trace = result.trace(detector)``.
 Use ``trace.ez`` and ``trace.time`` for a time-domain measurement.
+
+Before running the solver, :doc:`check the material at selected grid cells <gallery/scattering/material_layout>`.
+When refining the grid, :doc:`compare pulse arrivals at fixed duration <gallery/detector/fixed_duration>`
+so each probe observes the same physical time window.

@@ -69,3 +69,12 @@ Keep the ``.npy`` field file and its ``.npy.metadata.npz`` companion together
 under their original base name. The solver writes the metadata on completion.
 A new run requires an unused output path. For a completed recording use
 ``SimulationResult.load_fields(path)`` to reopen the fields read-only.
+
+Phase jumps between neighboring pixels
+--------------------------------------
+
+Inspect the amplitude at those pixels first. Phase is poorly determined near
+a field null. A jump of nearly a full turn can also come from wrapping the
+phase into the interval from minus pi to pi. The
+:doc:`two-wavelength example <gallery/detector/two_wavelength_maps>` plots
+amplitude alongside phase and checks the Fourier sign against an independent time trace.

@@ -80,3 +80,7 @@ example, a duration of 4.3 steps runs through step five. The grid's default
 timestamps and the Courant step stay fixed. Use the timestamps on the result
 for comparisons across grids. Field or detector decimation can omit the last
 solver step from the respective output.
+
+Compare :doc:`two mode profiles and their measured launch powers <gallery/extra/guided_mode_power>`,
+or follow :doc:`the two-wavelength map example <gallery/detector/two_wavelength_maps>`
+to verify a field phasor against a sampled time trace.

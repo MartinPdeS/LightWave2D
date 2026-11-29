@@ -21,6 +21,10 @@ field map and a time trace.
      - :doc:`usage` explains field and detector sampling, memory and disk output.
    * - Measuring reflection or transmission
      - :doc:`measurements` walks through a reference run and signed flux calculation.
+   * - Launching a guided mode
+     - :doc:`guided_propagation` connects the mode profile, source power and wavelength-resolved field.
+   * - Finding a runnable experiment
+     - :doc:`gallery` groups scripts and notebooks by the question they answer.
    * - Looking up a parameter or return value
      - :doc:`code` lists the public classes and factory methods.
    * - Understanding a result that looks wrong
