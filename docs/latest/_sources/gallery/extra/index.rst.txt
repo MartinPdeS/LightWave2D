@@ -2,12 +2,13 @@
 
 .. _extra_index:
 
-Guided-wave components
-----------------------
+Optical components
+------------------
 
-One page, one component: :doc:`lens` covers focusing geometry,
-:doc:`waveguide` covers guided propagation, and :doc:`resonator` covers the
-ring-resonator layout.
+Use :doc:`lens` to follow a wavefront across a convex lens and
+:doc:`waveguide` to explore a straight dielectric guide.
+:doc:`guided_mode_power` compares two incident modes at the same requested
+power. :doc:`resonator` shows where the guided field couples to a nearby ring.
 
 
 .. raw:: html
@@ -23,7 +24,24 @@ ring-resonator layout.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Observe propagation through one dielectric lens. The animation is the single result of this example.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A straight dielectric strip supports more than one transverse field profile. Launch each mode separately with the same 2 W/m input and compare its signed electric profile with the power that actually crosses two monitor lines.">
+
+.. only:: html
+
+  .. image:: /gallery/extra/images/thumb/sphx_glr_guided_mode_power_thumb.png
+    :alt:
+
+  :doc:`/gallery/extra/guided_mode_power`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measure the power carried by two guided modes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Illuminate a dielectric lens with a vertical line source and follow the field past its exit surface. The incident wavefront spans the lens aperture. The stored time window includes propagation from the source, through the glass and into the region where the transmitted wavefront narrows.">
 
 .. only:: html
 
@@ -34,13 +52,13 @@ ring-resonator layout.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Lens focusing</div>
+      <div class="sphx-glr-thumbnail-title">Watch a wave pass through a convex lens</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the setup and execution of a ring resonator experiment using LightWave2D. We will define the simulation grid, add a ring resonator scatterer, a point source, apply a perfectly matched layer (PML), run the simulation, and visualize the results.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Launch the fundamental mode into a straight bus and watch field enter a nearby ring. The coupling gap is measured between the material edges. A single illumination wavelength reveals whether the ring is excited; locating a resonance requires measuring its response across wavelength.">
 
 .. only:: html
 
@@ -51,7 +69,7 @@ ring-resonator layout.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Ring Resonator</div>
+      <div class="sphx-glr-thumbnail-title">Couple a bus waveguide to a dielectric ring</div>
     </div>
 
 
@@ -82,6 +100,7 @@ ring-resonator layout.
 .. toctree::
    :hidden:
 
+   /gallery/extra/guided_mode_power
    /gallery/extra/lens
    /gallery/extra/resonator
    /gallery/extra/waveguide

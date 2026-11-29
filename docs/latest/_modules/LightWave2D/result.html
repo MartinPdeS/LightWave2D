@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LightWave2D.result &#8212; LightWave2D 0.11.0 documentation</title>
+    <title>LightWave2D.result &#8212; LightWave2D 0.11.1 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=1a9b1e2b"></script>
+    <script src="../../_static/documentation_options.js?v=b3db6a4d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.0" />
+  <meta name="docsearch:version" content="0.11.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -134,8 +134,8 @@
     
     
     
-    <img src="../../_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.0 documentation - Home"/>
-    <img src="../../_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.0 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.1 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.1 documentation - Home"/>
   
   
 </a></div>
@@ -179,8 +179,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../gallery.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../guided_propagation.html">
+    Guided propagation
   </a>
 </li>
 
@@ -192,6 +192,13 @@
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../gallery.html">
+    Examples
+  </a>
+</li>
+
+
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="../../troubleshooting.html">
     Troubleshooting
@@ -372,6 +379,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guided_propagation.html">
+    Guided propagation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../gallery.html">
     Examples
   </a>
@@ -535,11 +549,13 @@
   <h1>Source code for LightWave2D.result</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""Stored outputs of one simulation, independent of subsequent runs."""</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleNamespace</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D</span><span class="w"> </span><span class="kn">import</span> <span class="n">visualization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.field_maps</span><span class="w"> </span><span class="kn">import</span> <span class="n">FieldMap</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.guided_modes</span><span class="w"> </span><span class="kn">import</span> <span class="n">GuidedMode</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.monitors</span><span class="w"> </span><span class="kn">import</span> <span class="n">FieldSpectrum</span><span class="p">,</span> <span class="n">FluxRecord</span><span class="p">,</span> <span class="n">fourier</span>
 
 
@@ -608,6 +624,54 @@
     <span class="n">flux</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">()</span>
     <span class="n">field_path</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">flux_monitors</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">_field_maps</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">_guided_modes</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<div class="viewcode-block" id="SimulationResult.field_map">
+<a class="viewcode-back" href="../../code.html#LightWave2D.result.SimulationResult.field_map">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">field_map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">monitor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FieldMap</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Look up a streamed field map from this run.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        monitor : FieldMonitor</span>
+<span class="sd">            Handle returned by add_field_monitor before the run.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        FieldMap</span>
+<span class="sd">            Complex amplitudes with axes (wavelength, x, y) and physical coordinates.</span>
+<span class="sd">        """</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_field_maps</span><span class="p">[</span><span class="n">monitor</span><span class="p">]</span>
+        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"This field monitor was not recorded in this result."</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="SimulationResult.guided_mode">
+<a class="viewcode-back" href="../../code.html#LightWave2D.result.SimulationResult.guided_mode">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">guided_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GuidedMode</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Look up the incident eigenmode used by this run.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        source : GuidedModeSource</span>
+<span class="sd">            Handle returned by add_guided_mode_source before the run.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        GuidedMode</span>
+<span class="sd">            Transverse positions, normalized peak electric field and effective index.</span>
+<span class="sd">        """</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_guided_modes</span><span class="p">[</span><span class="n">source</span><span class="p">]</span>
+        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"This guided source was not used in this result."</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span></div>
+
 
 <div class="viewcode-block" id="SimulationResult.trace">
 <a class="viewcode-back" href="../../code.html#LightWave2D.result.SimulationResult.trace">[docs]</a>
@@ -688,6 +752,8 @@
         <span class="o">*</span><span class="p">,</span>
         <span class="n">detector_time_stamp</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">flux</span><span class="o">=</span><span class="p">(),</span>
+        <span class="n">field_maps</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">guided_modes</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">field_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
         <span class="n">grid</span> <span class="o">=</span> <span class="n">SimpleNamespace</span><span class="p">(</span>
@@ -710,6 +776,8 @@
             <span class="n">flux</span><span class="p">,</span>
             <span class="n">field_path</span><span class="p">,</span>
             <span class="nb">tuple</span><span class="p">(</span><span class="n">experiment</span><span class="o">.</span><span class="n">flux_monitors</span><span class="p">),</span>
+            <span class="n">field_maps</span> <span class="ow">or</span> <span class="p">{},</span>
+            <span class="n">guided_modes</span> <span class="ow">or</span> <span class="p">{},</span>
         <span class="p">)</span></div>
 
 

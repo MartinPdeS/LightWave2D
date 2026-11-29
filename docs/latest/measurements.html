@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Spectra and power-flux monitors &#8212; LightWave2D 0.11.0 documentation</title>
+    <title>Spectra and power-flux monitors &#8212; LightWave2D 0.11.1 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=1a9b1e2b"></script>
+    <script src="_static/documentation_options.js?v=b3db6a4d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -62,12 +62,12 @@
     <link rel="icon" href="_static/lightwave2d-favicon.svg"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Examples by task" href="gallery.html" />
+    <link rel="next" title="Launch and map a guided mode" href="guided_propagation.html" />
     <link rel="prev" title="Recording and reopening results" href="usage.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.0" />
+  <meta name="docsearch:version" content="0.11.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -137,8 +137,8 @@
     
     
     
-    <img src="_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.0 documentation - Home"/>
-    <img src="_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.0 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.1 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.1 documentation - Home"/>
   
   
 </a></div>
@@ -182,8 +182,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="gallery.html">
-    Examples
+  <a class="nav-link nav-internal" href="guided_propagation.html">
+    Guided propagation
   </a>
 </li>
 
@@ -195,6 +195,13 @@
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="gallery.html">
+    Examples
+  </a>
+</li>
+
+
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="troubleshooting.html">
     Troubleshooting
@@ -372,6 +379,13 @@
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#" aria-current="page">
     Measurements
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guided_propagation.html">
+    Guided propagation
   </a>
 </li>
 
@@ -579,16 +593,24 @@ interval lowers the Nyquist frequency, 1/(2 Δt).</p>
 <p>A flux monitor integrates the signed Poynting flux along an axis-aligned line.
 For a source propagating in positive x, place vertical monitors upstream and
 downstream of the structure, outside sources and absorbing layers:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D</span><span class="w"> </span><span class="kn">import</span> <span class="n">Material</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Experiment</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Grid</span>
 
-<span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="mf">0.125</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span> <span class="n">size_x</span><span class="o">=</span><span class="mi">20</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span>
-            <span class="n">size_y</span><span class="o">=</span><span class="mi">12</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span> <span class="n">n_steps</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">strict_positions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">um</span> <span class="o">=</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="p">(</span>
+    <span class="n">resolution</span><span class="o">=</span><span class="mf">0.125</span> <span class="o">*</span> <span class="n">um</span><span class="p">,</span> <span class="n">size_x</span><span class="o">=</span><span class="mi">20</span> <span class="o">*</span> <span class="n">um</span><span class="p">,</span> <span class="n">size_y</span><span class="o">=</span><span class="mi">12</span> <span class="o">*</span> <span class="n">um</span><span class="p">,</span> <span class="n">strict_positions</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
 <span class="n">experiment</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">)</span>
 <span class="n">experiment</span><span class="o">.</span><span class="n">add_line_pulse</span><span class="p">(</span>
-    <span class="n">position_0</span><span class="o">=</span><span class="p">(</span><span class="s2">"20%"</span><span class="p">,</span> <span class="s2">"25%"</span><span class="p">),</span> <span class="n">position_1</span><span class="o">=</span><span class="p">(</span><span class="s2">"20%"</span><span class="p">,</span> <span class="s2">"75%"</span><span class="p">),</span>
-    <span class="n">amplitude</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">femtosecond</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mi">6</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">femtosecond</span><span class="p">,</span>
+    <span class="n">position_0</span><span class="o">=</span><span class="p">(</span><span class="s2">"20%"</span><span class="p">,</span> <span class="s2">"25%"</span><span class="p">),</span>
+    <span class="n">position_1</span><span class="o">=</span><span class="p">(</span><span class="s2">"20%"</span><span class="p">,</span> <span class="s2">"75%"</span><span class="p">),</span>
+    <span class="n">amplitude</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">duration</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">femtosecond</span><span class="p">,</span>
+    <span class="n">delay</span><span class="o">=</span><span class="mi">6</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">femtosecond</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">experiment</span><span class="o">.</span><span class="n">add_pml</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="s2">"10%"</span><span class="p">,</span> <span class="n">sigma_max</span><span class="o">=</span><span class="mi">5000</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">)</span>
 <span class="n">upstream</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">add_flux_monitor</span><span class="p">(</span>
@@ -597,24 +619,28 @@ downstream of the structure, outside sources and absorbing layers:</p>
 <span class="n">downstream</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">add_flux_monitor</span><span class="p">(</span>
     <span class="n">position_0</span><span class="o">=</span><span class="p">(</span><span class="s2">"80%"</span><span class="p">,</span> <span class="s2">"20%"</span><span class="p">),</span> <span class="n">position_1</span><span class="o">=</span><span class="p">(</span><span class="s2">"80%"</span><span class="p">,</span> <span class="s2">"80%"</span><span class="p">),</span> <span class="n">normal</span><span class="o">=</span><span class="mi">1</span>
 <span class="p">)</span>
-<span class="n">reference</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">store_fields</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">detector_every</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">duration</span> <span class="o">=</span> <span class="mi">120</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">femtosecond</span>
+<span class="n">reference</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">store_fields</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-<span class="c1"># Add the structure of interest, keeping source and monitor settings fixed.</span>
-<span class="n">experiment</span><span class="o">.</span><span class="n">add_circle</span><span class="p">(</span>
-    <span class="n">position</span><span class="o">=</span><span class="p">(</span><span class="s2">"55%"</span><span class="p">,</span> <span class="s2">"50%"</span><span class="p">),</span> <span class="n">radius</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span> <span class="n">epsilon_r</span><span class="o">=</span><span class="mi">4</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">experiment</span><span class="o">.</span><span class="n">add_circle</span><span class="p">(</span>
+    <span class="n">position</span><span class="o">=</span><span class="p">(</span><span class="s2">"55%"</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">),</span> <span class="n">radius</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">um</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="n">Material</span><span class="p">(</span><span class="n">refractive_index</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="p">)</span>
-<span class="n">sample</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">store_fields</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">detector_every</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-
+<span class="n">sample</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">store_fields</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">incident</span> <span class="o">=</span> <span class="n">reference</span><span class="o">.</span><span class="n">flux_record</span><span class="p">(</span><span class="n">upstream</span><span class="p">)</span><span class="o">.</span><span class="n">spectrum</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">"boxcar"</span><span class="p">)</span>
 <span class="n">reflected</span> <span class="o">=</span> <span class="n">sample</span><span class="o">.</span><span class="n">flux_record</span><span class="p">(</span><span class="n">upstream</span><span class="p">)</span><span class="o">.</span><span class="n">spectrum</span><span class="p">(</span>
     <span class="n">window</span><span class="o">=</span><span class="s2">"boxcar"</span><span class="p">,</span> <span class="n">subtract</span><span class="o">=</span><span class="n">reference</span><span class="o">.</span><span class="n">flux_record</span><span class="p">(</span><span class="n">upstream</span><span class="p">)</span>
 <span class="p">)</span>
-<span class="n">reflection</span> <span class="o">=</span> <span class="o">-</span><span class="n">reflected</span><span class="o">.</span><span class="n">normalized</span><span class="p">(</span><span class="n">incident</span><span class="p">)</span>
-<span class="n">transmission</span> <span class="o">=</span> <span class="n">sample</span><span class="o">.</span><span class="n">flux_record</span><span class="p">(</span><span class="n">downstream</span><span class="p">)</span><span class="o">.</span><span class="n">spectrum</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">"boxcar"</span><span class="p">)</span><span class="o">.</span><span class="n">normalized</span><span class="p">(</span>
-    <span class="n">reference</span><span class="o">.</span><span class="n">flux_record</span><span class="p">(</span><span class="n">downstream</span><span class="p">)</span><span class="o">.</span><span class="n">spectrum</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">"boxcar"</span><span class="p">)</span>
-<span class="p">)</span>
+<span class="n">outgoing</span> <span class="o">=</span> <span class="n">sample</span><span class="o">.</span><span class="n">flux_record</span><span class="p">(</span><span class="n">downstream</span><span class="p">)</span><span class="o">.</span><span class="n">spectrum</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">"boxcar"</span><span class="p">)</span>
+<span class="n">baseline</span> <span class="o">=</span> <span class="n">reference</span><span class="o">.</span><span class="n">flux_record</span><span class="p">(</span><span class="n">downstream</span><span class="p">)</span><span class="o">.</span><span class="n">spectrum</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">"boxcar"</span><span class="p">)</span>
+<span class="n">reflection</span> <span class="o">=</span> <span class="o">-</span><span class="n">reflected</span><span class="o">.</span><span class="n">normalized</span><span class="p">(</span><span class="n">incident</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<span class="n">transmission</span> <span class="o">=</span> <span class="n">outgoing</span><span class="o">.</span><span class="n">normalized</span><span class="p">(</span><span class="n">baseline</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+
 </pre></div>
 </div>
+<p>See the <a class="reference internal" href="gallery/scattering/reference_flux.html"><span class="doc">reference powers and normalized spectra</span></a>
+for the resulting plots and downloadable script.</p>
 <p>The upstream monitor points toward positive x. A returning wave carries
 negative flux there, hence the minus sign in <code class="docutils literal notranslate"><span class="pre">reflection</span></code>. The downstream
 ratio compares the power crossing the same finite aperture with and without
@@ -622,8 +648,8 @@ the circle. Some scattered power can travel outside these two lines.</p>
 <p>Reflection subtraction operates on electric and magnetic fields before forming
 power. Field subtraction requires matching monitor geometry, sampling and normal. Use identical
 run durations and spectral windows, and capture the complete pulse response.
-Weak reference bins (below <code class="docutils literal notranslate"><span class="pre">cutoff=1e-6</span></code> times the largest absolute reference
-power) return NaN instead of unstable ratios. Normalization assumes the
+The example sets <code class="docutils literal notranslate"><span class="pre">cutoff=0.01</span></code> to keep bins with reference power above 1%
+of its peak magnitude. The default cutoff is 1e-6. Rejected bins return NaN. Normalization assumes the
 reference monitor measures the intended incident flux; finite apertures and
 unwanted boundary returns affect the interpretation.</p>
 <p><code class="docutils literal notranslate"><span class="pre">normal=1</span></code> points along positive x for vertical monitors and positive y for
@@ -660,11 +686,11 @@ to a matching reference run.</p>
       </div>
     </a>
     <a class="right-next"
-       href="gallery.html"
+       href="guided_propagation.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Examples by task</p>
+        <p class="prev-next-title">Launch and map a guided mode</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -698,7 +724,7 @@ to a matching reference run.</p>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/LightWave2D/edit/v0.11.0/docs/source/measurements.rst">
+    <a href="https://github.com/MartinPdeS/LightWave2D/edit/v0.11.1/docs/source/measurements.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

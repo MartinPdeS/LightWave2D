@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Guided-wave components &#8212; LightWave2D 0.11.0 documentation</title>
+    <title>Optical components &#8212; LightWave2D 0.11.1 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=1a9b1e2b"></script>
+    <script src="../../_static/documentation_options.js?v=b3db6a4d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -62,12 +62,12 @@
     <link rel="icon" href="../../_static/lightwave2d-favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Lens focusing" href="lens.html" />
-    <link rel="prev" title="Field-history detector trace" href="../detector/source_detector.html" />
+    <link rel="next" title="Measure the power carried by two guided modes" href="guided_mode_power.html" />
+    <link rel="prev" title="Square Scatterer" href="../scattering/square.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.0" />
+  <meta name="docsearch:version" content="0.11.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -137,8 +137,8 @@
     
     
     
-    <img src="../../_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.0 documentation - Home"/>
-    <img src="../../_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.0 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.1 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.1 documentation - Home"/>
   
   
 </a></div>
@@ -181,9 +181,9 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="../../gallery.html">
-    Examples
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guided_propagation.html">
+    Guided propagation
   </a>
 </li>
 
@@ -195,6 +195,13 @@
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="../../gallery.html">
+    Examples
+  </a>
+</li>
+
+
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="../../troubleshooting.html">
     Troubleshooting
@@ -376,6 +383,13 @@
 </li>
 
 
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guided_propagation.html">
+    Guided propagation
+  </a>
+</li>
+
+
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../../gallery.html">
     Examples
@@ -496,23 +510,29 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../detector/index.html">Detector examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../detector/detector_only.html">Detector-only recording</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../detector/first_measurement.html">Measure a pulse beyond a dielectric circle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../detector/fixed_duration.html">Compare pulse arrival at a fixed physical duration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../detector/reopen_snapshot.html">Reopen a field snapshot at a physical time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../detector/source_detector.html">Field-history detector trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../detector/two_wavelength_maps.html">Separate two emitters by wavelength</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../scattering/index.html">Scattering Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/ellipse.html">Elliptic Scatterer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/material_layout.html">Check the refractive index of a patterned dielectric</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/pulse_response.html">Broadband pulse response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/reference_flux.html">Measure a scatterer against an empty-domain reference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/spherical.html">Circular Scatterer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/spherical_pulse.html">Circular Scatterer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/square.html">Square Scatterer</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../detector/index.html">Detector examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../detector/detector_only.html">Detector-only recording</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../detector/first_measurement.html">Measure a pulse beyond a dielectric circle</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../detector/source_detector.html">Field-history detector trace</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Guided-wave components</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="lens.html">Lens focusing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="resonator.html">Ring Resonator</a></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Optical components</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="guided_mode_power.html">Measure the power carried by two guided modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lens.html">Watch a wave pass through a convex lens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resonator.html">Couple a bus waveguide to a dielectric ring</a></li>
 <li class="toctree-l2"><a class="reference internal" href="waveguide.html">Waveguide</a></li>
 </ul>
 </details></li>
@@ -557,9 +577,9 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../../gallery.html" class="nav-link">Examples by task</a></li>
+    <li class="breadcrumb-item"><a href="../../gallery.html" class="nav-link">Coding examples</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Guided-wave components</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Optical components</span></li>
   </ul>
 </nav>
 </div>
@@ -576,17 +596,21 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="guided-wave-components">
-<span id="extra-index"></span><h1>Guided-wave components<a class="headerlink" href="#guided-wave-components" title="Link to this heading">#</a></h1>
-<p>One page, one component: <a class="reference internal" href="lens.html"><span class="doc">Lens focusing</span></a> covers focusing geometry,
-<a class="reference internal" href="waveguide.html"><span class="doc">Waveguide</span></a> covers guided propagation, and <a class="reference internal" href="resonator.html"><span class="doc">Ring Resonator</span></a> covers the
-ring-resonator layout.</p>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Observe propagation through one dielectric lens. The animation is the single result of this example."><img alt="" src="../../_images/sphx_glr_lens_thumb.png" />
-<p><a class="reference internal" href="lens.html"><span class="doc">Lens focusing</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Lens focusing</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the setup and execution of a ring resonator experiment using LightWave2D. We will define the simulation grid, add a ring resonator scatterer, a point source, apply a perfectly matched layer (PML), run the simulation, and visualize the results."><img alt="" src="../../_images/sphx_glr_resonator_thumb.png" />
-<p><a class="reference internal" href="resonator.html"><span class="doc">Ring Resonator</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Ring Resonator</div>
+  <section id="optical-components">
+<span id="extra-index"></span><h1>Optical components<a class="headerlink" href="#optical-components" title="Link to this heading">#</a></h1>
+<p>Use <a class="reference internal" href="lens.html"><span class="doc">Watch a wave pass through a convex lens</span></a> to follow a wavefront across a convex lens and
+<a class="reference internal" href="waveguide.html"><span class="doc">Waveguide</span></a> to explore a straight dielectric guide.
+<a class="reference internal" href="guided_mode_power.html"><span class="doc">Measure the power carried by two guided modes</span></a> compares two incident modes at the same requested
+power. <a class="reference internal" href="resonator.html"><span class="doc">Couple a bus waveguide to a dielectric ring</span></a> shows where the guided field couples to a nearby ring.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A straight dielectric strip supports more than one transverse field profile. Launch each mode separately with the same 2 W/m input and compare its signed electric profile with the power that actually crosses two monitor lines."><img alt="" src="../../_images/sphx_glr_guided_mode_power_thumb.png" />
+<p><a class="reference internal" href="guided_mode_power.html"><span class="doc">Measure the power carried by two guided modes</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Measure the power carried by two guided modes</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Illuminate a dielectric lens with a vertical line source and follow the field past its exit surface. The incident wavefront spans the lens aperture. The stored time window includes propagation from the source, through the glass and into the region where the transmitted wavefront narrows."><img alt="" src="../../_images/sphx_glr_lens_thumb.png" />
+<p><a class="reference internal" href="lens.html"><span class="doc">Watch a wave pass through a convex lens</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Watch a wave pass through a convex lens</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Launch the fundamental mode into a straight bus and watch field enter a nearby ring. The coupling gap is measured between the material edges. A single illumination wavelength reveals whether the ring is excited; locating a resonance requires measuring its response across wavelength."><img alt="" src="../../_images/sphx_glr_resonator_thumb.png" />
+<p><a class="reference internal" href="resonator.html"><span class="doc">Couple a bus waveguide to a dielectric ring</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Couple a bus waveguide to a dielectric ring</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Observe guided propagation in one straight dielectric waveguide. The animation is the single result of this example."><img alt="" src="../../_images/sphx_glr_waveguide_thumb.png" />
 <p><a class="reference internal" href="waveguide.html"><span class="doc">Waveguide</span></a></p>
   <div class="sphx-glr-thumbnail-title">Waveguide</div>
@@ -606,20 +630,20 @@ ring-resonator layout.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../detector/source_detector.html"
+       href="../scattering/square.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Field-history detector trace</p>
+        <p class="prev-next-title">Square Scatterer</p>
       </div>
     </a>
     <a class="right-next"
-       href="lens.html"
+       href="guided_mode_power.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Lens focusing</p>
+        <p class="prev-next-title">Measure the power carried by two guided modes</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -638,7 +662,7 @@ ring-resonator layout.</p>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/LightWave2D/edit/v0.11.0/docs/source/gallery/extra/index.rst">
+    <a href="https://github.com/MartinPdeS/LightWave2D/edit/v0.11.1/docs/source/gallery/extra/index.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

@@ -1,21 +1,42 @@
-Examples by task
-================
+Coding examples
+===============
 
-* :doc:`Measure a pulse beyond a dielectric circle <gallery/detector/first_measurement>`
-  records a signed probe trace and checks its sampling against the field history.
-* :doc:`Record only detector samples <gallery/detector/detector_only>` avoids
-  allocating a field movie when the output is a single signal.
-* :doc:`Animate a circular scatterer <gallery/scattering/spherical>` uses a
-  continuous line source and saves the field evolution as a GIF.
-* :doc:`Model an elliptical inclusion <gallery/scattering/ellipse>` illustrates
-  the field layout for an elliptical scatterer.
-* :doc:`Propagate through a lens <gallery/extra/lens>`,
-  :doc:`along a waveguide <gallery/extra/waveguide>`, or
-  :doc:`past a ring resonator <gallery/extra/resonator>` for component layouts.
+Start with :doc:`your first pulse measurement <gallery/detector/first_measurement>`
+to see a simulated field alongside its detector trace. Choose a section below
+to browse the examples by thumbnail. Each example includes its output and
+downloads for both a Python script and a Jupyter notebook.
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: Detectors and field measurements
+      :link: /gallery/detector/index
+      :link-type: doc
+
+      Compare pulse arrival times, map amplitude and phase at two wavelengths,
+      or reopen a field snapshot from disk.
+
+   .. grid-item-card:: Materials and scattering
+      :link: /gallery/scattering/index
+      :link-type: doc
+
+      Inspect a refractive-index map, watch a pulse scatter from an inclusion,
+      or measure reflection and transmission against a reference run.
+
+   .. grid-item-card:: Optical components
+      :link: /gallery/extra/index
+      :link-type: doc
+
+      Follow a wave through a lens, compare the power carried by two guided
+      modes, or watch a bus waveguide excite a ring.
+
+For examples from a development checkout, follow the
+:doc:`installation instructions <getting_started>` for that checkout.
 
 .. toctree::
-   :maxdepth: 1
+   :hidden:
+   :maxdepth: 2
 
-   gallery/scattering/index
-   gallery/detector/index
-   gallery/extra/index
+   /gallery/detector/index
+   /gallery/scattering/index
+   /gallery/extra/index

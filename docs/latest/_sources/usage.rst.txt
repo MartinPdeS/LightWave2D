@@ -115,3 +115,8 @@ not detector signals, flux records, or geometry overlays. Animation color-limit
 calculation scans one frame at a time to avoid a full-history temporary array.
 
 For frequency spectra and flux normalization, see :doc:`measurements`.
+
+The :doc:`disk-backed snapshot example <gallery/detector/reopen_snapshot>`
+reopens a recording, selects the frame nearest a physical time and compares
+its field with the original. To record frequency components throughout a
+region, see :doc:`the two-wavelength example <gallery/detector/two_wavelength_maps>`.

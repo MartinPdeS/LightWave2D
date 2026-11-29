@@ -8,6 +8,10 @@ Each page isolates one scatterer geometry or one broadband response. Start
 with :doc:`spherical` for a circular scatterer, then compare the square and
 ellipse. :doc:`spherical_pulse` focuses only on pulse propagation.
 
+Use :doc:`material_layout` to verify the rasterized geometry before a run.
+For a quantitative scattering measurement, :doc:`reference_flux` normalizes
+the reflected and transmitted flux to the incident spectrum.
+
 
 .. raw:: html
 
@@ -39,6 +43,23 @@ ellipse. :doc:`spherical_pulse` focuses only on pulse propagation.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="A device has a square pad and a circular inclusion made of the same glass. An air hole cuts through the pad. Before adding a source, inspect the index map and verify what a field sample sees in each region.">
+
+.. only:: html
+
+  .. image:: /gallery/scattering/images/thumb/sphx_glr_material_layout_thumb.png
+    :alt:
+
+  :doc:`/gallery/scattering/material_layout`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Check the refractive index of a patterned dielectric</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Excite a dielectric circle with a short pulse and measure the transmitted time trace. Pulse sources are useful when a single simulation must cover a range of frequencies.">
 
 .. only:: html
@@ -51,6 +72,23 @@ ellipse. :doc:`spherical_pulse` focuses only on pulse propagation.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Broadband pulse response</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How much of an incident pulse returns through an upstream aperture? Run the same source twice and add a dielectric circle on the second pass. Subtract the incident electric and magnetic fields before forming the reflected power.">
+
+.. only:: html
+
+  .. image:: /gallery/scattering/images/thumb/sphx_glr_reference_flux_thumb.png
+    :alt:
+
+  :doc:`/gallery/scattering/reference_flux`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measure a scatterer against an empty-domain reference</div>
     </div>
 
 
@@ -116,7 +154,9 @@ ellipse. :doc:`spherical_pulse` focuses only on pulse propagation.
    :hidden:
 
    /gallery/scattering/ellipse
+   /gallery/scattering/material_layout
    /gallery/scattering/pulse_response
+   /gallery/scattering/reference_flux
    /gallery/scattering/spherical
    /gallery/scattering/spherical_pulse
    /gallery/scattering/square

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Troubleshooting a simulation &#8212; LightWave2D 0.11.0 documentation</title>
+    <title>Troubleshooting a simulation &#8212; LightWave2D 0.11.1 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=1a9b1e2b"></script>
+    <script src="_static/documentation_options.js?v=b3db6a4d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.0" />
+  <meta name="docsearch:version" content="0.11.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -137,8 +137,8 @@
     
     
     
-    <img src="_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.0 documentation - Home"/>
-    <img src="_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.0 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.1 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.1 documentation - Home"/>
   
   
 </a></div>
@@ -182,8 +182,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="gallery.html">
-    Examples
+  <a class="nav-link nav-internal" href="guided_propagation.html">
+    Guided propagation
   </a>
 </li>
 
@@ -195,6 +195,13 @@
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="gallery.html">
+    Examples
+  </a>
+</li>
+
+
 <li class=" current active">
   <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
     Troubleshooting
@@ -372,6 +379,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="measurements.html">
     Measurements
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guided_propagation.html">
+    Guided propagation
   </a>
 </li>
 
@@ -614,6 +628,14 @@ under their original base name. The solver writes the metadata on completion.
 A new run requires an unused output path. For a completed recording use
 <code class="docutils literal notranslate"><span class="pre">SimulationResult.load_fields(path)</span></code> to reopen the fields read-only.</p>
 </section>
+<section id="phase-jumps-between-neighboring-pixels">
+<h2>Phase jumps between neighboring pixels<a class="headerlink" href="#phase-jumps-between-neighboring-pixels" title="Link to this heading">#</a></h2>
+<p>Inspect the amplitude at those pixels first. Phase is poorly determined near
+a field null. A jump of nearly a full turn can also come from wrapping the
+phase into the interval from minus pi to pi. The
+<a class="reference internal" href="gallery/detector/two_wavelength_maps.html"><span class="doc">two-wavelength example</span></a> plots
+amplitude alongside phase and checks the Fourier sign against an independent time trace.</p>
+</section>
 </section>
 
 
@@ -669,6 +691,7 @@ A new run requires an unused output path. For a completed recording use
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-probe-is-on-the-boundary-or-records-no-arriving-pulse">The probe is on the boundary or records no arriving pulse</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-spectrum-has-unexpected-peaks-or-gaps">A spectrum has unexpected peaks or gaps</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reopening-a-field-recording-fails">Reopening a field recording fails</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-jumps-between-neighboring-pixels">Phase jumps between neighboring pixels</a></li>
 </ul>
   </nav></div>
 
@@ -676,7 +699,7 @@ A new run requires an unused output path. For a completed recording use
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/LightWave2D/edit/v0.11.0/docs/source/troubleshooting.rst">
+    <a href="https://github.com/MartinPdeS/LightWave2D/edit/v0.11.1/docs/source/troubleshooting.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

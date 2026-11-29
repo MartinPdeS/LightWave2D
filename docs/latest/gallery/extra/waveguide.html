@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Waveguide &#8212; LightWave2D 0.11.0 documentation</title>
+    <title>Waveguide &#8212; LightWave2D 0.11.1 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=1a9b1e2b"></script>
+    <script src="../../_static/documentation_options.js?v=b3db6a4d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,11 +63,11 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Troubleshooting a simulation" href="../../troubleshooting.html" />
-    <link rel="prev" title="Ring Resonator" href="resonator.html" />
+    <link rel="prev" title="Couple a bus waveguide to a dielectric ring" href="resonator.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.0" />
+  <meta name="docsearch:version" content="0.11.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -137,8 +137,8 @@
     
     
     
-    <img src="../../_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.0 documentation - Home"/>
-    <img src="../../_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.0 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.1 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.1 documentation - Home"/>
   
   
 </a></div>
@@ -181,9 +181,9 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="../../gallery.html">
-    Examples
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guided_propagation.html">
+    Guided propagation
   </a>
 </li>
 
@@ -195,6 +195,13 @@
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="../../gallery.html">
+    Examples
+  </a>
+</li>
+
+
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="../../troubleshooting.html">
     Troubleshooting
@@ -376,6 +383,13 @@
 </li>
 
 
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guided_propagation.html">
+    Guided propagation
+  </a>
+</li>
+
+
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../../gallery.html">
     Examples
@@ -496,23 +510,29 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../detector/index.html">Detector examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../detector/detector_only.html">Detector-only recording</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../detector/first_measurement.html">Measure a pulse beyond a dielectric circle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../detector/fixed_duration.html">Compare pulse arrival at a fixed physical duration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../detector/reopen_snapshot.html">Reopen a field snapshot at a physical time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../detector/source_detector.html">Field-history detector trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../detector/two_wavelength_maps.html">Separate two emitters by wavelength</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../scattering/index.html">Scattering Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/ellipse.html">Elliptic Scatterer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/material_layout.html">Check the refractive index of a patterned dielectric</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/pulse_response.html">Broadband pulse response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/reference_flux.html">Measure a scatterer against an empty-domain reference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/spherical.html">Circular Scatterer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/spherical_pulse.html">Circular Scatterer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/square.html">Square Scatterer</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../detector/index.html">Detector examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../detector/detector_only.html">Detector-only recording</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../detector/first_measurement.html">Measure a pulse beyond a dielectric circle</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../detector/source_detector.html">Field-history detector trace</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Guided-wave components</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="lens.html">Lens focusing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="resonator.html">Ring Resonator</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Optical components</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="guided_mode_power.html">Measure the power carried by two guided modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lens.html">Watch a wave pass through a convex lens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resonator.html">Couple a bus waveguide to a dielectric ring</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Waveguide</a></li>
 </ul>
 </details></li>
@@ -557,10 +577,10 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../../gallery.html" class="nav-link">Examples by task</a></li>
+    <li class="breadcrumb-item"><a href="../../gallery.html" class="nav-link">Coding examples</a></li>
     
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Guided-wave components</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Optical components</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Waveguide</span></li>
   </ul>
@@ -629,7 +649,7 @@ is the single result of this example.</p>
 </span>    <span class="n">sigma_max</span><span class="o">=</span><span class="mi">5000</span> <span class="o">*</span> <span class="p">(</span><span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">)</span><span class="p">,</span>  <span class="c1"># Maximum conductivity for the PML</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;LightWave2D.pml.PML object at 0x73daa1960430&gt;
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;LightWave2D.pml.PML object at 0x7a70d0422bb0&gt;
 </pre></div>
 </div>
 <p>Run the FDTD simulation</p>
@@ -752,7 +772,7 @@ is the single result of this example.</p>
   9.8  9.9 10.  10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 11.  11.1
  11.2 11.3 11.4 11.5 11.6 11.7 11.8 11.9 12.  12.1 12.2 12.3 12.4 12.5
  12.6 12.7 12.8 12.9 13.  13.1 13.2 13.3 13.4 13.5 13.6 13.7 13.8 13.9
- 14.  14.1 14.2 14.3 14.4 14.5 14.6 14.7 14.8 14.9], 'micrometer')&gt;), components=(&lt;LightWave2D.components.Waveguide object at 0x73daa1960630&gt;,), sources=(&lt;LightWave2D.source.LineWaveSource object at 0x73daa19610b0&gt;,), detectors=(), detector_time_stamp=&lt;Quantity([0.00000000e+00 2.35865434e-16 4.71730867e-16 7.07596301e-16
+ 14.  14.1 14.2 14.3 14.4 14.5 14.6 14.7 14.8 14.9], 'micrometer')&gt;), components=(&lt;LightWave2D.components.Waveguide object at 0x7a70d0423fb0&gt;,), sources=(&lt;LightWave2D.source.LineWaveSource object at 0x7a70d0422eb0&gt;,), detectors=(), detector_time_stamp=&lt;Quantity([0.00000000e+00 2.35865434e-16 4.71730867e-16 7.07596301e-16
  9.43461735e-16 1.17932717e-15 1.41519260e-15 1.65105804e-15
  1.88692347e-15 2.12278890e-15 2.35865434e-15 2.59451977e-15
  2.83038520e-15 3.06625064e-15 3.30211607e-15 3.53798151e-15
@@ -788,7 +808,7 @@ is the single result of this example.</p>
 </span>    <span class="n">fps</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_waveguide_001.png" srcset="../../_images/sphx_glr_waveguide_001.png" alt="waveguide" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 4.524 seconds)</p>
+<img src="../../_images/sphx_glr_waveguide_001.png" srcset="../../_images/sphx_glr_waveguide_001.png" alt="waveguide" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 4.397 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-extra-waveguide-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/4a6b7ed60f51a26fb04b24fe434e1b63/waveguide.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">waveguide.ipynb</span></code></a></p>
@@ -819,7 +839,7 @@ is the single result of this example.</p>
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Ring Resonator</p>
+        <p class="prev-next-title">Couple a bus waveguide to a dielectric ring</p>
       </div>
     </a>
     <a class="right-next"
@@ -846,7 +866,7 @@ is the single result of this example.</p>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/LightWave2D/edit/v0.11.0/docs/source/gallery/extra/waveguide.rst">
+    <a href="https://github.com/MartinPdeS/LightWave2D/edit/v0.11.1/docs/source/gallery/extra/waveguide.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

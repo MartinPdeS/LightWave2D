@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Detector examples &#8212; LightWave2D 0.11.0 documentation</title>
+    <title>Detector examples &#8212; LightWave2D 0.11.1 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=1a9b1e2b"></script>
+    <script src="../../_static/documentation_options.js?v=b3db6a4d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,11 +63,11 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Detector-only recording" href="detector_only.html" />
-    <link rel="prev" title="Square Scatterer" href="../scattering/square.html" />
+    <link rel="prev" title="Coding examples" href="../../gallery.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.0" />
+  <meta name="docsearch:version" content="0.11.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -137,8 +137,8 @@
     
     
     
-    <img src="../../_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.0 documentation - Home"/>
-    <img src="../../_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.0 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.1 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.1 documentation - Home"/>
   
   
 </a></div>
@@ -181,9 +181,9 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="../../gallery.html">
-    Examples
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guided_propagation.html">
+    Guided propagation
   </a>
 </li>
 
@@ -195,6 +195,13 @@
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="../../gallery.html">
+    Examples
+  </a>
+</li>
+
+
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="../../troubleshooting.html">
     Troubleshooting
@@ -376,6 +383,13 @@
 </li>
 
 
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guided_propagation.html">
+    Guided propagation
+  </a>
+</li>
+
+
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../../gallery.html">
     Examples
@@ -496,23 +510,29 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Detector examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="detector_only.html">Detector-only recording</a></li>
+<li class="toctree-l2"><a class="reference internal" href="first_measurement.html">Measure a pulse beyond a dielectric circle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fixed_duration.html">Compare pulse arrival at a fixed physical duration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reopen_snapshot.html">Reopen a field snapshot at a physical time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="source_detector.html">Field-history detector trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two_wavelength_maps.html">Separate two emitters by wavelength</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../scattering/index.html">Scattering Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/ellipse.html">Elliptic Scatterer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/material_layout.html">Check the refractive index of a patterned dielectric</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/pulse_response.html">Broadband pulse response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/reference_flux.html">Measure a scatterer against an empty-domain reference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/spherical.html">Circular Scatterer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/spherical_pulse.html">Circular Scatterer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/square.html">Square Scatterer</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Detector examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="detector_only.html">Detector-only recording</a></li>
-<li class="toctree-l2"><a class="reference internal" href="first_measurement.html">Measure a pulse beyond a dielectric circle</a></li>
-<li class="toctree-l2"><a class="reference internal" href="source_detector.html">Field-history detector trace</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../extra/index.html">Guided-wave components</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../extra/lens.html">Lens focusing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/resonator.html">Ring Resonator</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../extra/index.html">Optical components</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../extra/guided_mode_power.html">Measure the power carried by two guided modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/lens.html">Watch a wave pass through a convex lens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/resonator.html">Couple a bus waveguide to a dielectric ring</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extra/waveguide.html">Waveguide</a></li>
 </ul>
 </details></li>
@@ -557,7 +577,7 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../../gallery.html" class="nav-link">Examples by task</a></li>
+    <li class="breadcrumb-item"><a href="../../gallery.html" class="nav-link">Coding examples</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Detector examples</span></li>
   </ul>
@@ -582,15 +602,27 @@
 probe. <a class="reference internal" href="source_detector.html"><span class="doc">Field-history detector trace</span></a> records a continuous source with full field
 history. <a class="reference internal" href="detector_only.html"><span class="doc">Detector-only recording</span></a> samples a probe every five steps with field
 recording disabled.</p>
+<p>Use <a class="reference internal" href="fixed_duration.html"><span class="doc">Compare pulse arrival at a fixed physical duration</span></a> to compare arrival times on different grids,
+<a class="reference internal" href="two_wavelength_maps.html"><span class="doc">Separate two emitters by wavelength</span></a> to measure the spatial distribution of two tones,
+and <a class="reference internal" href="reopen_snapshot.html"><span class="doc">Reopen a field snapshot at a physical time</span></a> to recover a field frame from disk.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Record a point-detector trace without allocating the full electric-field time history. This is the preferred mode for transmission, reflection, and spectral measurements on large grids."><img alt="" src="../../_images/sphx_glr_detector_only_thumb.png" />
 <p><a class="reference internal" href="detector_only.html"><span class="doc">Detector-only recording</span></a></p>
   <div class="sphx-glr-thumbnail-title">Detector-only recording</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Place a detector downstream of a circle and record the signed electric field as a pulse crosses the domain. Keep a sparse field history so that a detector measurement can also be located in the field map."><img alt="" src="../../_images/sphx_glr_first_measurement_thumb.png" />
 <p><a class="reference internal" href="first_measurement.html"><span class="doc">Measure a pulse beyond a dielectric circle</span></a></p>
   <div class="sphx-glr-thumbnail-title">Measure a pulse beyond a dielectric circle</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Halving the cell spacing also halves the Courant time step. To see whether a pulse arrives at the same time on three grids, keep the source, probe and observation window fixed in physical units. Compare the signed traces on their own time axes."><img alt="" src="../../_images/sphx_glr_fixed_duration_thumb.png" />
+<p><a class="reference internal" href="fixed_duration.html"><span class="doc">Compare pulse arrival at a fixed physical duration</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Compare pulse arrival at a fixed physical duration</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Suppose you want a frame near 25 fs after closing the original analysis session. Write every eighth field frame to disk, keep dense probe samples during the run, and check what survives when the field file is reopened."><img alt="" src="../../_images/sphx_glr_reopen_snapshot_thumb.png" />
+<p><a class="reference internal" href="reopen_snapshot.html"><span class="doc">Reopen a field snapshot at a physical time</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Reopen a field snapshot at a physical time</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Record a point-detector trace while retaining the field history. The example&#x27;s single outcome is the detector signal; use detector_only.py when field frames are not needed."><img alt="" src="../../_images/sphx_glr_source_detector_thumb.png" />
 <p><a class="reference internal" href="source_detector.html"><span class="doc">Field-history detector trace</span></a></p>
   <div class="sphx-glr-thumbnail-title">Field-history detector trace</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Place two continuous point sources at different heights and drive each at its own wavelength. A rectangular field monitor records both complex amplitudes during a single run. Use a point detector inside the rectangle to check the amplitude and phase independently."><img alt="" src="../../_images/sphx_glr_two_wavelength_maps_thumb.png" />
+<p><a class="reference internal" href="two_wavelength_maps.html"><span class="doc">Separate two emitters by wavelength</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Separate two emitters by wavelength</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 <p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
@@ -607,12 +639,12 @@ recording disabled.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../scattering/square.html"
+       href="../../gallery.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Square Scatterer</p>
+        <p class="prev-next-title">Coding examples</p>
       </div>
     </a>
     <a class="right-next"
@@ -639,7 +671,7 @@ recording disabled.</p>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/LightWave2D/edit/v0.11.0/docs/source/gallery/detector/index.rst">
+    <a href="https://github.com/MartinPdeS/LightWave2D/edit/v0.11.1/docs/source/gallery/detector/index.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

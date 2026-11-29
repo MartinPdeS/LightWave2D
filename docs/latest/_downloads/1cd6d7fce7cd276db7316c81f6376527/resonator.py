@@ -1,88 +1,61 @@
 """
-Ring Resonator
-==============
+Couple a bus waveguide to a dielectric ring
+===========================================
 
-This example demonstrates the setup and execution of a ring resonator experiment using LightWave2D.
-We will define the simulation grid, add a ring resonator scatterer, a point source, apply a perfectly matched layer (PML), run the simulation, and visualize the results.
+Launch the fundamental mode into a straight bus and watch field enter a
+nearby ring. The coupling gap is measured between the material edges. A
+single illumination wavelength reveals whether the ring is excited; locating
+a resonance requires measuring its response across wavelength.
 """
 
-# %%
-# Importing the necessary packages
 from TypedUnit import ureg
-from MPSPlots.colormaps import polytechnique
-
-from LightWave2D.grid import Grid
+from LightWave2D import Material
 from LightWave2D.experiment import Experiment
+from LightWave2D.grid import Grid
 
-# %%
-# Define the simulation grid
-grid = Grid(
-    resolution=0.1 * ureg.micrometer,  # Grid resolution in meters
-    size_x=50 * ureg.micrometer,  # Grid size in the x direction in meters
-    size_y=30 * ureg.micrometer,  # Grid size in the y direction in meters
-    n_steps=200,  # Number of time steps for the simulation
-)
-
-# Initialize the experiment with the defined grid
+um = ureg.micrometer
+grid = Grid(resolution=0.08 * um, size_x=24 * um, size_y=14 * um)
 experiment = Experiment(grid=grid)
+glass = Material(refractive_index=1.65)
+bus_center = 3 * um
+bus_width = 1 * um
+gap = 0.24 * um
+inner_radius = 2.7 * um
+ring_width = 0.8 * um
+ring_y = bus_center + bus_width / 2 + gap + inner_radius + ring_width
 
-# %%
-# Add a ring resonator scatterer to the experiment
-ring_resonator = experiment.add_ring_resonator(
-    position=("50%", "49%"),  # Center position of the ring resonator
-    epsilon_r=2.0,  # Relative permittivity of the ring resonator
-    inner_radius=4 * ureg.micrometer,  # Inner radius of the ring resonator in meters
-    width=2 * ureg.micrometer,  # Width of the ring resonator in meters
+experiment.add_waveguide(
+    position_0=("left", bus_center),
+    position_1=("right", bus_center),
+    width=bus_width,
+    material=glass,
 )
-
-
-# %%
-# Add a waveguide to the experiment
-ring_resonator = experiment.add_waveguide(
-    position_0=("0%", "25%"),  # Center position of the ring resonator
-    position_1=("100%", "25%"),  # Center position of the ring resonator
-    epsilon_r=2,  # Relative permittivity of the ring resonator
-    width=2 * ureg.micrometer,  # Width of the ring resonator in meters
+experiment.add_ring_resonator(
+    position=(12 * um, ring_y),
+    inner_radius=inner_radius,
+    width=ring_width,
+    material=glass,
 )
-
-# %%
-# Add a point source to the experiment
-source = experiment.add_line_source(
-    wavelength=2110 * ureg.nanometer,  # Wavelength of the source in meters
-    position_0=("10%", "23%"),  # Center position of the ring resonator
-    position_1=("10%", "27%"),  # Center position of the ring resonator
-    amplitude=100,  # Amplitude of the source
+experiment.add_pml(width="10%", sigma_max=5000 * ureg.siemens / ureg.meter)
+experiment.add_guided_mode_source(
+    position_0=(4 * um, 1.5 * um),
+    position_1=(4 * um, 4.5 * um),
+    wavelength=1.55 * um,
+    power=1 * ureg.watt / ureg.meter,
 )
-
-# %%
-# Add a perfectly matched layer (PML) to absorb boundary reflections
-pml = experiment.add_pml(
-    order=1,  # Order of the PML polynomial profile
-    width="10%",  # Width of the PML region as a percentage of grid size
-    sigma_max=5000 * ureg.siemens / ureg.meter,  # Maximum conductivity for the PML
-)
-
-# %%
-# Plot the experiment layout
 experiment.plot()
 
-
-# Run the FDTD simulation
-experiment.run()
+# %%
+# The packet must reach the coupler and propagate around a circumference
+# of about 20 µm. Keep sparse frames over 190 fs so the movie includes both
+# the early bus field and later circulation.
+result = experiment.run(duration=190 * ureg.femtosecond, field_every=20)
+result.plot_frame(time=165 * ureg.femtosecond, quantity="abs_ez")
 
 # %%
-# Plot the last time frame of the computed fields
-experiment.plot_frame(
-    frame_number=-1,  # Plot the last frame
-    enhance_contrast=2,  # Maximum scale for the field visualization
-)
-
-# %%
-# Render an animation of the field propagation over time
-animation = experiment.render_propagation(
-    skip_frame=5,  # Number of frames to skip in the animation
-    colormap=polytechnique.red_black_blue,  # Colormap for the animation
-    enhance_contrast=4,  # Enhance contrast for better visualization
-    save_as="./resonator.gif",  # Save the animation as a GIF file
-    fps=30,
+# Compare the early and late frames around the lower edge of the ring. When
+# changing the gap, check the rasterized layout and repeat on a finer grid:
+# here the nominal gap is only three cells wide.
+animation = result.render_propagation(
+    skip_frame=1, enhance_contrast=2, save_as="resonator.gif", fps=20
 )

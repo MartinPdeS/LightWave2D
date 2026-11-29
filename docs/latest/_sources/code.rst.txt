@@ -62,3 +62,16 @@ Measurements and run results
 
 .. automodule:: LightWave2D.monitors
     :members:
+
+Guided waves and spectral maps
+------------------------------
+
+See :doc:`guided_propagation` for a complete example.
+
+.. autoclass:: LightWave2D.Material
+    :members:
+
+.. autoclass:: LightWave2D.guided_modes.GuidedMode
+
+.. autoclass:: LightWave2D.field_maps.FieldMap
+    :members: plot

@@ -33,42 +33,18 @@ A flux monitor integrates the signed Poynting flux along an axis-aligned line.
 For a source propagating in positive x, place vertical monitors upstream and
 downstream of the structure, outside sources and absorbing layers:
 
-.. code-block:: python
+.. literalinclude:: ../examples/scattering/reference_flux.py
+   :language: python
+   :start-after: # Build the reference
+   :end-before: # %%
 
-   from TypedUnit import ureg
-   from LightWave2D.experiment import Experiment
-   from LightWave2D.grid import Grid
+.. literalinclude:: ../examples/scattering/reference_flux.py
+   :language: python
+   :start-after: # Measure the circle
+   :end-before: # %%
 
-   grid = Grid(resolution=0.125 * ureg.micrometer, size_x=20 * ureg.micrometer,
-               size_y=12 * ureg.micrometer, n_steps=400, strict_positions=True)
-   experiment = Experiment(grid=grid)
-   experiment.add_line_pulse(
-       position_0=("20%", "25%"), position_1=("20%", "75%"),
-       amplitude=1.0, duration=2 * ureg.femtosecond, delay=6 * ureg.femtosecond,
-   )
-   experiment.add_pml(width="10%", sigma_max=5000 * ureg.siemens / ureg.meter)
-   upstream = experiment.add_flux_monitor(
-       position_0=("30%", "20%"), position_1=("30%", "80%"), normal=1
-   )
-   downstream = experiment.add_flux_monitor(
-       position_0=("80%", "20%"), position_1=("80%", "80%"), normal=1
-   )
-   reference = experiment.run(store_fields=False, detector_every=1)
-
-   # Add the structure of interest, keeping source and monitor settings fixed.
-   experiment.add_circle(
-       position=("55%", "50%"), radius=1 * ureg.micrometer, epsilon_r=4
-   )
-   sample = experiment.run(store_fields=False, detector_every=1)
-
-   incident = reference.flux_record(upstream).spectrum(window="boxcar")
-   reflected = sample.flux_record(upstream).spectrum(
-       window="boxcar", subtract=reference.flux_record(upstream)
-   )
-   reflection = -reflected.normalized(incident)
-   transmission = sample.flux_record(downstream).spectrum(window="boxcar").normalized(
-       reference.flux_record(downstream).spectrum(window="boxcar")
-   )
+See the :doc:`reference powers and normalized spectra <gallery/scattering/reference_flux>`
+for the resulting plots and downloadable script.
 
 The upstream monitor points toward positive x. A returning wave carries
 negative flux there, hence the minus sign in ``reflection``. The downstream
@@ -78,8 +54,8 @@ the circle. Some scattered power can travel outside these two lines.
 Reflection subtraction operates on electric and magnetic fields before forming
 power. Field subtraction requires matching monitor geometry, sampling and normal. Use identical
 run durations and spectral windows, and capture the complete pulse response.
-Weak reference bins (below ``cutoff=1e-6`` times the largest absolute reference
-power) return NaN instead of unstable ratios. Normalization assumes the
+The example sets ``cutoff=0.01`` to keep bins with reference power above 1%
+of its peak magnitude. The default cutoff is 1e-6. Rejected bins return NaN. Normalization assumes the
 reference monitor measures the intended incident flux; finite apertures and
 unwanted boundary returns affect the interpretation.
 

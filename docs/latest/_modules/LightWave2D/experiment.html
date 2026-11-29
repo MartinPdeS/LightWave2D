@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LightWave2D.experiment &#8212; LightWave2D 0.11.0 documentation</title>
+    <title>LightWave2D.experiment &#8212; LightWave2D 0.11.1 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=1a9b1e2b"></script>
+    <script src="../../_static/documentation_options.js?v=b3db6a4d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.0" />
+  <meta name="docsearch:version" content="0.11.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -134,8 +134,8 @@
     
     
     
-    <img src="../../_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.0 documentation - Home"/>
-    <img src="../../_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.0 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.1 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.1 documentation - Home"/>
   
   
 </a></div>
@@ -179,8 +179,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../gallery.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../guided_propagation.html">
+    Guided propagation
   </a>
 </li>
 
@@ -192,6 +192,13 @@
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../gallery.html">
+    Examples
+  </a>
+</li>
+
+
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="../../troubleshooting.html">
     Troubleshooting
@@ -372,6 +379,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guided_propagation.html">
+    Guided propagation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../gallery.html">
     Examples
   </a>
@@ -543,6 +557,9 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic.dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.field_maps</span><span class="w"> </span><span class="kn">import</span> <span class="n">field_monitor</span><span class="p">,</span> <span class="n">FieldMonitor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.guided_modes</span><span class="w"> </span><span class="kn">import</span> <span class="n">GuidedModeSource</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">component_properties</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.monitors</span><span class="w"> </span><span class="kn">import</span> <span class="n">FluxMonitor</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.result</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimulationResult</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">Physics</span>
@@ -572,6 +589,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">sources</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">components</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">detectors</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">field_monitors</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">flux_monitors</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">Ez_t</span> <span class="o">=</span> <span class="kc">None</span>
@@ -695,8 +713,9 @@
         <span class="o">*</span><span class="p">,</span>
         <span class="n">position</span><span class="p">,</span>
         <span class="n">radius</span><span class="p">,</span>
-        <span class="n">epsilon_r</span><span class="p">,</span>
-        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">material</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
         <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
         <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
@@ -710,7 +729,9 @@
 <span class="sd">            Physical (x, y) lengths, axis names, or percentages of the sampled extent.</span>
 <span class="sd">        radius : quantity</span>
 <span class="sd">            Distance from the center to the circle boundary. For example, 1 micrometer.</span>
-<span class="sd">        epsilon_r : float</span>
+<span class="sd">        material : Material, optional</span>
+<span class="sd">            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.</span>
+<span class="sd">        epsilon_r : float, optional</span>
 <span class="sd">            Relative permittivity inside the component, dimensionless.</span>
 <span class="sd">        sigma : quantity</span>
 <span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
@@ -728,6 +749,9 @@
 <span class="sd">        Circle</span>
 <span class="sd">            Configured object on the experiment grid.</span>
 <span class="sd">        """</span>
+        <span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">component_properties</span><span class="p">(</span>
+            <span class="n">material</span><span class="o">=</span><span class="n">material</span><span class="p">,</span> <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span>
+        <span class="p">)</span>
         <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">Circle</span><span class="p">(</span>
             <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
             <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
@@ -750,8 +774,9 @@
         <span class="n">position</span><span class="p">,</span>
         <span class="n">width</span><span class="p">,</span>
         <span class="n">height</span><span class="p">,</span>
-        <span class="n">epsilon_r</span><span class="p">,</span>
-        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">material</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
         <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
         <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
@@ -767,7 +792,9 @@
 <span class="sd">            Physical width. For example, 1 micrometer.</span>
 <span class="sd">        height : quantity</span>
 <span class="sd">            Full height of the ellipse. For example, 1 micrometer.</span>
-<span class="sd">        epsilon_r : float</span>
+<span class="sd">        material : Material, optional</span>
+<span class="sd">            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.</span>
+<span class="sd">        epsilon_r : float, optional</span>
 <span class="sd">            Relative permittivity inside the component, dimensionless.</span>
 <span class="sd">        sigma : quantity</span>
 <span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
@@ -785,6 +812,9 @@
 <span class="sd">        Ellipse</span>
 <span class="sd">            Configured object on the experiment grid.</span>
 <span class="sd">        """</span>
+        <span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">component_properties</span><span class="p">(</span>
+            <span class="n">material</span><span class="o">=</span><span class="n">material</span><span class="p">,</span> <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span>
+        <span class="p">)</span>
         <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">Ellipse</span><span class="p">(</span>
             <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
             <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
@@ -807,8 +837,9 @@
         <span class="o">*</span><span class="p">,</span>
         <span class="n">position</span><span class="p">,</span>
         <span class="n">side_length</span><span class="p">,</span>
-        <span class="n">epsilon_r</span><span class="p">,</span>
-        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">material</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
         <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
         <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
@@ -822,7 +853,9 @@
 <span class="sd">            Physical (x, y) lengths, axis names, or percentages of the sampled extent.</span>
 <span class="sd">        side_length : quantity</span>
 <span class="sd">            Length of one side. For example, 1 micrometer.</span>
-<span class="sd">        epsilon_r : float</span>
+<span class="sd">        material : Material, optional</span>
+<span class="sd">            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.</span>
+<span class="sd">        epsilon_r : float, optional</span>
 <span class="sd">            Relative permittivity inside the component, dimensionless.</span>
 <span class="sd">        sigma : quantity</span>
 <span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
@@ -840,6 +873,9 @@
 <span class="sd">        Square</span>
 <span class="sd">            Configured object on the experiment grid.</span>
 <span class="sd">        """</span>
+        <span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">component_properties</span><span class="p">(</span>
+            <span class="n">material</span><span class="o">=</span><span class="n">material</span><span class="p">,</span> <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span>
+        <span class="p">)</span>
         <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">Square</span><span class="p">(</span>
             <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
             <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
@@ -861,8 +897,9 @@
         <span class="o">*</span><span class="p">,</span>
         <span class="n">position</span><span class="p">,</span>
         <span class="n">side_length</span><span class="p">,</span>
-        <span class="n">epsilon_r</span><span class="p">,</span>
-        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">material</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
         <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
         <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
@@ -876,7 +913,9 @@
 <span class="sd">            Physical (x, y) lengths, axis names, or percentages of the sampled extent.</span>
 <span class="sd">        side_length : quantity</span>
 <span class="sd">            Length of one side. For example, 1 micrometer.</span>
-<span class="sd">        epsilon_r : float</span>
+<span class="sd">        material : Material, optional</span>
+<span class="sd">            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.</span>
+<span class="sd">        epsilon_r : float, optional</span>
 <span class="sd">            Relative permittivity inside the component, dimensionless.</span>
 <span class="sd">        sigma : quantity</span>
 <span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
@@ -894,6 +933,9 @@
 <span class="sd">        Triangle</span>
 <span class="sd">            Configured object on the experiment grid.</span>
 <span class="sd">        """</span>
+        <span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">component_properties</span><span class="p">(</span>
+            <span class="n">material</span><span class="o">=</span><span class="n">material</span><span class="p">,</span> <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span>
+        <span class="p">)</span>
         <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">Triangle</span><span class="p">(</span>
             <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
             <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
@@ -916,8 +958,9 @@
         <span class="n">position</span><span class="p">,</span>
         <span class="n">curvature</span><span class="p">,</span>
         <span class="n">width</span><span class="p">,</span>
-        <span class="n">epsilon_r</span><span class="p">,</span>
-        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">material</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
         <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
         <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
@@ -933,7 +976,9 @@
 <span class="sd">            Radius of curvature of the lens surfaces. For example, 1 micrometer.</span>
 <span class="sd">        width : quantity</span>
 <span class="sd">            Physical width. For example, 1 micrometer.</span>
-<span class="sd">        epsilon_r : float</span>
+<span class="sd">        material : Material, optional</span>
+<span class="sd">            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.</span>
+<span class="sd">        epsilon_r : float, optional</span>
 <span class="sd">            Relative permittivity inside the component, dimensionless.</span>
 <span class="sd">        sigma : quantity</span>
 <span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
@@ -951,6 +996,9 @@
 <span class="sd">        Lens</span>
 <span class="sd">            Configured object on the experiment grid.</span>
 <span class="sd">        """</span>
+        <span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">component_properties</span><span class="p">(</span>
+            <span class="n">material</span><span class="o">=</span><span class="n">material</span><span class="p">,</span> <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span>
+        <span class="p">)</span>
         <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">Lens</span><span class="p">(</span>
             <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
             <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
@@ -975,8 +1023,9 @@
         <span class="n">period</span><span class="p">,</span>
         <span class="n">duty_cycle</span><span class="p">,</span>
         <span class="n">num_periods</span><span class="p">,</span>
-        <span class="n">epsilon_r</span><span class="p">,</span>
-        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">material</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
         <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
         <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
@@ -994,7 +1043,9 @@
 <span class="sd">            Fraction of each period occupied by a bar, in (0, 1].</span>
 <span class="sd">        num_periods : int</span>
 <span class="sd">            Number of grating periods.</span>
-<span class="sd">        epsilon_r : float</span>
+<span class="sd">        material : Material, optional</span>
+<span class="sd">            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.</span>
+<span class="sd">        epsilon_r : float, optional</span>
 <span class="sd">            Relative permittivity inside the component, dimensionless.</span>
 <span class="sd">        sigma : quantity</span>
 <span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
@@ -1012,6 +1063,9 @@
 <span class="sd">        Grating</span>
 <span class="sd">            Configured object on the experiment grid.</span>
 <span class="sd">        """</span>
+        <span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">component_properties</span><span class="p">(</span>
+            <span class="n">material</span><span class="o">=</span><span class="n">material</span><span class="p">,</span> <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span>
+        <span class="p">)</span>
         <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">Grating</span><span class="p">(</span>
             <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
             <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
@@ -1036,8 +1090,9 @@
         <span class="n">position</span><span class="p">,</span>
         <span class="n">inner_radius</span><span class="p">,</span>
         <span class="n">width</span><span class="p">,</span>
-        <span class="n">epsilon_r</span><span class="p">,</span>
-        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">material</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
         <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
         <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
@@ -1053,7 +1108,9 @@
 <span class="sd">            Distance from the ring center to its inner edge. For example, 1 micrometer.</span>
 <span class="sd">        width : quantity</span>
 <span class="sd">            Radial thickness of the ring. For example, 1 micrometer.</span>
-<span class="sd">        epsilon_r : float</span>
+<span class="sd">        material : Material, optional</span>
+<span class="sd">            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.</span>
+<span class="sd">        epsilon_r : float, optional</span>
 <span class="sd">            Relative permittivity inside the component, dimensionless.</span>
 <span class="sd">        sigma : quantity</span>
 <span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
@@ -1071,6 +1128,9 @@
 <span class="sd">        RingResonator</span>
 <span class="sd">            Configured object on the experiment grid.</span>
 <span class="sd">        """</span>
+        <span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">component_properties</span><span class="p">(</span>
+            <span class="n">material</span><span class="o">=</span><span class="n">material</span><span class="p">,</span> <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span>
+        <span class="p">)</span>
         <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">RingResonator</span><span class="p">(</span>
             <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
             <span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span>
@@ -1094,8 +1154,9 @@
         <span class="n">position_0</span><span class="p">,</span>
         <span class="n">position_1</span><span class="p">,</span>
         <span class="n">width</span><span class="p">,</span>
-        <span class="n">epsilon_r</span><span class="p">,</span>
-        <span class="n">sigma</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+        <span class="n">material</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">epsilon_r</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">sigma</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">facecolor</span><span class="o">=</span><span class="s2">"lightblue"</span><span class="p">,</span>
         <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
         <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
@@ -1111,7 +1172,9 @@
 <span class="sd">            End (x, y) in physical lengths, axis names, or percentages.</span>
 <span class="sd">        width : quantity</span>
 <span class="sd">            Physical width. For example, 1 micrometer.</span>
-<span class="sd">        epsilon_r : float</span>
+<span class="sd">        material : Material, optional</span>
+<span class="sd">            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.</span>
+<span class="sd">        epsilon_r : float, optional</span>
 <span class="sd">            Relative permittivity inside the component, dimensionless.</span>
 <span class="sd">        sigma : quantity</span>
 <span class="sd">            Material conductivity in S/m. Defaults to zero.</span>
@@ -1129,6 +1192,9 @@
 <span class="sd">        Waveguide</span>
 <span class="sd">            Configured object on the experiment grid.</span>
 <span class="sd">        """</span>
+        <span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">component_properties</span><span class="p">(</span>
+            <span class="n">material</span><span class="o">=</span><span class="n">material</span><span class="p">,</span> <span class="n">epsilon_r</span><span class="o">=</span><span class="n">epsilon_r</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span>
+        <span class="p">)</span>
         <span class="k">return</span> <span class="n">components</span><span class="o">.</span><span class="n">Waveguide</span><span class="p">(</span>
             <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
             <span class="n">position_0</span><span class="o">=</span><span class="n">position_0</span><span class="p">,</span>
@@ -1389,6 +1455,80 @@
         <span class="p">)</span></div>
 
 
+<div class="viewcode-block" id="Experiment.add_field_monitor">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_field_monitor">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_field_monitor</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">,</span> <span class="n">position_0</span><span class="o">=</span><span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"bottom"</span><span class="p">),</span> <span class="n">position_1</span><span class="o">=</span><span class="p">(</span><span class="s2">"right"</span><span class="p">,</span> <span class="s2">"top"</span><span class="p">)</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FieldMonitor</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Accumulate complex Ez at selected wavelengths on a rectangle.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wavelengths : length quantity</span>
+<span class="sd">            Scalar or 1-D array of positive vacuum wavelengths.</span>
+<span class="sd">        position_0, position_1 : tuple</span>
+<span class="sd">            Opposite (x, y) corners, inclusive. Defaults to the full grid.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        FieldMonitor</span>
+<span class="sd">            Pass this handle to result.field_map after running.</span>
+<span class="sd">        """</span>
+        <span class="n">monitor</span> <span class="o">=</span> <span class="n">field_monitor</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">wavelengths</span><span class="o">=</span><span class="n">wavelengths</span><span class="p">,</span>
+            <span class="n">position_0</span><span class="o">=</span><span class="n">position_0</span><span class="p">,</span>
+            <span class="n">position_1</span><span class="o">=</span><span class="n">position_1</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">field_monitors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">monitor</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">monitor</span></div>
+
+
+<div class="viewcode-block" id="Experiment.add_guided_mode_source">
+<a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_guided_mode_source">[docs]</a>
+    <span class="nd">@add_to_source</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_guided_mode_source</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">position_0</span><span class="p">,</span>
+        <span class="n">position_1</span><span class="p">,</span>
+        <span class="n">wavelength</span><span class="p">,</span>
+        <span class="n">mode_index</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">direction</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">power</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">watt</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GuidedModeSource</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Launch a continuous guided Ez eigenmode across an axis-aligned section.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        position_0, position_1 : tuple</span>
+<span class="sd">            Ends of the transverse aperture in the cladding of a lossless,</span>
+<span class="sd">            locally uniform guide. The electric profile vanishes at both ends.</span>
+<span class="sd">        wavelength : length quantity</span>
+<span class="sd">            Vacuum wavelength.</span>
+<span class="sd">        mode_index : int, optional</span>
+<span class="sd">            Zero for the fundamental, then successive bound modes.</span>
+<span class="sd">        direction : {-1, 1}, optional</span>
+<span class="sd">            Travel along signed x for vertical sections or signed y for horizontal ones.</span>
+<span class="sd">        power : quantity, optional</span>
+<span class="sd">            Forward incident power per out-of-plane length, in W/m.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        GuidedModeSource</span>
+<span class="sd">            Handle for result.guided_mode. The profile is solved at each run.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">GuidedModeSource</span><span class="p">(</span>
+            <span class="n">grid</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>
+            <span class="n">position_0</span><span class="o">=</span><span class="n">position_0</span><span class="p">,</span>
+            <span class="n">position_1</span><span class="o">=</span><span class="n">position_1</span><span class="p">,</span>
+            <span class="n">wavelength</span><span class="o">=</span><span class="n">wavelength</span><span class="p">,</span>
+            <span class="n">mode_index</span><span class="o">=</span><span class="n">mode_index</span><span class="p">,</span>
+            <span class="n">direction</span><span class="o">=</span><span class="n">direction</span><span class="p">,</span>
+            <span class="n">power</span><span class="o">=</span><span class="n">power</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
 <div class="viewcode-block" id="Experiment.add_flux_monitor">
 <a class="viewcode-back" href="../../code.html#LightWave2D.experiment.Experiment.add_flux_monitor">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">add_flux_monitor</span><span class="p">(</span>
@@ -1472,6 +1612,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
+        <span class="n">duration</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">store_fields</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="n">store_every</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
         <span class="n">field_every</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -1480,7 +1621,10 @@
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimulationResult</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Execute this setup and return a SimulationResult.</span>
 
-<span class="sd">        Set store_fields=False for detector/flux-only output. store_every is</span>
+<span class="sd">        duration accepts a positive physical time and overrides the grid step</span>
+<span class="sd">        count for this run. The final solver time reaches duration within one step.</span>
+
+<span class="sd">        Set store_fields=False to keep measurements without a field history. store_every is</span>
 <span class="sd">        the default cadence; field_every and detector_every override it</span>
 <span class="sd">        independently. field_path writes fields directly to a new .npy file</span>
 <span class="sd">        with a coordinate/timestamp sidecar. Existing files are never replaced.</span>
@@ -1491,6 +1635,7 @@
 
         <span class="k">return</span> <span class="n">run</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span>
+            <span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span>
             <span class="n">store_fields</span><span class="o">=</span><span class="n">store_fields</span><span class="p">,</span>
             <span class="n">store_every</span><span class="o">=</span><span class="n">store_every</span><span class="p">,</span>
             <span class="n">field_every</span><span class="o">=</span><span class="n">field_every</span><span class="p">,</span>

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; LightWave2D 0.11.0 documentation</title>
+    <title>Index &#8212; LightWave2D 0.11.1 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=1a9b1e2b"></script>
+    <script src="_static/documentation_options.js?v=b3db6a4d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.0" />
+  <meta name="docsearch:version" content="0.11.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -134,8 +134,8 @@
     
     
     
-    <img src="_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.0 documentation - Home"/>
-    <img src="_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.0 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark" alt="LightWave2D 0.11.1 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-light pst-js-only" alt="LightWave2D 0.11.1 documentation - Home"/>
   
   
 </a></div>
@@ -179,8 +179,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="gallery.html">
-    Examples
+  <a class="nav-link nav-internal" href="guided_propagation.html">
+    Guided propagation
   </a>
 </li>
 
@@ -192,6 +192,13 @@
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="gallery.html">
+    Examples
+  </a>
+</li>
+
+
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="troubleshooting.html">
     Troubleshooting
@@ -372,6 +379,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="guided_propagation.html">
+    Guided propagation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="gallery.html">
     Examples
   </a>
@@ -537,9 +551,13 @@
 </li>
       <li><a href="code.html#LightWave2D.experiment.Experiment.add_ellipse">add_ellipse() (Experiment method)</a>
 </li>
+      <li><a href="code.html#LightWave2D.experiment.Experiment.add_field_monitor">add_field_monitor() (Experiment method)</a>
+</li>
       <li><a href="code.html#LightWave2D.experiment.Experiment.add_flux_monitor">add_flux_monitor() (Experiment method)</a>
 </li>
       <li><a href="code.html#LightWave2D.experiment.Experiment.add_grating">add_grating() (Experiment method)</a>
+</li>
+      <li><a href="code.html#LightWave2D.experiment.Experiment.add_guided_mode_source">add_guided_mode_source() (Experiment method)</a>
 </li>
       <li><a href="code.html#LightWave2D.experiment.Experiment.add_lens">add_lens() (Experiment method)</a>
 </li>
@@ -710,6 +728,8 @@
 </li>
         <li><a href="code.html#LightWave2D.components.Grating.coordinate">(Grating property)</a>
 </li>
+        <li><a href="code.html#LightWave2D.guided_modes.GuidedMode.coordinate">(GuidedMode attribute)</a>
+</li>
         <li><a href="code.html#LightWave2D.components.Lens.coordinate">(Lens property)</a>
 </li>
         <li><a href="code.html#LightWave2D.components.RingResonator.coordinate">(RingResonator property)</a>
@@ -753,6 +773,8 @@
 <h2 id="E">E</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#LightWave2D.guided_modes.GuidedMode.effective_index">effective_index (GuidedMode attribute)</a>
+</li>
       <li><a href="code.html#LightWave2D.components.Ellipse">Ellipse (class in LightWave2D.components)</a>
 </li>
       <li><a href="code.html#LightWave2D.components.BaseComponent.epsilon_r">epsilon_r (BaseComponent property)</a>
@@ -765,6 +787,8 @@
         <li><a href="code.html#LightWave2D.components.Grating.epsilon_r">(Grating property)</a>
 </li>
         <li><a href="code.html#LightWave2D.components.Lens.epsilon_r">(Lens property)</a>
+</li>
+        <li><a href="code.html#LightWave2D.Material.epsilon_r">(Material property)</a>
 </li>
         <li><a href="code.html#LightWave2D.components.RingResonator.epsilon_r">(RingResonator property)</a>
 </li>
@@ -780,7 +804,13 @@
       <li><a href="code.html#LightWave2D.experiment.Experiment">Experiment (class in LightWave2D.experiment)</a>
 </li>
       <li><a href="code.html#LightWave2D.result.DetectorTrace.ez">ez (DetectorTrace attribute)</a>
+
+      <ul>
+        <li><a href="code.html#LightWave2D.field_maps.FieldMap.ez">(FieldMap attribute)</a>
 </li>
+        <li><a href="code.html#LightWave2D.guided_modes.GuidedMode.ez">(GuidedMode attribute)</a>
+</li>
+      </ul></li>
       <li><a href="code.html#LightWave2D.result.SimulationResult.Ez_t">Ez_t (SimulationResult attribute)</a>
 </li>
   </ul></td>
@@ -789,9 +819,13 @@
 <h2 id="F">F</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#LightWave2D.result.SimulationResult.field_map">field_map() (SimulationResult method)</a>
+</li>
       <li><a href="code.html#LightWave2D.grid.Grid.field_mesh">field_mesh (Grid property)</a>
 </li>
       <li><a href="code.html#LightWave2D.result.SimulationResult.field_path">field_path (SimulationResult attribute)</a>
+</li>
+      <li><a href="code.html#LightWave2D.field_maps.FieldMap">FieldMap (class in LightWave2D.field_maps)</a>
 </li>
       <li><a href="code.html#LightWave2D.monitors.FieldSpectrum">FieldSpectrum (class in LightWave2D.monitors)</a>
 </li>
@@ -799,10 +833,10 @@
 </li>
       <li><a href="code.html#LightWave2D.result.SimulationResult.flux_monitors">flux_monitors (SimulationResult attribute)</a>
 </li>
-      <li><a href="code.html#LightWave2D.result.SimulationResult.flux_record">flux_record() (SimulationResult method)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#LightWave2D.result.SimulationResult.flux_record">flux_record() (SimulationResult method)</a>
+</li>
       <li><a href="code.html#LightWave2D.monitors.FluxMonitor">FluxMonitor (class in LightWave2D.monitors)</a>
 </li>
       <li><a href="code.html#LightWave2D.monitors.FluxRecord">FluxRecord (class in LightWave2D.monitors)</a>
@@ -835,10 +869,10 @@
 </li>
       <li><a href="code.html#LightWave2D.experiment.Experiment.get_sigma">get_sigma() (Experiment method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#LightWave2D.components.Grating">Grating (class in LightWave2D.components)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#LightWave2D.grid.Grid">Grid (class in LightWave2D.grid)</a>
 </li>
       <li><a href="code.html#LightWave2D.experiment.Experiment.grid">grid (Experiment attribute)</a>
@@ -849,6 +883,10 @@
         <li><a href="code.html#LightWave2D.result.SimulationResult.grid">(SimulationResult attribute)</a>
 </li>
       </ul></li>
+      <li><a href="code.html#LightWave2D.result.SimulationResult.guided_mode">guided_mode() (SimulationResult method)</a>
+</li>
+      <li><a href="code.html#LightWave2D.guided_modes.GuidedMode">GuidedMode (class in LightWave2D.guided_modes)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -939,6 +977,8 @@
 <h2 id="M">M</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#LightWave2D.Material">Material (class in LightWave2D)</a>
+</li>
       <li>
     module
 
@@ -1001,6 +1041,8 @@
 </li>
         <li><a href="code.html#LightWave2D.experiment.Experiment.plot">(Experiment method)</a>
 </li>
+        <li><a href="code.html#LightWave2D.field_maps.FieldMap.plot">(FieldMap method)</a>
+</li>
         <li><a href="code.html#LightWave2D.components.Grating.plot">(Grating method)</a>
 </li>
         <li><a href="code.html#LightWave2D.components.Lens.plot">(Lens method)</a>
@@ -1053,6 +1095,8 @@
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#LightWave2D.result.SimulationResult.recorded_time_stamp">recorded_time_stamp (SimulationResult attribute)</a>
+</li>
+      <li><a href="code.html#LightWave2D.Material.refractive_index">refractive_index (Material attribute)</a>
 </li>
       <li><a href="code.html#LightWave2D.experiment.Experiment.render_propagation">render_propagation() (Experiment method)</a>
 
@@ -1134,10 +1178,12 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#LightWave2D.components.Waveguide">Waveguide (class in LightWave2D.components)</a>
 </li>
-      <li><a href="code.html#LightWave2D.pml.PML.width">width (PML property)</a>
+      <li><a href="code.html#LightWave2D.field_maps.FieldMap.wavelengths">wavelengths (FieldMap attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#LightWave2D.pml.PML.width">width (PML property)</a>
+</li>
       <li><a href="code.html#LightWave2D.pml.PML.width_start">width_start (PML property)</a>
 </li>
       <li><a href="code.html#LightWave2D.pml.PML.width_stop">width_stop (PML property)</a>
@@ -1148,10 +1194,12 @@
 <h2 id="X">X</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#LightWave2D.grid.Grid.x_mesh">x_mesh (Grid property)</a>
+      <li><a href="code.html#LightWave2D.field_maps.FieldMap.x">x (FieldMap attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#LightWave2D.grid.Grid.x_mesh">x_mesh (Grid property)</a>
+</li>
       <li><a href="code.html#LightWave2D.grid.Grid.x_stamp">x_stamp (Grid property)</a>
 </li>
   </ul></td>
@@ -1160,10 +1208,12 @@
 <h2 id="Y">Y</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#LightWave2D.grid.Grid.y_mesh">y_mesh (Grid property)</a>
+      <li><a href="code.html#LightWave2D.field_maps.FieldMap.y">y (FieldMap attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#LightWave2D.grid.Grid.y_mesh">y_mesh (Grid property)</a>
+</li>
       <li><a href="code.html#LightWave2D.grid.Grid.y_stamp">y_stamp (Grid property)</a>
 </li>
   </ul></td>
