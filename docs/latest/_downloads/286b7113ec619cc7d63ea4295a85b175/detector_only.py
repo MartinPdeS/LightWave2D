@@ -31,6 +31,8 @@ experiment.add_line_source(
 detector = experiment.add_point_detector(position=("75%", "center"))
 experiment.add_pml(width="15%", order=3)
 
+experiment.plot()
+
 # %%
 # Keep one sample every five solver steps. ``Ez_t`` remains ``None`` after this
 # run, while the detector retains both the samples and their physical times.

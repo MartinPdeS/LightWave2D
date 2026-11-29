@@ -7,6 +7,8 @@ Launch each mode separately with the same 2 W/m input and compare its signed
 electric profile with the power that actually crosses two monitor lines.
 """
 
+# sphinx_gallery_thumbnail_number = 2
+
 import matplotlib.pyplot as plt
 import numpy as np
 from TypedUnit import ureg
@@ -89,6 +91,10 @@ powers.axhline(2, linestyle="--", color="0.5", label="Requested")
 powers.set(xlabel="Time (fs)", ylabel="Cycle-mean power (W/m)")
 powers.legend(fontsize="small")
 plt.show()
+
+# %%
+# The comparisons above share this physical layout.
+experiment.plot()
 
 # %%
 # Over the last five periods, the right monitor reads 1.9990 W/m for mode

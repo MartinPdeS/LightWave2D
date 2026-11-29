@@ -25,7 +25,7 @@ Excite a dielectric circle with a short pulse and measure the transmitted time
 trace. Pulse sources are useful when a single simulation must cover a range of
 frequencies.
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-40
+.. GENERATED FROM PYTHON SOURCE LINES 11-42
 
 .. code-block:: Python
 
@@ -58,20 +58,21 @@ frequencies.
     detector = experiment.add_point_detector(position=("80%", "center"))
     experiment.add_pml(width="15%", order=3)
 
+    experiment.plot()
 
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <LightWave2D.pml.PML object at 0x7847691553b0>
+.. image-sg:: /gallery/scattering/images/sphx_glr_pulse_response_001.png
+   :alt: Simulation layout
+   :srcset: /gallery/scattering/images/sphx_glr_pulse_response_001.png
+   :class: sphx-glr-single-img
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-47
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 43-49
 
 .. code-block:: Python
 
@@ -84,9 +85,9 @@ frequencies.
 
 
 
-.. image-sg:: /gallery/scattering/images/sphx_glr_pulse_response_001.png
+.. image-sg:: /gallery/scattering/images/sphx_glr_pulse_response_002.png
    :alt: pulse response
-   :srcset: /gallery/scattering/images/sphx_glr_pulse_response_001.png
+   :srcset: /gallery/scattering/images/sphx_glr_pulse_response_002.png
    :class: sphx-glr-single-img
 
 
@@ -96,7 +97,7 @@ frequencies.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.674 seconds)
+   **Total running time of the script:** (0 minutes 1.016 seconds)
 
 
 .. _sphx_glr_download_gallery_scattering_pulse_response.py:

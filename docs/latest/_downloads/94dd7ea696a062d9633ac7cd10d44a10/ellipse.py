@@ -42,6 +42,8 @@ experiment.add_pml(
     sigma_max=5000 * ureg.siemens / ureg.meter,  # Maximum conductivity for the PML
 )
 
+experiment.plot()
+
 experiment.run()
 
 animation = experiment.render_propagation(

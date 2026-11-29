@@ -26,9 +26,10 @@ pulse arrives at the same time on three grids, keep the source, probe and
 observation window fixed in physical units. Compare the signed traces on
 their own time axes.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-17
+.. GENERATED FROM PYTHON SOURCE LINES 10-18
 
 .. code-block:: Python
+
 
 
     import matplotlib.pyplot as plt
@@ -44,14 +45,14 @@ their own time axes.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-22
+.. GENERATED FROM PYTHON SOURCE LINES 20-24
 
 Launch a vertical line pulse at x = 4 µm and sample it at x = 7 µm. A direct
 wave in vacuum needs about 10 fs to cross that gap. The source peaks at 4 fs,
 so look for the first positive peak near 14 fs. The plotted window ends before
 a reflection from the x boundaries can return to the probe.
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-58
+.. GENERATED FROM PYTHON SOURCE LINES 24-60
 
 .. code-block:: Python
 
@@ -111,7 +112,29 @@ a reflection from the x boundaries can return to the probe.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-64
+.. GENERATED FROM PYTHON SOURCE LINES 61-62
+
+The comparisons above share this physical layout.
+
+.. GENERATED FROM PYTHON SOURCE LINES 62-64
+
+.. code-block:: Python
+
+    experiment.plot()
+
+
+
+
+.. image-sg:: /gallery/detector/images/sphx_glr_fixed_duration_002.png
+   :alt: Simulation layout
+   :srcset: /gallery/detector/images/sphx_glr_fixed_duration_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 65-70
 
 The three traces have 42, 82 and 163 samples. Their first peaks arrive at
 14.15, 13.92 and 13.92 fs, respectively. The final timestamps can differ by
@@ -122,7 +145,7 @@ coordinate for interpolation if you need a pointwise difference.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.183 seconds)
+   **Total running time of the script:** (0 minutes 0.309 seconds)
 
 
 .. _sphx_glr_download_gallery_detector_fixed_duration.py:

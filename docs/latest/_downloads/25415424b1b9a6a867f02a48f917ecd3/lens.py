@@ -30,6 +30,8 @@ experiment.add_line_source(
 )
 experiment.add_pml(width="10%", sigma_max=5000 * ureg.siemens / ureg.meter)
 
+experiment.plot()
+
 # %%
 # A 100 fs exposure lets light travel about 30 µm in vacuum. Inspect the field
 # after it has crossed the lens. This is the instantaneous electric field;

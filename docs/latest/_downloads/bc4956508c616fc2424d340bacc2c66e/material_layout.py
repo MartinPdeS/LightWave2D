@@ -47,15 +47,6 @@ image = axes.pcolormesh(
     cmap="cividis",
     shading="auto",
 )
-for (x, y), value in zip(samples, measured):
-    axes.plot(x, y, "o", markersize=5, markerfacecolor="white", markeredgecolor="black")
-    axes.annotate(
-        f"{value:.1f}",
-        (x, y),
-        xytext=(6, 3),
-        textcoords="offset points",
-        bbox=dict(facecolor="white", edgecolor="none", pad=1),
-    )
 axes.set(xlabel="x (µm)", ylabel="y (µm)", aspect="equal")
 figure.colorbar(image, ax=axes, label="Refractive index", ticks=[1.0, 1.5])
 plt.show()

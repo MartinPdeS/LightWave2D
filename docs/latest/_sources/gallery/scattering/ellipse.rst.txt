@@ -24,14 +24,26 @@ Elliptic Scatterer
 This example demonstrates the setup and execution of an elliptic scatterer experiment using LightWave2D.
 We will define the simulation grid, add an elliptic scatterer and a line source, apply a perfectly matched layer (PML), run the simulation, and visualize the results.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-54
+.. GENERATED FROM PYTHON SOURCE LINES 10-56
 
 
 
-.. image-sg:: /gallery/scattering/images/sphx_glr_ellipse_001.png
-   :alt: ellipse
-   :srcset: /gallery/scattering/images/sphx_glr_ellipse_001.png
-   :class: sphx-glr-single-img
+.. rst-class:: sphx-glr-horizontal
+
+
+    *
+
+      .. image-sg:: /gallery/scattering/images/sphx_glr_ellipse_001.png
+         :alt: Simulation layout
+         :srcset: /gallery/scattering/images/sphx_glr_ellipse_001.png
+         :class: sphx-glr-multi-img
+
+    *
+
+      .. image-sg:: /gallery/scattering/images/sphx_glr_ellipse_002.png
+         :alt: ellipse
+         :srcset: /gallery/scattering/images/sphx_glr_ellipse_002.png
+         :class: sphx-glr-multi-img
 
 
 
@@ -74,6 +86,8 @@ We will define the simulation grid, add an elliptic scatterer and a line source,
         sigma_max=5000 * ureg.siemens / ureg.meter,  # Maximum conductivity for the PML
     )
 
+    experiment.plot()
+
     experiment.run()
 
     animation = experiment.render_propagation(
@@ -87,7 +101,7 @@ We will define the simulation grid, add an elliptic scatterer and a line source,
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 21.114 seconds)
+   **Total running time of the script:** (0 minutes 24.470 seconds)
 
 
 .. _sphx_glr_download_gallery_scattering_ellipse.py:

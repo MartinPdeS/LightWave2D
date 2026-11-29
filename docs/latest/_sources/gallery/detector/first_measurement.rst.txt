@@ -58,7 +58,7 @@ Define the domain
 
 Place the source, circle and probe
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-41
+.. GENERATED FROM PYTHON SOURCE LINES 28-43
 
 .. code-block:: Python
 
@@ -75,24 +75,25 @@ Place the source, circle and probe
     probe = experiment.add_point_detector(position=("75%", "center"))
     experiment.add_pml(width="12%", sigma_max=5000 * ureg.siemens / ureg.meter)
 
+    experiment.plot()
 
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <LightWave2D.pml.PML object at 0x78476919f730>
+.. image-sg:: /gallery/detector/images/sphx_glr_first_measurement_001.png
+   :alt: Simulation layout
+   :srcset: /gallery/detector/images/sphx_glr_first_measurement_001.png
+   :class: sphx-glr-single-img
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-43
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 44-45
 
 Record the run
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-48
+.. GENERATED FROM PYTHON SOURCE LINES 45-50
 
 .. code-block:: Python
 
@@ -108,11 +109,11 @@ Record the run
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-50
+.. GENERATED FROM PYTHON SOURCE LINES 51-52
 
 Inspect the signed electric field
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-54
+.. GENERATED FROM PYTHON SOURCE LINES 52-56
 
 .. code-block:: Python
 
@@ -123,9 +124,9 @@ Inspect the signed electric field
 
 
 
-.. image-sg:: /gallery/detector/images/sphx_glr_first_measurement_001.png
+.. image-sg:: /gallery/detector/images/sphx_glr_first_measurement_002.png
    :alt: first measurement
-   :srcset: /gallery/detector/images/sphx_glr_first_measurement_001.png
+   :srcset: /gallery/detector/images/sphx_glr_first_measurement_002.png
    :class: sphx-glr-single-img
 
 
@@ -135,7 +136,7 @@ Inspect the signed electric field
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.738 seconds)
+   **Total running time of the script:** (0 minutes 1.131 seconds)
 
 
 .. _sphx_glr_download_gallery_detector_first_measurement.py:

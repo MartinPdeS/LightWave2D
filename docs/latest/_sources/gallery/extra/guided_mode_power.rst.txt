@@ -25,9 +25,10 @@ A straight dielectric strip supports more than one transverse field profile.
 Launch each mode separately with the same 2 W/m input and compare its signed
 electric profile with the power that actually crosses two monitor lines.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-17
+.. GENERATED FROM PYTHON SOURCE LINES 9-18
 
 .. code-block:: Python
+
 
 
     import matplotlib.pyplot as plt
@@ -44,13 +45,13 @@ electric profile with the power that actually crosses two monitor lines.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-21
+.. GENERATED FROM PYTHON SOURCE LINES 20-23
 
 Use 40 solver samples per optical period so cycle averages need no
 interpolation. The launch is halfway along a long guide. The monitors are
 close to the launch and the run ends before a return from either end.
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-93
+.. GENERATED FROM PYTHON SOURCE LINES 23-95
 
 .. code-block:: Python
 
@@ -147,7 +148,29 @@ close to the launch and the run ends before a return from either end.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 94-100
+.. GENERATED FROM PYTHON SOURCE LINES 96-97
+
+The comparisons above share this physical layout.
+
+.. GENERATED FROM PYTHON SOURCE LINES 97-99
+
+.. code-block:: Python
+
+    experiment.plot()
+
+
+
+
+.. image-sg:: /gallery/extra/images/sphx_glr_guided_mode_power_002.png
+   :alt: Simulation layout
+   :srcset: /gallery/extra/images/sphx_glr_guided_mode_power_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 100-106
 
 Over the last five periods, the right monitor reads 1.9990 W/m for mode
 zero and 2.0007 W/m for mode one. The fundamental keeps one sign across
@@ -159,7 +182,7 @@ or verify boundary absorption before interpreting late arrivals.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.458 seconds)
+   **Total running time of the script:** (0 minutes 0.566 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_guided_mode_power.py:

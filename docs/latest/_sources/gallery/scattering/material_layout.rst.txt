@@ -71,7 +71,7 @@ the hole last so its mask replaces the glass at the overlapping samples.
  .. code-block:: none
 
 
-    <LightWave2D.components.Circle object at 0x7847697779f0>
+    <LightWave2D.components.Circle object at 0x7bba8cda6670>
 
 
 
@@ -81,7 +81,7 @@ The mesh stores absolute permittivity. The corner is in vacuum, so dividing
 by its permittivity yields relative permittivity. For these lossless,
 nonmagnetic materials its square root gives the refractive index.
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-63
+.. GENERATED FROM PYTHON SOURCE LINES 33-54
 
 .. code-block:: Python
 
@@ -102,15 +102,6 @@ nonmagnetic materials its square root gives the refractive index.
         cmap="cividis",
         shading="auto",
     )
-    for (x, y), value in zip(samples, measured):
-        axes.plot(x, y, "o", markersize=5, markerfacecolor="white", markeredgecolor="black")
-        axes.annotate(
-            f"{value:.1f}",
-            (x, y),
-            xytext=(6, 3),
-            textcoords="offset points",
-            bbox=dict(facecolor="white", edgecolor="none", pad=1),
-        )
     axes.set(xlabel="x (µm)", ylabel="y (µm)", aspect="equal")
     figure.colorbar(image, ax=axes, label="Refractive index", ticks=[1.0, 1.5])
     plt.show()
@@ -127,7 +118,7 @@ nonmagnetic materials its square root gives the refractive index.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 64-66
+.. GENERATED FROM PYTHON SOURCE LINES 55-57
 
 Reversing the pad and hole calls fills the hole back in. This particular
 check catches mistakes that a geometry outline alone would hide.
@@ -135,7 +126,7 @@ check catches mistakes that a geometry outline alone would hide.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.703 seconds)
+   **Total running time of the script:** (0 minutes 0.685 seconds)
 
 
 .. _sphx_glr_download_gallery_scattering_material_layout.py:
