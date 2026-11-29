@@ -3,18 +3,16 @@
 
 
 from functools import wraps
-from typing import Tuple, Optional, Union, List
+from typing import Tuple
 import logging
 import numpy
-import matplotlib.animation as animation
 from pydantic.dataclasses import dataclass
-import matplotlib.pyplot as plt
-from MPSPlots import colormaps
 from TypedUnit import ureg
 from LightWave2D.monitors import FluxMonitor
 from LightWave2D.result import SimulationResult
 from LightWave2D.physics import Physics
 from LightWave2D.grid import Grid
+from LightWave2D import visualization
 from LightWave2D import components
 from LightWave2D import source
 from LightWave2D.detector import PointDetector
@@ -839,7 +837,7 @@ class Experiment(interface_simulator.FDTDSimulator):
             Conductivity meshes for the x and y directions.
         """
         if self.pml is not None:
-            sigma_x, sigma_y = self.pml.sigma_x, self.pml.sigma_y
+            sigma_x, sigma_y = self.pml.sigma_x.copy(), self.pml.sigma_y.copy()
         else:
             zero_conductivity = ureg.siemens / ureg.meter
             sigma_x = numpy.zeros(self.grid.shape) * zero_conductivity
@@ -902,92 +900,12 @@ class Experiment(interface_simulator.FDTDSimulator):
             )
         return self.Ez_t
 
-    def plot_frame(
-        self,
-        frame_number: int,
-        enhance_contrast: float = 1,
-        show_intensity: bool = False,
-        colormap: Optional[Union[str, object]] = colormaps.polytechnique.blue_black_red,
-    ) -> None:
-        """
-        Plot a specific frame from the FDTD simulation.
-
-        This method visualizes the electric field distribution for a specified frame, including
-        the components, sources, and detectors present in the simulation.
-
-        Parameters
-        ----------
-        frame_number : int
-            The index of the frame to be visualized.
-        enhance_contrast : float, optional
-            The maximum scale factor for the color limits of the field. Default is 5.
-        show_intensity : bool, optional
-            If True, displays the intensity instead of the amplitude. Default is False.
-        colormap : Optional[Union[str, object]], optional
-            The colormap used for visualization. Default is a blue-black-red colormap from the Polytechnique collection.
-        """
-        from LightWave2D import visualization
-
+    @wraps(visualization.plot_frame)
+    def plot_frame(self, *args, **kwargs):
         self._require_field_history()
-        return visualization.plot_frame(
-            self.result,
-            frame_number=frame_number,
-            enhance_contrast=enhance_contrast,
-            show_intensity=show_intensity,
-            colormap=colormap,
-        )
+        return self.result.plot_frame(*args, **kwargs)
 
-    def render_propagation(
-        self,
-        skip_frame: int = 10,
-        enhance_contrast: float = 1,
-        auto_adjust_clim: bool = False,
-        fps: int = 10,
-        save_as: Optional[str] = None,
-        show: bool = True,
-        colormap: Optional[Union[str, object]] = colormaps.blue_black_red,
-    ) -> animation.FuncAnimation:
-        """
-        Render an animation of the field propagation.
-
-        This method sets up the scene, initializes the field display, and creates
-        an animation showing the evolution of the field over time.
-
-        Parameters
-        ----------
-        skip_frame : int, optional
-            The number of time steps to skip between frames in the animation. Default is 10.
-        enhance_contrast : float, optional
-            The maximum scale factor for the color limits of the field amplitude. Default is 1.
-        auto_adjust_clim : bool, optional
-            If True, automatically adjusts color limits based on field amplitude for each frame. Default is False.
-        fps : int, optional
-            The frames per second for the animation. Default is 10.
-        colormap : Optional[Union[str, object]], optional
-            The colormap used for visualizing the data. Default is a predefined blue-black-red colormap.
-        save_as : Optional[str], optional
-            If provided, saves the animation to the specified file. Default is None.
-        show : bool, optional
-            If True, displays the animation after rendering. Default is True.
-
-        Returns
-        -------
-        animation.FuncAnimation
-            The animation object that can be displayed or saved.
-        """
-        from LightWave2D import visualization
-
+    @wraps(visualization.render_propagation)
+    def render_propagation(self, *args, **kwargs):
         self._require_field_history()
-        return visualization.render_propagation(
-            self.result,
-            skip_frame=skip_frame,
-            enhance_contrast=enhance_contrast,
-            auto_adjust_clim=auto_adjust_clim,
-            fps=fps,
-            save_as=save_as,
-            show=show,
-            colormap=colormap,
-        )
-
-
-# -
+        return self.result.render_propagation(*args, **kwargs)

@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from types import SimpleNamespace
 from typing import Any
 import numpy as np
+from LightWave2D import visualization
+from LightWave2D.monitors import FieldSpectrum, FluxRecord, fourier
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -21,6 +23,22 @@ class DetectorTrace:
 
     time: Any
     ez: np.ndarray
+
+    def spectrum(self, *, window="hann") -> FieldSpectrum:
+        """Compute the one-sided spectrum of this signed detector trace.
+
+        Parameters
+        ----------
+        window : {"hann", "boxcar"}
+            Window applied to the uniformly spaced time samples.
+
+        Returns
+        -------
+        FieldSpectrum
+            Frequencies in Hz and complex amplitudes in solver units.
+        """
+        frequency, amplitude = fourier(self.ez, self.time, window)
+        return FieldSpectrum(frequency, amplitude)
 
 
 @dataclass(frozen=True)
@@ -46,6 +64,7 @@ class SimulationResult:
     detector_time_stamp: Any = None
     flux: tuple = ()
     field_path: Any = None
+    flux_monitors: tuple = ()
 
     def trace(self, detector) -> DetectorTrace:
         """Look up a point detector's signed field and time axis for this run.
@@ -76,14 +95,36 @@ class SimulationResult:
             time=self.detector_time_stamp, ez=self.detector_data[:, column]
         )
 
-    def detector_spectrum(self, detector=0, *, window="hann"):
-        """Return frequency bins in Hz and complex point-detector amplitudes."""
-        from LightWave2D.monitors import FieldSpectrum, fourier
+    def flux_record(self, monitor) -> FluxRecord:
+        """Retrieve the flux samples for a monitor in this run.
 
-        frequency, amplitude = fourier(
-            self.detector_data[:, detector], self.detector_time_stamp, window
-        )
-        return FieldSpectrum(frequency, amplitude)
+        Parameters
+        ----------
+        monitor : FluxMonitor
+            Object returned by add_flux_monitor before this run.
+
+        Returns
+        -------
+        FluxRecord
+            Centered electric and magnetic samples and their time coordinates.
+        """
+        try:
+            index = self.flux_monitors.index(monitor)
+        except ValueError:
+            raise ValueError(
+                "This flux monitor was not recorded in this result."
+            ) from None
+        return self.flux[index]
+
+    def detector_spectrum(self, detector=0, *, window="hann"):
+        """Return Hz bins and complex field amplitudes for a detector or column."""
+        if isinstance(detector, (int, np.integer)):
+            trace = DetectorTrace(
+                time=self.detector_time_stamp, ez=self.detector_data[:, detector]
+            )
+        else:
+            trace = self.trace(detector)
+        return trace.spectrum(window=window)
 
     @classmethod
     def from_experiment(
@@ -114,6 +155,7 @@ class SimulationResult:
             ),
             flux,
             field_path,
+            tuple(experiment.flux_monitors),
         )
 
     @classmethod
@@ -152,14 +194,5 @@ class SimulationResult:
             )
         return self.Ez_t
 
-    def plot_frame(self, *args, **kwargs):
-        """Plot a recorded frame; accepts visualization.plot_frame arguments."""
-        from LightWave2D.visualization import plot_frame
-
-        return plot_frame(self, *args, **kwargs)
-
-    def render_propagation(self, *args, **kwargs):
-        """Animate recorded frames; accepts visualization.render_propagation arguments."""
-        from LightWave2D.visualization import render_propagation
-
-        return render_propagation(self, *args, **kwargs)
+    plot_frame = visualization.plot_frame
+    render_propagation = visualization.render_propagation

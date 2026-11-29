@@ -8,6 +8,7 @@ import matplotlib.animation as animation
 import matplotlib.ticker as ticker
 from MPSPlots import colormaps
 from LightWave2D.helper import plot_helper
+from TypedUnit import ureg
 
 LOGGER = logging.getLogger(__name__)
 
@@ -43,13 +44,38 @@ def plot(
     ax.autoscale_view()
 
 
+def _field_axes(*, ax):
+    """Label meter-based plot coordinates in micrometers, including overlays."""
+    unit = ureg.micrometer
+    meters_per_unit = (1 * unit).to("meter").magnitude
+    for axis in (ax.xaxis, ax.yaxis):
+        axis.set_major_formatter(
+            ticker.FuncFormatter(lambda meters, _: f"{meters / meters_per_unit:g}")
+        )
+    ax.set(
+        xlabel=f"x position [{unit:~}]", ylabel=f"y position [{unit:~}]", aspect="equal"
+    )
+
+
+def _field_label(*, quantity):
+    """Return the color scale label for a supported field quantity."""
+    if quantity == "ez":
+        return "Signed Ez (solver units)"
+    if quantity == "abs_ez":
+        return "|Ez| (solver units)"
+    raise ValueError("quantity must be 'ez' or 'abs_ez'.")
+
+
 def plot_frame(
     self,
-    frame_number: int,
+    frame_number: Optional[int] = None,
     enhance_contrast: float = 1,
     show_intensity: bool = False,
     colormap: Optional[Union[str, object]] = colormaps.polytechnique.blue_black_red,
-) -> None:
+    *,
+    time=None,
+    quantity=None,
+) -> plt.Figure:
     """
     Plot a specific frame from the FDTD simulation.
 
@@ -59,21 +85,43 @@ def plot_frame(
     Parameters
     ----------
     frame_number : int
-        The index of the frame to be visualized.
+        Stored frame index (negative indices count from the end). Supply either
+        frame_number or time.
     enhance_contrast : float, optional
-        The maximum scale factor for the color limits of the field. Default is 5.
+        The maximum scale factor for the color limits of the field. Default is 1.
     show_intensity : bool, optional
-        If True, displays the intensity instead of the amplitude. Default is False.
+        Compatibility alias for quantity="abs_ez" when True.
+    time : quantity, optional
+        Physical time. Selects the nearest stored frame, including the nearest
+        endpoint outside the recording. Ties select the earlier frame.
+    quantity : {"ez", "abs_ez"}, optional
+        Signed field (default) or absolute field magnitude.
     colormap : Optional[Union[str, object]], optional
         The colormap used for visualization. Default is a blue-black-red colormap from the Polytechnique collection.
     """
     field_history = self._require_field_history()
+    if (time is None) == (frame_number is None):
+        raise ValueError("Specify exactly one of frame_number or time.")
+    if time is not None:
+        if not hasattr(time, "to"):
+            raise TypeError("time must be a physical time quantity.")
+        seconds = time.to("second").magnitude
+        if numpy.ndim(seconds) != 0 or not numpy.isfinite(seconds):
+            raise ValueError("time must be a finite scalar.")
+        frame_number = int(
+            numpy.argmin(abs(self.recorded_time_stamp.to("second").magnitude - seconds))
+        )
+    if quantity is None:
+        quantity = "abs_ez" if show_intensity else "ez"
+    if show_intensity and quantity != "abs_ez":
+        raise ValueError("show_intensity=True requires quantity='abs_ez'.")
+    label = _field_label(quantity=quantity)
+    data = field_history[frame_number].T
+    if quantity == "abs_ez":
+        data = abs(data)
     figure, ax = plt.subplots(1, 1)
-    if show_intensity:
-        data = abs(field_history[frame_number].T)
-    else:
-        data = field_history[frame_number].T
-
+    _field_axes(ax=ax)
+    ax.set_title(f"time: {self.recorded_time_stamp[frame_number]:.6g}")
     image = ax.pcolormesh(
         self.grid.x_stamp.to("meter").magnitude,
         self.grid.y_stamp.to("meter").magnitude,
@@ -91,9 +139,10 @@ def plot_frame(
 
     vmin, vmax = image.get_clim()
     max_diff = max(abs(vmin), abs(vmax)) / enhance_contrast
-    image.set_clim([-max_diff, max_diff])
+    max_diff = max_diff or 1.0
+    image.set_clim(0 if quantity == "abs_ez" else -max_diff, max_diff)
 
-    plt.colorbar(image)
+    figure.colorbar(image, ax=ax, label=label)
 
     return figure
 
@@ -107,6 +156,8 @@ def render_propagation(
     save_as: Optional[str] = None,
     show: bool = True,
     colormap: Optional[Union[str, object]] = colormaps.blue_black_red,
+    *,
+    quantity="ez",
 ) -> animation.FuncAnimation:
     """
     Render an animation of the field propagation.
@@ -116,6 +167,8 @@ def render_propagation(
 
     Parameters
     ----------
+    quantity : {"ez", "abs_ez"}, optional
+        Signed field or absolute field magnitude.
     skip_frame : int, optional
         The number of time steps to skip between frames in the animation. Default is 10.
     enhance_contrast : float, optional
@@ -143,6 +196,7 @@ def render_propagation(
         raise ValueError("fps must be positive.")
     if field_history.shape[0] == 0:
         raise RuntimeError("Cannot render an empty field history.")
+    label = _field_label(quantity=quantity)
     frame_indexes = numpy.arange(0, len(field_history), skip_frame)
     LOGGER.debug(
         "Rendering %d frames from %d stored fields (skip_frame=%d, fps=%s)",
@@ -153,13 +207,7 @@ def render_propagation(
     )
     figure, ax = plt.subplots(1, 1)
 
-    ax.set(xlabel=r"x position [m]", ylabel=r"y position [m]", aspect="equal")
-
-    ticks_x = ticker.FuncFormatter(lambda x, pos: "{0:g}".format(x / 1e-6))
-    ax.xaxis.set_major_formatter(ticks_x)
-
-    ticks_y = ticker.FuncFormatter(lambda y, pos: "{0:g}".format(y / 1e-6))
-    ax.yaxis.set_major_formatter(ticks_y)
+    _field_axes(ax=ax)
 
     # Initialize the field display
     initial_field = numpy.zeros(field_history[0].shape).T
@@ -170,6 +218,7 @@ def render_propagation(
         cmap=colormap,
     )
 
+    figure.colorbar(field_artist, ax=ax, label=label)
     title = ax.text(
         x=0.85, y=0.9, s="", transform=ax.transAxes, ha="center", color="white"
     )
@@ -185,7 +234,8 @@ def render_propagation(
         max(float(numpy.max(numpy.abs(frame))) for frame in field_history)
         / enhance_contrast
     )
-    field_artist.set_clim(vmin=-max_amplitude, vmax=max_amplitude)
+    max_amplitude = max_amplitude or 1.0
+    field_artist.set_clim(0 if quantity == "abs_ez" else -max_amplitude, max_amplitude)
 
     def update(frame) -> List:
         """
@@ -203,11 +253,16 @@ def render_propagation(
         """
         time = self.recorded_time_stamp[frame]
         field_t = field_history[frame].T
+        if quantity == "abs_ez":
+            field_t = abs(field_t)
         field_artist.set_array(field_t)
 
         if auto_adjust_clim:
             max_amplitude = abs(field_t).max() / enhance_contrast
-            field_artist.set_clim(vmin=-max_amplitude, vmax=max_amplitude)
+            max_amplitude = max_amplitude or 1.0
+            field_artist.set_clim(
+                0 if quantity == "abs_ez" else -max_amplitude, max_amplitude
+            )
 
         title.set_text(f"time: {time:.1e}")
 
@@ -227,8 +282,6 @@ def render_propagation(
         """
         time = 0
         title.set_text(f"time: {time:.1e}")
-        ax.set_xticks([])
-        ax.set_yticks([])
         return (
             field_artist,
             title,

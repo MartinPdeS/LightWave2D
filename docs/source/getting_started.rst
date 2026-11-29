@@ -63,6 +63,14 @@ because recording begins at step zero. Plot that snapshot with:
 
    result.plot_frame(frame_number=20)
 
+For a comparison across runs, select a physical time instead. The title gives
+the actual stored timestamp. Use ``quantity="ez"`` for the signed field or
+``quantity="abs_ez"`` for its magnitude.
+
+.. code-block:: python
+
+   result.plot_frame(time=40 * ureg.femtosecond, quantity="abs_ez")
+
 To see when the disturbance reaches the probe, plot its field against its own
 timestamps. Negative values indicate the opposite electric-field direction.
 

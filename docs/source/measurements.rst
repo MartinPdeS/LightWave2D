@@ -12,7 +12,7 @@ electric-field amplitudes:
 
 .. code-block:: python
 
-   spectrum = result.detector_spectrum(detector=0, window="hann")
+   spectrum = result.trace(probe).spectrum(window="hann")
    frequency = spectrum.frequency
    amplitude = spectrum.amplitude
 
@@ -21,8 +21,7 @@ window's coherent gain. At least two samples are needed (three for Hann).
 The result uses coherent electric samples even if the detector's display data
 was configured as magnitude-only.
 
-The detector argument is its zero-based insertion index. For a time series
-you can look up the probe directly with ``result.trace(probe)``. With N samples
+The trace uses the sample times of this run. With N samples
 at spacing Δt, adjacent frequency bins are separated by 1/(N Δt). Increasing
 the recorded duration gives finer frequency spacing. Increasing the sampling
 interval lowers the Nyquist frequency, 1/(2 Δt).
@@ -48,10 +47,10 @@ downstream of the structure, outside sources and absorbing layers:
        amplitude=1.0, duration=2 * ureg.femtosecond, delay=6 * ureg.femtosecond,
    )
    experiment.add_pml(width="10%", sigma_max=5000 * ureg.siemens / ureg.meter)
-   experiment.add_flux_monitor(
+   upstream = experiment.add_flux_monitor(
        position_0=("30%", "20%"), position_1=("30%", "80%"), normal=1
    )
-   experiment.add_flux_monitor(
+   downstream = experiment.add_flux_monitor(
        position_0=("80%", "20%"), position_1=("80%", "80%"), normal=1
    )
    reference = experiment.run(store_fields=False, detector_every=1)
@@ -62,13 +61,13 @@ downstream of the structure, outside sources and absorbing layers:
    )
    sample = experiment.run(store_fields=False, detector_every=1)
 
-   incident = reference.flux[0].spectrum(window="boxcar")
-   reflected = sample.flux[0].spectrum(
-       window="boxcar", subtract=reference.flux[0]
+   incident = reference.flux_record(upstream).spectrum(window="boxcar")
+   reflected = sample.flux_record(upstream).spectrum(
+       window="boxcar", subtract=reference.flux_record(upstream)
    )
    reflection = -reflected.normalized(incident)
-   transmission = sample.flux[1].spectrum(window="boxcar").normalized(
-       reference.flux[1].spectrum(window="boxcar")
+   transmission = sample.flux_record(downstream).spectrum(window="boxcar").normalized(
+       reference.flux_record(downstream).spectrum(window="boxcar")
    )
 
 The upstream monitor points toward positive x. A returning wave carries

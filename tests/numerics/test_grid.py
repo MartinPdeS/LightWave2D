@@ -237,3 +237,21 @@ def test_strict_detector_placement_preserves_default_clipping(experiment):
     assert not strict.detectors
     valid = strict.add_point_detector(position=("100%", "top"))
     assert (valid.p0.x_index, valid.p0.y_index) == (9, 4)
+
+
+def test_exact_and_between_sample_positions():
+    grid = Grid(
+        resolution=0.1 * ureg.micrometer,
+        size_x=10 * ureg.micrometer,
+        size_y=5 * ureg.micrometer,
+        strict_positions=True,
+    )
+    for axis, stamp in (("x", grid.x_stamp), ("y", grid.y_stamp)):
+        for index, position in enumerate(stamp):
+            coordinate = grid.get_coordinate(**{axis: position})
+            assert getattr(coordinate, axis + "_index") == index
+    between = grid.x_stamp[81] - grid.dx / 100
+    assert grid.get_coordinate(x=between).x_index == 80
+    for value in ("25oops%", "12%%", "20%junk", "NaN%", "%", "1e999%"):
+        with pytest.raises(ValueError, match="percentage"):
+            grid.get_coordinate(x=value)

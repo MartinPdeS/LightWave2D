@@ -56,7 +56,15 @@ py::object Grid::parse_position(py::object value, bool is_x) const {
     const std::string text = py::str(value).cast<std::string>();
     const py::object stamp = is_x ? x_stamp : y_stamp;
     if (text.find('%') != std::string::npos) {
-        const double percentage = std::stod(text.substr(0, text.size() - 1)) / 100.0;
+        std::size_t consumed = 0;
+        double percentage;
+        try {
+            percentage = std::stod(text, &consumed) / 100.0;
+        } catch (const std::exception&) {
+            throw py::value_error("Invalid percentage: " + text);
+        }
+        if (consumed != text.size() - 1 || text.back() != '%' || !std::isfinite(percentage))
+            throw py::value_error("Invalid percentage: " + text);
         return stamp.attr("__getitem__")(0) + py::float_(percentage) * (stamp.attr("__getitem__")(-1) - stamp.attr("__getitem__")(0));
     }
     if (is_x) {
@@ -92,9 +100,11 @@ py::object Grid::get_coordinate(py::object x, py::object y) const {
         }
         coordinate = py::module_::import("numpy").attr("clip")(coordinate, first, last);
         namespace_.attr(axis) = coordinate;
-        namespace_.attr(is_x ? "x_index" : "y_index") = std::min(
-            static_cast<int64_t>(meter_value(coordinate) / meter_value(is_x ? dx : dy)),
-            (is_x ? n_x : n_y) - 1);
+        // Search the recorded samples themselves: dividing by the spacing can
+        // round an exact sample to the preceding index.
+        const py::object magnitude = coordinate.attr("to")(stamp.attr("units")).attr("magnitude");
+        const auto upper = stamp.attr("magnitude").attr("searchsorted")(magnitude, "right").cast<int64_t>();
+        namespace_.attr(is_x ? "x_index" : "y_index") = upper - 1;
     };
     if (!x.is_none()) resolve(x, true);
     if (!y.is_none()) resolve(y, false);
