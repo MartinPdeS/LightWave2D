@@ -35,7 +35,8 @@ globals().update(
         version="auto",
         repository=repository,
         logo="_static/logo.png",
-        favicon="_static/lightwave2d-favicon.svg",
+        favicon="_static/favicon.ico",
+        gallery_default_thumb=str(ROOT / "docs/source/_static/icon.png"),
         prefer_installed_package=True,
         gallery_sections=examples_files,
         gallery_options={
@@ -46,3 +47,5 @@ globals().update(
         html_css_files=["layout.css"],
     )
 )
+
+html_theme_options["logo"]["image_dark"] = "_static/logo-dark.png"

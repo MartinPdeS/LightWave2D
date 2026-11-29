@@ -4,7 +4,7 @@ introduction: |-
   the incident and scattered waves evolving together.
 
   See the `usage guide <https://github.com/MartinPdeS/LightWave2D/blob/HEAD/USAGE.rst>`__ for further examples and implementation details.
-logo: docs/source/_static/lightwave2d-logo-light.svg
+logo: docs/source/_static/logo-readme.png
 quickstart:
   title: Scatter a wave from a circular inclusion
   source: docs/examples/scattering/spherical.py
