@@ -6,6 +6,8 @@ import numpy
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
 import matplotlib.ticker as ticker
+from matplotlib.contour import ContourSet
+from matplotlib.patches import Patch
 from MPSPlots import colormaps
 from LightWave2D.helper import plot_helper
 from TypedUnit import ureg
@@ -18,21 +20,27 @@ def plot(
     self,
     ax: plt.Axes,
 ) -> None:
-    """
-    Generates a plot of the FDTD simulation setup using a specified colormap.
+    """Draw the simulation layout and identify its geometry and monitors.
 
-    This function initializes a plotting scene and adds elements of the FDTD simulation
-    such as components, sources, detectors, and optionally the PML layers. It adjusts
-    the axis properties and attaches a colorbar based on the selected colormap.
-
+    Parameters
+    ----------
+    ax : matplotlib.axes.Axes
+        Axes on which to draw the layout in meter coordinates.
     """
-    # Add PML layers to the plot if present
+    legend_entries = {}
     if self.pml:
-        LOGGER.debug("Plotting PML: grid=%s", self.grid.shape)
         self.pml.add_to_ax(ax)
+        legend_entries["absorbing layer (PML)"] = Patch(facecolor="gray")
+
+    for component in self.components:
+        artist = component.add_to_ax(ax)
+        if isinstance(artist, ContourSet):
+            # Filled contours need a patch proxy for Matplotlib's legend.
+            handles, _ = artist.legend_elements()
+            label = type(component).__name__
+            legend_entries.setdefault(label, handles[0])
 
     for component in [
-        *self.components,
         *self.sources,
         *self.detectors,
         *getattr(self, "flux_monitors", ()),
@@ -41,7 +49,11 @@ def plot(
         LOGGER.debug("Plotting %s", type(component).__name__)
         component.add_to_ax(ax)
 
-    ax.legend()
+    handles, labels = ax.get_legend_handles_labels()
+    for handle, label in zip(handles, labels):
+        legend_entries.setdefault(label, handle)
+    if legend_entries:
+        ax.legend(legend_entries.values(), legend_entries.keys())
     ax.autoscale_view()
 
 

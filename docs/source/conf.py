@@ -2,7 +2,7 @@
 
 import sys
 from pathlib import Path
-
+from matplotlib import rcParams
 from MPSPlots.styles import use_mpsplots_style
 from martinpdes_docs import configure
 
@@ -24,6 +24,8 @@ repository = "MartinPdeS/LightWave2D"
 def reset_mpl(gallery_conf, fname):
     """Apply the project plotting style before each gallery example."""
     use_mpsplots_style()
+    # cmr10 uses legacy glyph positions for the micro sign and vertical bar.
+    rcParams["font.serif"] = ["DejaVu Serif"]
 
 
 examples_files = ["scattering", "detector", "extra"]

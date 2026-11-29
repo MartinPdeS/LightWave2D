@@ -110,6 +110,7 @@ class FluxMonitor:
             [self.p0.x.to("meter").magnitude, self.p1.x.to("meter").magnitude],
             [self.p0.y.to("meter").magnitude, self.p1.y.to("meter").magnitude],
             color="green",
+            label="flux monitor",
         )[0]
 
 

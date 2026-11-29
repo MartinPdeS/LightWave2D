@@ -1,4 +1,7 @@
 import inspect
+import matplotlib.pyplot as plt
+from matplotlib.colors import to_rgba
+from TypedUnit import ureg
 import numpy as np
 import pytest
 from LightWave2D.physics import Physics
@@ -220,3 +223,28 @@ def test_factory_signatures_and_unknown_keywords(experiment):
             facecolour="green",
         )
     assert not experiment.components
+
+
+def test_layout_legend_identifies_geometry_and_flux_monitors(experiment):
+    """Both monitor lines share a key and the circle retains its plotted color."""
+    experiment.add_circle(
+        position=("center", "center"),
+        radius=1 * ureg.micrometer,
+        epsilon_r=2,
+        facecolor="orange",
+        alpha=0.4,
+    )
+    for x in ("30%", "70%"):
+        experiment.add_flux_monitor(position_0=(x, "30%"), position_1=(x, "70%"))
+    experiment.add_pml(width="10%")
+    figure, axes = plt.subplots()
+    try:
+        experiment.plot(ax=axes, show=False)
+        legend = axes.get_legend()
+        labels = [text.get_text() for text in legend.get_texts()]
+        assert set(labels) == {"flux monitor", "Circle", "absorbing layer (PML)"}
+        assert labels.count("flux monitor") == 1
+        circle_handle = legend.legend_handles[labels.index("Circle")]
+        assert circle_handle.get_facecolor() == to_rgba("orange", 0.4)
+    finally:
+        plt.close(figure)

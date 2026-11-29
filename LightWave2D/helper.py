@@ -50,9 +50,7 @@ def plot_helper(func: Callable) -> Callable:
 
         func(self, ax=ax, **kwargs)
 
-        _, labels = ax.get_legend_handles_labels()
-
-        if labels:
+        if ax.get_legend() is None and ax.get_legend_handles_labels()[1]:
             ax.legend()
 
         if show:
