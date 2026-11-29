@@ -8,6 +8,9 @@ import logging
 import numpy
 from pydantic.dataclasses import dataclass
 from TypedUnit import ureg
+from LightWave2D.field_maps import field_monitor, FieldMonitor
+from LightWave2D.guided_modes import GuidedModeSource
+from LightWave2D.materials import component_properties
 from LightWave2D.monitors import FluxMonitor
 from LightWave2D.result import SimulationResult
 from LightWave2D.physics import Physics
@@ -35,6 +38,7 @@ class Experiment(interface_simulator.FDTDSimulator):
         self.sources = []
         self.components = []
         self.detectors = []
+        self.field_monitors = []
         self.flux_monitors = []
         self.result = None
         self.Ez_t = None
@@ -138,8 +142,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         *,
         position,
         radius,
-        epsilon_r,
-        sigma=0 * ureg.siemens / ureg.meter,
+        material=None,
+        epsilon_r=None,
+        sigma=None,
         facecolor="lightblue",
         edgecolor="blue",
         alpha=0.3,
@@ -153,7 +158,9 @@ class Experiment(interface_simulator.FDTDSimulator):
             Physical (x, y) lengths, axis names, or percentages of the sampled extent.
         radius : quantity
             Distance from the center to the circle boundary. For example, 1 micrometer.
-        epsilon_r : float
+        material : Material, optional
+            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.
+        epsilon_r : float, optional
             Relative permittivity inside the component, dimensionless.
         sigma : quantity
             Material conductivity in S/m. Defaults to zero.
@@ -171,6 +178,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         Circle
             Configured object on the experiment grid.
         """
+        epsilon_r, sigma = component_properties(
+            material=material, epsilon_r=epsilon_r, sigma=sigma
+        )
         return components.Circle(
             grid=self.grid,
             position=position,
@@ -190,8 +200,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         position,
         width,
         height,
-        epsilon_r,
-        sigma=0 * ureg.siemens / ureg.meter,
+        material=None,
+        epsilon_r=None,
+        sigma=None,
         facecolor="lightblue",
         edgecolor="blue",
         alpha=0.3,
@@ -207,7 +218,9 @@ class Experiment(interface_simulator.FDTDSimulator):
             Physical width. For example, 1 micrometer.
         height : quantity
             Full height of the ellipse. For example, 1 micrometer.
-        epsilon_r : float
+        material : Material, optional
+            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.
+        epsilon_r : float, optional
             Relative permittivity inside the component, dimensionless.
         sigma : quantity
             Material conductivity in S/m. Defaults to zero.
@@ -225,6 +238,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         Ellipse
             Configured object on the experiment grid.
         """
+        epsilon_r, sigma = component_properties(
+            material=material, epsilon_r=epsilon_r, sigma=sigma
+        )
         return components.Ellipse(
             grid=self.grid,
             position=position,
@@ -244,8 +260,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         *,
         position,
         side_length,
-        epsilon_r,
-        sigma=0 * ureg.siemens / ureg.meter,
+        material=None,
+        epsilon_r=None,
+        sigma=None,
         facecolor="lightblue",
         edgecolor="blue",
         alpha=0.3,
@@ -259,7 +276,9 @@ class Experiment(interface_simulator.FDTDSimulator):
             Physical (x, y) lengths, axis names, or percentages of the sampled extent.
         side_length : quantity
             Length of one side. For example, 1 micrometer.
-        epsilon_r : float
+        material : Material, optional
+            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.
+        epsilon_r : float, optional
             Relative permittivity inside the component, dimensionless.
         sigma : quantity
             Material conductivity in S/m. Defaults to zero.
@@ -277,6 +296,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         Square
             Configured object on the experiment grid.
         """
+        epsilon_r, sigma = component_properties(
+            material=material, epsilon_r=epsilon_r, sigma=sigma
+        )
         return components.Square(
             grid=self.grid,
             position=position,
@@ -295,8 +317,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         *,
         position,
         side_length,
-        epsilon_r,
-        sigma=0 * ureg.siemens / ureg.meter,
+        material=None,
+        epsilon_r=None,
+        sigma=None,
         facecolor="lightblue",
         edgecolor="blue",
         alpha=0.3,
@@ -310,7 +333,9 @@ class Experiment(interface_simulator.FDTDSimulator):
             Physical (x, y) lengths, axis names, or percentages of the sampled extent.
         side_length : quantity
             Length of one side. For example, 1 micrometer.
-        epsilon_r : float
+        material : Material, optional
+            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.
+        epsilon_r : float, optional
             Relative permittivity inside the component, dimensionless.
         sigma : quantity
             Material conductivity in S/m. Defaults to zero.
@@ -328,6 +353,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         Triangle
             Configured object on the experiment grid.
         """
+        epsilon_r, sigma = component_properties(
+            material=material, epsilon_r=epsilon_r, sigma=sigma
+        )
         return components.Triangle(
             grid=self.grid,
             position=position,
@@ -347,8 +375,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         position,
         curvature,
         width,
-        epsilon_r,
-        sigma=0 * ureg.siemens / ureg.meter,
+        material=None,
+        epsilon_r=None,
+        sigma=None,
         facecolor="lightblue",
         edgecolor="blue",
         alpha=0.3,
@@ -364,7 +393,9 @@ class Experiment(interface_simulator.FDTDSimulator):
             Radius of curvature of the lens surfaces. For example, 1 micrometer.
         width : quantity
             Physical width. For example, 1 micrometer.
-        epsilon_r : float
+        material : Material, optional
+            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.
+        epsilon_r : float, optional
             Relative permittivity inside the component, dimensionless.
         sigma : quantity
             Material conductivity in S/m. Defaults to zero.
@@ -382,6 +413,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         Lens
             Configured object on the experiment grid.
         """
+        epsilon_r, sigma = component_properties(
+            material=material, epsilon_r=epsilon_r, sigma=sigma
+        )
         return components.Lens(
             grid=self.grid,
             position=position,
@@ -403,8 +437,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         period,
         duty_cycle,
         num_periods,
-        epsilon_r,
-        sigma=0 * ureg.siemens / ureg.meter,
+        material=None,
+        epsilon_r=None,
+        sigma=None,
         facecolor="lightblue",
         edgecolor="blue",
         alpha=0.3,
@@ -422,7 +457,9 @@ class Experiment(interface_simulator.FDTDSimulator):
             Fraction of each period occupied by a bar, in (0, 1].
         num_periods : int
             Number of grating periods.
-        epsilon_r : float
+        material : Material, optional
+            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.
+        epsilon_r : float, optional
             Relative permittivity inside the component, dimensionless.
         sigma : quantity
             Material conductivity in S/m. Defaults to zero.
@@ -440,6 +477,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         Grating
             Configured object on the experiment grid.
         """
+        epsilon_r, sigma = component_properties(
+            material=material, epsilon_r=epsilon_r, sigma=sigma
+        )
         return components.Grating(
             grid=self.grid,
             position=position,
@@ -461,8 +501,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         position,
         inner_radius,
         width,
-        epsilon_r,
-        sigma=0 * ureg.siemens / ureg.meter,
+        material=None,
+        epsilon_r=None,
+        sigma=None,
         facecolor="lightblue",
         edgecolor="blue",
         alpha=0.3,
@@ -478,7 +519,9 @@ class Experiment(interface_simulator.FDTDSimulator):
             Distance from the ring center to its inner edge. For example, 1 micrometer.
         width : quantity
             Radial thickness of the ring. For example, 1 micrometer.
-        epsilon_r : float
+        material : Material, optional
+            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.
+        epsilon_r : float, optional
             Relative permittivity inside the component, dimensionless.
         sigma : quantity
             Material conductivity in S/m. Defaults to zero.
@@ -496,6 +539,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         RingResonator
             Configured object on the experiment grid.
         """
+        epsilon_r, sigma = component_properties(
+            material=material, epsilon_r=epsilon_r, sigma=sigma
+        )
         return components.RingResonator(
             grid=self.grid,
             position=position,
@@ -516,8 +562,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         position_0,
         position_1,
         width,
-        epsilon_r,
-        sigma=0 * ureg.siemens / ureg.meter,
+        material=None,
+        epsilon_r=None,
+        sigma=None,
         facecolor="lightblue",
         edgecolor="blue",
         alpha=0.3,
@@ -533,7 +580,9 @@ class Experiment(interface_simulator.FDTDSimulator):
             End (x, y) in physical lengths, axis names, or percentages.
         width : quantity
             Physical width. For example, 1 micrometer.
-        epsilon_r : float
+        material : Material, optional
+            Reusable lossless dielectric. Alternatively supply epsilon_r and sigma.
+        epsilon_r : float, optional
             Relative permittivity inside the component, dimensionless.
         sigma : quantity
             Material conductivity in S/m. Defaults to zero.
@@ -551,6 +600,9 @@ class Experiment(interface_simulator.FDTDSimulator):
         Waveguide
             Configured object on the experiment grid.
         """
+        epsilon_r, sigma = component_properties(
+            material=material, epsilon_r=epsilon_r, sigma=sigma
+        )
         return components.Waveguide(
             grid=self.grid,
             position_0=position_0,
@@ -795,6 +847,74 @@ class Experiment(interface_simulator.FDTDSimulator):
             rotation=rotation,
         )
 
+    def add_field_monitor(
+        self, *, wavelengths, position_0=("left", "bottom"), position_1=("right", "top")
+    ) -> FieldMonitor:
+        """Accumulate complex Ez at selected wavelengths on a rectangle.
+
+        Parameters
+        ----------
+        wavelengths : length quantity
+            Scalar or 1-D array of positive vacuum wavelengths.
+        position_0, position_1 : tuple
+            Opposite (x, y) corners, inclusive. Defaults to the full grid.
+
+        Returns
+        -------
+        FieldMonitor
+            Pass this handle to result.field_map after running.
+        """
+        monitor = field_monitor(
+            grid=self.grid,
+            wavelengths=wavelengths,
+            position_0=position_0,
+            position_1=position_1,
+        )
+        self.field_monitors.append(monitor)
+        return monitor
+
+    @add_to_source
+    def add_guided_mode_source(
+        self,
+        *,
+        position_0,
+        position_1,
+        wavelength,
+        mode_index=0,
+        direction=1,
+        power=1 * ureg.watt / ureg.meter,
+    ) -> GuidedModeSource:
+        """Launch a continuous guided Ez eigenmode across an axis-aligned section.
+
+        Parameters
+        ----------
+        position_0, position_1 : tuple
+            Ends of the transverse aperture in the cladding of a lossless,
+            locally uniform guide. The electric profile vanishes at both ends.
+        wavelength : length quantity
+            Vacuum wavelength.
+        mode_index : int, optional
+            Zero for the fundamental, then successive bound modes.
+        direction : {-1, 1}, optional
+            Travel along signed x for vertical sections or signed y for horizontal ones.
+        power : quantity, optional
+            Forward incident power per out-of-plane length, in W/m.
+
+        Returns
+        -------
+        GuidedModeSource
+            Handle for result.guided_mode. The profile is solved at each run.
+        """
+        return GuidedModeSource(
+            grid=self.grid,
+            position_0=position_0,
+            position_1=position_1,
+            wavelength=wavelength,
+            mode_index=mode_index,
+            direction=direction,
+            power=power,
+        )
+
     def add_flux_monitor(
         self,
         *,
@@ -867,6 +987,7 @@ class Experiment(interface_simulator.FDTDSimulator):
     def run(
         self,
         *,
+        duration=None,
         store_fields: bool = True,
         store_every: int = 1,
         field_every=None,
@@ -875,7 +996,10 @@ class Experiment(interface_simulator.FDTDSimulator):
     ) -> SimulationResult:
         """Execute this setup and return a SimulationResult.
 
-        Set store_fields=False for detector/flux-only output. store_every is
+        duration accepts a positive physical time and overrides the grid step
+        count for this run. The final solver time reaches duration within one step.
+
+        Set store_fields=False to keep measurements without a field history. store_every is
         the default cadence; field_every and detector_every override it
         independently. field_path writes fields directly to a new .npy file
         with a coordinate/timestamp sidecar. Existing files are never replaced.
@@ -886,6 +1010,7 @@ class Experiment(interface_simulator.FDTDSimulator):
 
         return run(
             self,
+            duration=duration,
             store_fields=store_fields,
             store_every=store_every,
             field_every=field_every,

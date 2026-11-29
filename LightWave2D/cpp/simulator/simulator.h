@@ -8,6 +8,8 @@
 #include <algorithm>
 #include <memory>
 
+#include "field_map.h"
+#include "mode_launch.h"
 #include "../source/source.h"
 #include "../config/config.h"
 #include "../field_set/field_set.h"
@@ -60,7 +62,8 @@ public:
     }
 
     /// Run the full FDTD simulation.
-    void run(pybind11::array_t<double> Ez_time, const int64_t record_every, pybind11::array_t<double> detector_data, pybind11::array_t<int64_t> detector_indexes, int64_t detector_every = 0);
+    void run(pybind11::array_t<double> Ez_time, const int64_t record_every, pybind11::array_t<double> detector_data, pybind11::array_t<int64_t> detector_indexes, int64_t detector_every = 0,
+             std::vector<FieldMapAccumulator> maps = {}, const std::vector<ModeLaunch>& modes = {});
 
     void set_monitors(pybind11::array_t<double> data, pybind11::array_t<int64_t> indexes) {
         monitor_data = data;

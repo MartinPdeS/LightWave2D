@@ -14,6 +14,11 @@ PYBIND11_MODULE(interface_simulator, m) {
         and time-resolved field sampling.
     )pbdoc";
 
+    py::class_<FieldMapAccumulator>(m, "_FieldMap")
+        .def(py::init<int64_t, int64_t, std::vector<double>, FieldMapAccumulator::Buffer>());
+    py::class_<ModeLaunch>(m, "_ModeLaunch")
+        .def(py::init<int, int, int64_t, int64_t, double, double, std::vector<double>, std::vector<double>>());
+
     pybind11::class_<FDTDSimulator>(m, "FDTDSimulator",
         R"pbdoc(
             FDTDSimulator(config, mesh_set, sources)
@@ -107,6 +112,8 @@ PYBIND11_MODULE(interface_simulator, m) {
             pybind11::arg("detector_data"),
             pybind11::arg("detector_indexes"),
             pybind11::arg("detector_every") = 0,
+            py::arg("field_maps") = std::vector<FieldMapAccumulator>{},
+            py::arg("mode_launches") = std::vector<ModeLaunch>{},
             R"pbdoc(
             Run the FDTD simulation for a given number of time steps.
 

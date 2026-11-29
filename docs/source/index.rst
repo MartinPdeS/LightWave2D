@@ -34,6 +34,7 @@ field map and a time trace.
    Simulation design <simulation_design>
    Recording results <usage>
    Measurements <measurements>
+   Guided propagation <guided_propagation>
    Examples <gallery>
    Troubleshooting <troubleshooting>
    Reference <reference>

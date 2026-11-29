@@ -2,6 +2,7 @@
 
 import logging
 from pathlib import Path
+from LightWave2D.guided_modes import GuidedModeSource
 from LightWave2D.monitors import FluxRecord
 import numpy
 from LightWave2D.physics import Physics
@@ -13,6 +14,7 @@ LOGGER = logging.getLogger(__name__)
 def run(
     self,
     *,
+    duration=None,
     store_fields: bool = True,
     store_every: int = 1,
     field_every=None,
@@ -35,6 +37,8 @@ def run(
 
     Parameters
     ----------
+    duration : time quantity, optional
+        Stop at the first solver timestamp at or above this time.
     store_fields : bool, optional
         Store electric-field frames for plotting and animation. Disable this
         for detector-only simulations to avoid allocating a 3D time history.
@@ -79,8 +83,20 @@ def run(
                 f"Refusing to overwrite recorded fields: {field_path}"
             )
 
-    recorded_steps = numpy.arange(0, self.grid.n_steps, field_every)
-    detector_steps = numpy.arange(0, self.grid.n_steps, detector_every)
+    times = self.grid.time_stamp
+    if duration is not None:
+        if not hasattr(duration, "to"):
+            raise TypeError("duration must be a physical time quantity.")
+        steps = (duration.to("second") / self.grid.dt).to("").magnitude
+        if numpy.ndim(steps) or not numpy.isfinite(steps) or steps <= 0:
+            raise ValueError("duration must be a finite positive scalar time.")
+        # Equivalent unit conversions can perturb an integer ratio by a few ulps.
+        nearest = round(float(steps))
+        if nearest > 0 and abs(steps - nearest) <= 4 * numpy.spacing(float(steps)):
+            steps = nearest
+        times = numpy.arange(int(numpy.ceil(steps)) + 1) * self.grid.dt
+    recorded_steps = numpy.arange(0, len(times), field_every)
+    detector_steps = numpy.arange(0, len(times), detector_every)
     n_recorded_steps = len(recorded_steps)
     detector_data = numpy.empty((len(detector_steps), len(self.detectors)))
     detector_indexes = numpy.asarray(
@@ -91,7 +107,7 @@ def run(
     LOGGER.debug(
         "Preparing FDTD run: grid=%s, steps=%d, stored_frames=%d, sources=%d, detectors=%d, components=%d",
         self.grid.shape,
-        self.grid.n_steps,
+        len(times),
         n_recorded_steps,
         len(self.sources),
         len(self.detectors),
@@ -119,7 +135,7 @@ def run(
         dy=self.grid.dy.to("meter").magnitude,
         nx=self.grid.n_x,
         ny=self.grid.n_y,
-        time_stamp=self.grid.time_stamp.to("second").magnitude,
+        time_stamp=times.to("second").magnitude,
     )
 
     self._cpp_set_geometry_mesh(
@@ -135,7 +151,20 @@ def run(
         mu_0=Physics.mu_0.to("henry/meter").magnitude,
     )
 
-    self._cpp_set_sources(sources=[s for s in self.sources])
+    native_sources, mode_launches, accumulators = [], [], []
+    guided_modes, field_maps = {}, {}
+    for source in self.sources:
+        if isinstance(source, GuidedModeSource):
+            guided_modes[source], launch = source.prepare(
+                epsilon=epsilon, sigma_x=sigma_x, sigma_y=sigma_y
+            )
+            mode_launches.append(launch)
+        else:
+            native_sources.append(source)
+    self._cpp_set_sources(sources=native_sources)
+    for monitor in self.field_monitors:
+        field_maps[monitor], accumulator = monitor.prepare()
+        accumulators.append(accumulator)
     LOGGER.debug("Native solver configured; starting time integration")
 
     indexes = (
@@ -164,12 +193,14 @@ def run(
         detector_every=detector_every,
         detector_data=detector_data,
         detector_indexes=detector_indexes,
+        field_maps=accumulators,
+        mode_launches=mode_launches,
     )
     LOGGER.debug("Native time integration completed")
 
     self.Ez_t = field_data if store_fields else None
-    self.recorded_time_stamp = self.grid.time_stamp[recorded_steps]
-    detector_times = self.grid.time_stamp[detector_steps]
+    self.recorded_time_stamp = times[recorded_steps]
+    detector_times = times[detector_steps]
     flux = []
     offset = 0
     for monitor in self.flux_monitors:
@@ -198,6 +229,8 @@ def run(
         detector_data,
         detector_time_stamp=detector_times,
         flux=tuple(flux),
+        field_maps=field_maps,
+        guided_modes=guided_modes,
         field_path=field_path,
     )
     for detector, data in zip(self.detectors, detector_data.T):

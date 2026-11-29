@@ -135,8 +135,11 @@ FDTDSimulator::update_detectors(py_ref_rw<double, 2>& detector_data_r, py_ref_r<
 
 
 void
-FDTDSimulator::run(pybind11::array_t<double> Ez_time, const int64_t record_every, pybind11::array_t<double> detector_data, pybind11::array_t<int64_t> detector_indexes, int64_t detector_every)
+FDTDSimulator::run(pybind11::array_t<double> Ez_time, const int64_t record_every, pybind11::array_t<double> detector_data, pybind11::array_t<int64_t> detector_indexes, int64_t detector_every,
+                   std::vector<FieldMapAccumulator> maps, const std::vector<ModeLaunch>& modes)
 {
+    for (const auto& map : maps) map.validate(config);
+    for (const auto& mode : modes) mode.validate(config);
     if (record_every < 1 || detector_every < 0)
         throw pybind11::value_error("Recording intervals must be positive.");
     if (detector_every == 0) detector_every = record_every;
@@ -177,6 +180,7 @@ FDTDSimulator::run(pybind11::array_t<double> Ez_time, const int64_t record_every
         }
         // Update the magnetic fields Hx and Hy using Maxwell's equations
         this->update_magnetic_fields(field_set);
+        for (const auto& mode : modes) mode.add_magnetic(config, field_set);
 
         // Update the electric field Ez using Maxwell's equations
         this->update_electric_field(field_set);
@@ -193,6 +197,9 @@ FDTDSimulator::run(pybind11::array_t<double> Ez_time, const int64_t record_every
         // Add source contributions to the electric field Ez
         for (auto& source : sources)
             source->add_to_field(config, field_set);
+
+        for (const auto& mode : modes) mode.add_electric(config, field_set);
+        for (auto& map : maps) map.sample(config, field_set);
 
         // Update the field data for the current time step
         this->update_field(Ez_time_r, field_set, record_every);

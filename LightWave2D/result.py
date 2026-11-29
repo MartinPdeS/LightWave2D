@@ -1,10 +1,12 @@
 """Stored outputs of one simulation, independent of subsequent runs."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from types import SimpleNamespace
 from typing import Any
 import numpy as np
 from LightWave2D import visualization
+from LightWave2D.field_maps import FieldMap
+from LightWave2D.guided_modes import GuidedMode
 from LightWave2D.monitors import FieldSpectrum, FluxRecord, fourier
 
 
@@ -65,6 +67,48 @@ class SimulationResult:
     flux: tuple = ()
     field_path: Any = None
     flux_monitors: tuple = ()
+    _field_maps: dict = field(default_factory=dict, repr=False)
+    _guided_modes: dict = field(default_factory=dict, repr=False)
+
+    def field_map(self, monitor) -> FieldMap:
+        """Look up a streamed field map from this run.
+
+        Parameters
+        ----------
+        monitor : FieldMonitor
+            Handle returned by add_field_monitor before the run.
+
+        Returns
+        -------
+        FieldMap
+            Complex amplitudes with axes (wavelength, x, y) and physical coordinates.
+        """
+        try:
+            return self._field_maps[monitor]
+        except KeyError:
+            raise ValueError(
+                "This field monitor was not recorded in this result."
+            ) from None
+
+    def guided_mode(self, source) -> GuidedMode:
+        """Look up the incident eigenmode used by this run.
+
+        Parameters
+        ----------
+        source : GuidedModeSource
+            Handle returned by add_guided_mode_source before the run.
+
+        Returns
+        -------
+        GuidedMode
+            Transverse positions, normalized peak electric field and effective index.
+        """
+        try:
+            return self._guided_modes[source]
+        except KeyError:
+            raise ValueError(
+                "This guided source was not used in this result."
+            ) from None
 
     def trace(self, detector) -> DetectorTrace:
         """Look up a point detector's signed field and time axis for this run.
@@ -134,6 +178,8 @@ class SimulationResult:
         *,
         detector_time_stamp=None,
         flux=(),
+        field_maps=None,
+        guided_modes=None,
         field_path=None,
     ):
         grid = SimpleNamespace(
@@ -156,6 +202,8 @@ class SimulationResult:
             flux,
             field_path,
             tuple(experiment.flux_monitors),
+            field_maps or {},
+            guided_modes or {},
         )
 
     @classmethod

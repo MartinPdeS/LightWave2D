@@ -36,6 +36,7 @@ def plot(
         *self.sources,
         *self.detectors,
         *getattr(self, "flux_monitors", ()),
+        *getattr(self, "field_monitors", ()),
     ]:
         LOGGER.debug("Plotting %s", type(component).__name__)
         component.add_to_ax(ax)
