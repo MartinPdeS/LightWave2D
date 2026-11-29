@@ -36,6 +36,7 @@ downsampled field history for plotting.
        size_x=20 * ureg.micrometer,
        size_y=12 * ureg.micrometer,
        n_steps=300,
+       strict_positions=True,
    )
    experiment = Experiment(grid=grid)
    experiment.add_circle(
@@ -50,8 +51,8 @@ downsampled field history for plotting.
        amplitude=1.0,
    )
    experiment.add_pml(width="10%", order=3)
-   experiment.run(store_every=5)
-   experiment.plot_frame(frame_number=-1)
+   result = experiment.run(field_every=5)
+   result.plot_frame(frame_number=-1)
 
 All spatial inputs accept ``TypedUnit`` quantities. Position strings such as
 ``"center"`` and ``"25%"`` are resolved against the valid field-sample area.

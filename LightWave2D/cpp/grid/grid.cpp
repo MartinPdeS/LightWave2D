@@ -6,8 +6,8 @@
 
 namespace py = pybind11;
 
-Grid::Grid(py::object resolution_, py::object size_x_, py::object size_y_, int64_t n_steps_)
-    : resolution(std::move(resolution_)), size_x(std::move(size_x_)), size_y(std::move(size_y_)), n_steps(n_steps_) {
+Grid::Grid(py::object resolution_, py::object size_x_, py::object size_y_, int64_t n_steps_, bool strict_positions_)
+    : resolution(std::move(resolution_)), size_x(std::move(size_x_)), size_y(std::move(size_y_)), n_steps(n_steps_), strict_positions(strict_positions_) {
     ureg_ = py::module_::import("TypedUnit").attr("ureg");
     const double resolution_m = meter_value(resolution);
     const double size_x_m = meter_value(size_x);
@@ -76,18 +76,28 @@ py::object Grid::parse_y_position(py::object value) const { return parse_positio
 
 py::object Grid::get_coordinate(py::object x, py::object y) const {
     py::object namespace_ = py::module_::import("types").attr("SimpleNamespace")();
-    if (!x.is_none()) {
-        py::object x_value = py::module_::import("numpy").attr("clip")(parse_x_position(x), x_stamp.attr("__getitem__")(0), x_stamp.attr("__getitem__")(-1));
-        const double x_m = meter_value(x_value);
-        namespace_.attr("x") = x_value;
-        namespace_.attr("x_index") = std::min(static_cast<int64_t>(x_m / meter_value(dx)), n_x - 1);
-    }
-    if (!y.is_none()) {
-        py::object y_value = py::module_::import("numpy").attr("clip")(parse_y_position(y), y_stamp.attr("__getitem__")(0), y_stamp.attr("__getitem__")(-1));
-        const double y_m = meter_value(y_value);
-        namespace_.attr("y") = y_value;
-        namespace_.attr("y_index") = std::min(static_cast<int64_t>(y_m / meter_value(dy)), n_y - 1);
-    }
+    auto resolve = [&](py::object value, bool is_x) {
+        const char* axis = is_x ? "x" : "y";
+        const py::object& stamp = is_x ? x_stamp : y_stamp;
+        py::object first = stamp.attr("__getitem__")(0);
+        py::object last = stamp.attr("__getitem__")(-1);
+        py::object coordinate = parse_position(value, is_x);
+        if (strict_positions) {
+            const double meters = meter_value(coordinate);
+            if (!std::isfinite(meters) || meters < 0 || meters > meter_value(last)) {
+                throw py::value_error(std::string(axis) + " position " + py::str(value).cast<std::string>()
+                    + " is outside the field samples [" + py::str(first).cast<std::string>()
+                    + ", " + py::str(last).cast<std::string>() + "].");
+            }
+        }
+        coordinate = py::module_::import("numpy").attr("clip")(coordinate, first, last);
+        namespace_.attr(axis) = coordinate;
+        namespace_.attr(is_x ? "x_index" : "y_index") = std::min(
+            static_cast<int64_t>(meter_value(coordinate) / meter_value(is_x ? dx : dy)),
+            (is_x ? n_x : n_y) - 1);
+    };
+    if (!x.is_none()) resolve(x, true);
+    if (!y.is_none()) resolve(y, false);
     return namespace_;
 }
 

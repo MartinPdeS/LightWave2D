@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 
 
+from functools import wraps
 from typing import Tuple, Optional, Union, List
 import logging
 import numpy
@@ -10,7 +11,7 @@ from pydantic.dataclasses import dataclass
 import matplotlib.pyplot as plt
 from MPSPlots import colormaps
 from TypedUnit import ureg
-
+from LightWave2D.monitors import FluxMonitor
 from LightWave2D.result import SimulationResult
 from LightWave2D.physics import Physics
 from LightWave2D.grid import Grid
@@ -76,134 +77,755 @@ class Experiment(interface_simulator.FDTDSimulator):
         return plot(self, *args, **kwargs)
 
     def add_to_component(function):
+        @wraps(function)
         def wrapper(self, **kwargs):
             component = function(self, **kwargs)
             self.components.append(component)
             return component
 
-        wrapper.__doc__ = function.__doc__
         return wrapper
 
     def add_to_source(function):
+        @wraps(function)
         def wrapper(self, **kwargs):
             source = function(self, **kwargs)
             self.sources.append(source)
             return source
 
-        wrapper.__doc__ = function.__doc__
         return wrapper
 
     def add_to_detector(function):
+        @wraps(function)
         def wrapper(self, **kwargs):
             detector = function(self, **kwargs)
             self.detectors.append(detector)
             return detector
 
-        wrapper.__doc__ = function.__doc__
         return wrapper
 
-    def add_pml(self, **kwargs) -> PML:
-        """Add a Perfectly Matched Layer (PML) to the simulation."""
-        self.pml = PML(grid=self.grid, **kwargs)
+    def add_pml(
+        self,
+        *,
+        width="10%",
+        sigma_max=0.045 * ureg.siemens / ureg.meter,
+        order=3,
+    ) -> PML:
+        """Configure the graded absorbing layer on all four boundaries.
+
+        Parameters
+        ----------
+        width : str or float
+            Percentage of each axis at each edge, strictly between 0 and 50.
+        sigma_max : quantity
+            Peak conductivity at the boundary, in S/m.
+        order : int
+            Positive polynomial grading order.
+
+        Returns
+        -------
+        PML
+            Configured object on the experiment grid.
+        """
+        self.pml = PML(
+            grid=self.grid,
+            width=width,
+            sigma_max=sigma_max,
+            order=order,
+        )
         return self.pml
 
     @add_to_component
-    def add_circle(self, **kwargs) -> components.Circle:
+    def add_circle(
+        self,
+        *,
+        position,
+        radius,
+        epsilon_r,
+        sigma=0 * ureg.siemens / ureg.meter,
+        facecolor="lightblue",
+        edgecolor="blue",
+        alpha=0.3,
+        rotation=0.0,
+    ) -> components.Circle:
+        """Add a dielectric circle.
+
+        Parameters
+        ----------
+        position : tuple
+            Physical (x, y) lengths, axis names, or percentages of the sampled extent.
+        radius : quantity
+            Distance from the center to the circle boundary. For example, 1 micrometer.
+        epsilon_r : float
+            Relative permittivity inside the component, dimensionless.
+        sigma : quantity
+            Material conductivity in S/m. Defaults to zero.
+        facecolor : color
+            Matplotlib fill or marker color.
+        edgecolor : color
+            Edge color accepted by the native model.
+        alpha : float
+            Appearance opacity between zero and one.
+        rotation : float
+            Rotation angle in degrees.
+
+        Returns
+        -------
+        Circle
+            Configured object on the experiment grid.
         """
-        Method to add a components.Circle to the simulation.
-        """
-        return components.Circle(grid=self.grid, **kwargs)
+        return components.Circle(
+            grid=self.grid,
+            position=position,
+            radius=radius,
+            epsilon_r=epsilon_r,
+            sigma=sigma,
+            facecolor=facecolor,
+            edgecolor=edgecolor,
+            alpha=alpha,
+            rotation=rotation,
+        )
 
     @add_to_component
-    def add_ellipse(self, **kwargs) -> components.Ellipse:
+    def add_ellipse(
+        self,
+        *,
+        position,
+        width,
+        height,
+        epsilon_r,
+        sigma=0 * ureg.siemens / ureg.meter,
+        facecolor="lightblue",
+        edgecolor="blue",
+        alpha=0.3,
+        rotation=0.0,
+    ) -> components.Ellipse:
+        """Add a dielectric ellipse.
+
+        Parameters
+        ----------
+        position : tuple
+            Physical (x, y) lengths, axis names, or percentages of the sampled extent.
+        width : quantity
+            Physical width. For example, 1 micrometer.
+        height : quantity
+            Full height of the ellipse. For example, 1 micrometer.
+        epsilon_r : float
+            Relative permittivity inside the component, dimensionless.
+        sigma : quantity
+            Material conductivity in S/m. Defaults to zero.
+        facecolor : color
+            Matplotlib fill or marker color.
+        edgecolor : color
+            Edge color accepted by the native model.
+        alpha : float
+            Appearance opacity between zero and one.
+        rotation : float
+            Rotation angle in degrees.
+
+        Returns
+        -------
+        Ellipse
+            Configured object on the experiment grid.
         """
-        Method to add a components.Ellipse to the simulation.
-        """
-        return components.Ellipse(grid=self.grid, **kwargs)
+        return components.Ellipse(
+            grid=self.grid,
+            position=position,
+            width=width,
+            height=height,
+            epsilon_r=epsilon_r,
+            sigma=sigma,
+            facecolor=facecolor,
+            edgecolor=edgecolor,
+            alpha=alpha,
+            rotation=rotation,
+        )
 
     @add_to_component
-    def add_square(self, **kwargs) -> components.Square:
+    def add_square(
+        self,
+        *,
+        position,
+        side_length,
+        epsilon_r,
+        sigma=0 * ureg.siemens / ureg.meter,
+        facecolor="lightblue",
+        edgecolor="blue",
+        alpha=0.3,
+        rotation=0.0,
+    ) -> components.Square:
+        """Add a dielectric square.
+
+        Parameters
+        ----------
+        position : tuple
+            Physical (x, y) lengths, axis names, or percentages of the sampled extent.
+        side_length : quantity
+            Length of one side. For example, 1 micrometer.
+        epsilon_r : float
+            Relative permittivity inside the component, dimensionless.
+        sigma : quantity
+            Material conductivity in S/m. Defaults to zero.
+        facecolor : color
+            Matplotlib fill or marker color.
+        edgecolor : color
+            Edge color accepted by the native model.
+        alpha : float
+            Appearance opacity between zero and one.
+        rotation : float
+            Rotation angle in degrees.
+
+        Returns
+        -------
+        Square
+            Configured object on the experiment grid.
         """
-        open()
-        Method to add a components.Square to the simulation.
-        """
-        return components.Square(grid=self.grid, **kwargs)
+        return components.Square(
+            grid=self.grid,
+            position=position,
+            side_length=side_length,
+            epsilon_r=epsilon_r,
+            sigma=sigma,
+            facecolor=facecolor,
+            edgecolor=edgecolor,
+            alpha=alpha,
+            rotation=rotation,
+        )
 
     @add_to_component
-    def add_triangle(self, **kwargs) -> components.Triangle:
+    def add_triangle(
+        self,
+        *,
+        position,
+        side_length,
+        epsilon_r,
+        sigma=0 * ureg.siemens / ureg.meter,
+        facecolor="lightblue",
+        edgecolor="blue",
+        alpha=0.3,
+        rotation=0.0,
+    ) -> components.Triangle:
+        """Add a dielectric triangle.
+
+        Parameters
+        ----------
+        position : tuple
+            Physical (x, y) lengths, axis names, or percentages of the sampled extent.
+        side_length : quantity
+            Length of one side. For example, 1 micrometer.
+        epsilon_r : float
+            Relative permittivity inside the component, dimensionless.
+        sigma : quantity
+            Material conductivity in S/m. Defaults to zero.
+        facecolor : color
+            Matplotlib fill or marker color.
+        edgecolor : color
+            Edge color accepted by the native model.
+        alpha : float
+            Appearance opacity between zero and one.
+        rotation : float
+            Rotation angle in degrees.
+
+        Returns
+        -------
+        Triangle
+            Configured object on the experiment grid.
         """
-        Method to add a components.Triangle to the simulation.
-        """
-        return components.Triangle(grid=self.grid, **kwargs)
+        return components.Triangle(
+            grid=self.grid,
+            position=position,
+            side_length=side_length,
+            epsilon_r=epsilon_r,
+            sigma=sigma,
+            facecolor=facecolor,
+            edgecolor=edgecolor,
+            alpha=alpha,
+            rotation=rotation,
+        )
 
     @add_to_component
-    def add_lens(self, **kwargs) -> components.Lens:
+    def add_lens(
+        self,
+        *,
+        position,
+        curvature,
+        width,
+        epsilon_r,
+        sigma=0 * ureg.siemens / ureg.meter,
+        facecolor="lightblue",
+        edgecolor="blue",
+        alpha=0.3,
+        rotation=0.0,
+    ) -> components.Lens:
+        """Add a dielectric lens.
+
+        Parameters
+        ----------
+        position : tuple
+            Physical (x, y) lengths, axis names, or percentages of the sampled extent.
+        curvature : quantity
+            Radius of curvature of the lens surfaces. For example, 1 micrometer.
+        width : quantity
+            Physical width. For example, 1 micrometer.
+        epsilon_r : float
+            Relative permittivity inside the component, dimensionless.
+        sigma : quantity
+            Material conductivity in S/m. Defaults to zero.
+        facecolor : color
+            Matplotlib fill or marker color.
+        edgecolor : color
+            Edge color accepted by the native model.
+        alpha : float
+            Appearance opacity between zero and one.
+        rotation : float
+            Rotation angle in degrees.
+
+        Returns
+        -------
+        Lens
+            Configured object on the experiment grid.
         """
-        Add a lens to the simulation.
-        """
-        return components.Lens(grid=self.grid, **kwargs)
+        return components.Lens(
+            grid=self.grid,
+            position=position,
+            curvature=curvature,
+            width=width,
+            epsilon_r=epsilon_r,
+            sigma=sigma,
+            facecolor=facecolor,
+            edgecolor=edgecolor,
+            alpha=alpha,
+            rotation=rotation,
+        )
 
     @add_to_component
-    def add_grating(self, **kwargs) -> components.Grating:
+    def add_grating(
+        self,
+        *,
+        position,
+        period,
+        duty_cycle,
+        num_periods,
+        epsilon_r,
+        sigma=0 * ureg.siemens / ureg.meter,
+        facecolor="lightblue",
+        edgecolor="blue",
+        alpha=0.3,
+        rotation=0.0,
+    ) -> components.Grating:
+        """Add a dielectric grating.
+
+        Parameters
+        ----------
+        position : tuple
+            Physical (x, y) lengths, axis names, or percentages of the sampled extent. Marks the start of the first period.
+        period : quantity
+            Spacing between adjacent grating bars. For example, 1 micrometer.
+        duty_cycle : float
+            Fraction of each period occupied by a bar, in (0, 1].
+        num_periods : int
+            Number of grating periods.
+        epsilon_r : float
+            Relative permittivity inside the component, dimensionless.
+        sigma : quantity
+            Material conductivity in S/m. Defaults to zero.
+        facecolor : color
+            Matplotlib fill or marker color.
+        edgecolor : color
+            Edge color accepted by the native model.
+        alpha : float
+            Appearance opacity between zero and one.
+        rotation : float
+            Rotation angle in degrees.
+
+        Returns
+        -------
+        Grating
+            Configured object on the experiment grid.
         """
-        Method to add a components.Grating to the simulation.
-        """
-        return components.Grating(grid=self.grid, **kwargs)
+        return components.Grating(
+            grid=self.grid,
+            position=position,
+            period=period,
+            duty_cycle=duty_cycle,
+            num_periods=num_periods,
+            epsilon_r=epsilon_r,
+            sigma=sigma,
+            facecolor=facecolor,
+            edgecolor=edgecolor,
+            alpha=alpha,
+            rotation=rotation,
+        )
 
     @add_to_component
-    def add_ring_resonator(self, **kwargs) -> components.RingResonator:
+    def add_ring_resonator(
+        self,
+        *,
+        position,
+        inner_radius,
+        width,
+        epsilon_r,
+        sigma=0 * ureg.siemens / ureg.meter,
+        facecolor="lightblue",
+        edgecolor="blue",
+        alpha=0.3,
+        rotation=0.0,
+    ) -> components.RingResonator:
+        """Add a dielectric ring resonator.
+
+        Parameters
+        ----------
+        position : tuple
+            Physical (x, y) lengths, axis names, or percentages of the sampled extent.
+        inner_radius : quantity
+            Distance from the ring center to its inner edge. For example, 1 micrometer.
+        width : quantity
+            Radial thickness of the ring. For example, 1 micrometer.
+        epsilon_r : float
+            Relative permittivity inside the component, dimensionless.
+        sigma : quantity
+            Material conductivity in S/m. Defaults to zero.
+        facecolor : color
+            Matplotlib fill or marker color.
+        edgecolor : color
+            Edge color accepted by the native model.
+        alpha : float
+            Appearance opacity between zero and one.
+        rotation : float
+            Rotation angle in degrees.
+
+        Returns
+        -------
+        RingResonator
+            Configured object on the experiment grid.
         """
-        Method to add a components.RingResonator to the simulation.
-        """
-        return components.RingResonator(grid=self.grid, **kwargs)
+        return components.RingResonator(
+            grid=self.grid,
+            position=position,
+            inner_radius=inner_radius,
+            width=width,
+            epsilon_r=epsilon_r,
+            sigma=sigma,
+            facecolor=facecolor,
+            edgecolor=edgecolor,
+            alpha=alpha,
+            rotation=rotation,
+        )
 
     @add_to_component
-    def add_waveguide(self, **kwargs) -> components.Waveguide:
+    def add_waveguide(
+        self,
+        *,
+        position_0,
+        position_1,
+        width,
+        epsilon_r,
+        sigma=0 * ureg.siemens / ureg.meter,
+        facecolor="lightblue",
+        edgecolor="blue",
+        alpha=0.3,
+        rotation=0.0,
+    ) -> components.Waveguide:
+        """Add a dielectric waveguide.
+
+        Parameters
+        ----------
+        position_0 : tuple
+            Start (x, y) in physical lengths, axis names, or percentages.
+        position_1 : tuple
+            End (x, y) in physical lengths, axis names, or percentages.
+        width : quantity
+            Physical width. For example, 1 micrometer.
+        epsilon_r : float
+            Relative permittivity inside the component, dimensionless.
+        sigma : quantity
+            Material conductivity in S/m. Defaults to zero.
+        facecolor : color
+            Matplotlib fill or marker color.
+        edgecolor : color
+            Edge color accepted by the native model.
+        alpha : float
+            Appearance opacity between zero and one.
+        rotation : float
+            Rotation angle in degrees.
+
+        Returns
+        -------
+        Waveguide
+            Configured object on the experiment grid.
         """
-        Method to add a components.Waveguide to the simulation.
-        """
-        return components.Waveguide(grid=self.grid, **kwargs)
+        return components.Waveguide(
+            grid=self.grid,
+            position_0=position_0,
+            position_1=position_1,
+            width=width,
+            epsilon_r=epsilon_r,
+            sigma=sigma,
+            facecolor=facecolor,
+            edgecolor=edgecolor,
+            alpha=alpha,
+            rotation=rotation,
+        )
 
     @add_to_source
-    def add_point_source(self, **kwargs) -> source.PointWaveSource:
+    def add_point_source(
+        self,
+        *,
+        position,
+        wavelength,
+        amplitude,
+        edgecolor="red",
+        facecolor="red",
+        alpha=0.3,
+    ) -> source.PointWaveSource:
+        """Add a continuous point source at one or more wavelengths.
+
+        Parameters
+        ----------
+        position : tuple
+            Physical (x, y) lengths, axis names, or percentages of the sampled extent.
+        wavelength : length or array of lengths
+            Vacuum wavelength(s), one per amplitude.
+        amplitude : float or 1-D array
+            Electric-field amplitude in solver units, one per wavelength.
+        edgecolor : color
+            Edge color accepted by the native model.
+        facecolor : color
+            Matplotlib fill or marker color.
+        alpha : float
+            Appearance opacity between zero and one.
+
+        Returns
+        -------
+        PointWaveSource
+            Configured object on the experiment grid.
         """
-        Method to add a source.PointSource to the simulation.
-        """
-        return source.PointWaveSource(grid=self.grid, **kwargs)
+        return source.PointWaveSource(
+            grid=self.grid,
+            position=position,
+            wavelength=wavelength,
+            amplitude=amplitude,
+            edgecolor=edgecolor,
+            facecolor=facecolor,
+            alpha=alpha,
+        )
 
     @add_to_source
-    def add_point_pulse(self, **kwargs) -> source.PointPulseSource:
+    def add_point_pulse(
+        self,
+        *,
+        position,
+        duration,
+        amplitude,
+        delay=0.0,
+        edgecolor="red",
+        facecolor="red",
+        alpha=0.3,
+    ) -> source.PointPulseSource:
+        """Add a Gaussian point pulse.
+
+        Parameters
+        ----------
+        position : tuple
+            Physical (x, y) lengths, axis names, or percentages of the sampled extent.
+        duration : time
+            Time from the pulse peak to its 1/e amplitude.
+        amplitude : float
+            Peak electric-field amplitude in solver units.
+        delay : time
+            Time of the pulse peak. Defaults to zero seconds.
+        edgecolor : color
+            Edge color accepted by the native model.
+        facecolor : color
+            Matplotlib fill or marker color.
+        alpha : float
+            Appearance opacity between zero and one.
+
+        Returns
+        -------
+        PointPulseSource
+            Configured object on the experiment grid.
         """
-        Add a point pulse source to the simulation.
-        """
-        return source.PointPulseSource(grid=self.grid, **kwargs)
+        return source.PointPulseSource(
+            grid=self.grid,
+            position=position,
+            duration=duration,
+            amplitude=amplitude,
+            delay=delay,
+            edgecolor=edgecolor,
+            facecolor=facecolor,
+            alpha=alpha,
+        )
 
     @add_to_source
-    def add_line_source(self, **kwargs) -> source.LineWaveSource:
+    def add_line_source(
+        self,
+        *,
+        position_0,
+        position_1,
+        wavelength,
+        amplitude,
+        edgecolor="red",
+        facecolor="red",
+        alpha=0.3,
+    ) -> source.LineWaveSource:
+        """Add a continuous line source at one or more wavelengths.
+
+        Parameters
+        ----------
+        position_0 : tuple
+            Start (x, y) in physical lengths, axis names, or percentages.
+        position_1 : tuple
+            End (x, y) in physical lengths, axis names, or percentages.
+        wavelength : length or array of lengths
+            Vacuum wavelength(s), one per amplitude.
+        amplitude : float or 1-D array
+            Electric-field amplitude in solver units, one per wavelength.
+        edgecolor : color
+            Edge color accepted by the native model.
+        facecolor : color
+            Matplotlib fill or marker color.
+        alpha : float
+            Appearance opacity between zero and one.
+
+        Returns
+        -------
+        LineWaveSource
+            Configured object on the experiment grid.
         """
-        Method to add a source.LineSource to the simulation.
-        """
-        return source.LineWaveSource(grid=self.grid, **kwargs)
+        return source.LineWaveSource(
+            grid=self.grid,
+            position_0=position_0,
+            position_1=position_1,
+            wavelength=wavelength,
+            amplitude=amplitude,
+            edgecolor=edgecolor,
+            facecolor=facecolor,
+            alpha=alpha,
+        )
 
     @add_to_source
-    def add_line_pulse(self, **kwargs) -> source.LinePulseSource:
+    def add_line_pulse(
+        self,
+        *,
+        position_0,
+        position_1,
+        duration,
+        amplitude,
+        delay=0.0,
+        edgecolor="red",
+        facecolor="red",
+        alpha=0.3,
+    ) -> source.LinePulseSource:
+        """Add a Gaussian line pulse.
+
+        Parameters
+        ----------
+        position_0 : tuple
+            Start (x, y) in physical lengths, axis names, or percentages.
+        position_1 : tuple
+            End (x, y) in physical lengths, axis names, or percentages.
+        duration : time
+            Time from the pulse peak to its 1/e amplitude.
+        amplitude : float
+            Peak electric-field amplitude in solver units.
+        delay : time
+            Time of the pulse peak. Defaults to zero seconds.
+        edgecolor : color
+            Edge color accepted by the native model.
+        facecolor : color
+            Matplotlib fill or marker color.
+        alpha : float
+            Appearance opacity between zero and one.
+
+        Returns
+        -------
+        LinePulseSource
+            Configured object on the experiment grid.
         """
-        Add a line pulse source to the simulation.
-        """
-        return source.LinePulseSource(grid=self.grid, **kwargs)
+        return source.LinePulseSource(
+            grid=self.grid,
+            position_0=position_0,
+            position_1=position_1,
+            duration=duration,
+            amplitude=amplitude,
+            delay=delay,
+            edgecolor=edgecolor,
+            facecolor=facecolor,
+            alpha=alpha,
+        )
 
     @add_to_detector
-    def add_point_detector(self, **kwargs) -> PointDetector:
-        """
-        Method to add a PointDetector to the simulation.
-        """
-        return PointDetector(grid=self.grid, **kwargs)
+    def add_point_detector(
+        self,
+        *,
+        position,
+        coherent=True,
+        facecolor="green",
+        edgecolor="green",
+        alpha=0.8,
+        rotation=0.0,
+    ) -> PointDetector:
+        """Sample the electric field at one grid cell.
 
-    def add_flux_monitor(self, **kwargs):
-        """Add an axis-aligned power-flux line; see monitors.FluxMonitor."""
-        from LightWave2D.monitors import FluxMonitor
+        Parameters
+        ----------
+        position : tuple
+            Physical (x, y) lengths, axis names, or percentages of the sampled extent.
+        coherent : bool
+            Keep signed samples in detector.data, or magnitudes when False.
+        facecolor : color
+            Matplotlib fill or marker color.
+        edgecolor : color
+            Edge color accepted by the native model.
+        alpha : float
+            Appearance opacity between zero and one.
+        rotation : float
+            Rotation angle in degrees.
 
-        monitor = FluxMonitor(grid=self.grid, **kwargs)
+        Returns
+        -------
+        PointDetector
+            Configured object on the experiment grid.
+        """
+        return PointDetector(
+            grid=self.grid,
+            position=position,
+            coherent=coherent,
+            facecolor=facecolor,
+            edgecolor=edgecolor,
+            alpha=alpha,
+            rotation=rotation,
+        )
+
+    def add_flux_monitor(
+        self,
+        *,
+        position_0,
+        position_1,
+        normal=1,
+    ) -> FluxMonitor:
+        """Record power flux along an axis-aligned line.
+
+        Parameters
+        ----------
+        position_0 : tuple
+            Start (x, y) in physical lengths, axis names, or percentages.
+        position_1 : tuple
+            End (x, y) in physical lengths, axis names, or percentages.
+        normal : int
+            Orientation (+1 or -1) along x for vertical lines or y for horizontal lines.
+
+        Returns
+        -------
+        FluxMonitor
+            Configured object on the experiment grid.
+        """
+        monitor = FluxMonitor(
+            grid=self.grid,
+            position_0=position_0,
+            position_1=position_1,
+            normal=normal,
+        )
         self.flux_monitors.append(monitor)
         return monitor
 

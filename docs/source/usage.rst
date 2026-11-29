@@ -12,27 +12,26 @@ By default, :meth:`~LightWave2D.experiment.Experiment.run` stores every field
 frame. This is convenient for animations, but it uses
 ``n_steps * n_x * n_y * 8`` bytes for the electric-field history.
 
-Use ``store_every`` to retain every Nth frame while recording detectors at the
-same cadence:
-
-.. code-block:: python
-
-   experiment.add_point_detector(position=("80%", "center"))
-   experiment.run(store_every=10)
-   experiment.render_propagation(skip_frame=1)
-
-For transmission, reflection, or spectral measurements, retain detector data
-without storing any field frames:
+Choose the recording cadence for the output you need:
 
 .. code-block:: python
 
    detector = experiment.add_point_detector(position=("80%", "center"))
-   experiment.run(store_fields=False, store_every=5)
-   detector.plot_data()
 
-Field plotting and animation require ``store_fields=True``. Detector samples
-remain available in ``detector.data`` and their physical timestamps in
-``detector.time_stamp`` in both recording modes.
+   # Keep every tenth field frame and sample detectors at every step.
+   result = experiment.run(field_every=10)
+   result.plot_frame(-1)
+
+   # Record detectors and flux monitors at every step with no field history.
+   signals = experiment.run(store_fields=False)
+   trace = signals.trace(detector)
+
+   # Sample fields, detectors, and flux monitors once per ten solver steps.
+   sparse = experiment.run(store_every=10)
+
+Field plotting and animation require ``store_fields=True``. A detector trace
+pairs signed electric field samples with their physical timestamps, independent
+of the field-frame cadence.
 
 Practical setup checklist
 -------------------------
@@ -58,11 +57,12 @@ object to compare runs without copying the full field history yourself:
    second = experiment.run(store_fields=False)
    first.plot_frame(-1)
    animation = first.render_propagation(skip_frame=1, show=False)
-   signals = second.detector_data
-   times = second.recorded_time_stamp
+   trace = second.trace(detector)
+   signals = trace.ez
+   times = trace.time
 
 ``detector_data`` has shape ``(recorded_steps, number_of_detectors)``; columns
-follow detector insertion order. ``Ez_t`` has shape ``(recorded_steps, nx, ny)``
+follow detector insertion order. Use ``detector_time_stamp`` for its rows. ``Ez_t`` has shape ``(recorded_steps, nx, ny)``
 or is ``None`` in detector-only mode. Timestamps retain their units. Each run
 allocates its own output arrays, so a later run does not overwrite earlier
 results. Arrays remain editable; geometry overlays reference the original

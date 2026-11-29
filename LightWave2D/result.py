@@ -6,6 +6,23 @@ from typing import Any
 import numpy as np
 
 
+@dataclass(frozen=True, kw_only=True)
+class DetectorTrace:
+    """Point samples from one simulation run.
+
+    Attributes
+    ----------
+    time : quantity
+        Physical detector timestamps of shape (n_samples,).
+    ez : numpy.ndarray
+        Signed electric field in solver units, of shape (n_samples,).
+        This is a view of the corresponding column in the run's detector_data.
+    """
+
+    time: Any
+    ez: np.ndarray
+
+
 @dataclass(frozen=True)
 class SimulationResult:
     """One run's field history, timestamps, and detector samples.
@@ -29,6 +46,35 @@ class SimulationResult:
     detector_time_stamp: Any = None
     flux: tuple = ()
     field_path: Any = None
+
+    def trace(self, detector) -> DetectorTrace:
+        """Look up a point detector's signed field and time axis for this run.
+
+        Parameters
+        ----------
+        detector : PointDetector
+            Object returned by this experiment's add_point_detector method.
+
+        Returns
+        -------
+        DetectorTrace
+            Samples at the detector cadence, including for detector-only runs.
+            The signed field is available even for magnitude-mode detectors.
+
+        Raises
+        ------
+        ValueError
+            If the detector was not recorded in this result.
+        """
+        try:
+            column = self.detectors.index(detector)
+        except ValueError:
+            raise ValueError(
+                "This point detector was not recorded in this result."
+            ) from None
+        return DetectorTrace(
+            time=self.detector_time_stamp, ez=self.detector_data[:, column]
+        )
 
     def detector_spectrum(self, detector=0, *, window="hann"):
         """Return frequency bins in Hz and complex point-detector amplitudes."""

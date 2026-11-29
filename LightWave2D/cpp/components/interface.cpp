@@ -29,15 +29,6 @@ double meter(py::object value) {
     return *values.data();
 }
 
-py::object required(const py::kwargs& kwargs, const char* key) {
-    if (!kwargs.contains(key)) throw py::type_error(std::string("Missing required keyword argument: ") + key);
-    return kwargs[key];
-}
-
-py::object optional(const py::kwargs& kwargs, const char* key, py::object fallback) {
-    return kwargs.contains(key) ? kwargs[key] : fallback;
-}
-
 class NativeComponent {
 public:
     NativeComponent(py::object grid, py::tuple position, double epsilon_r, py::object sigma, py::object facecolor, py::object edgecolor, double alpha, double rotation)
@@ -104,18 +95,15 @@ class LensElement final : public NativeComponent {
 public: LensElement(py::object grid,py::tuple position,double epsilon,double curvature,double width,py::object sigma,py::object face,py::object edge,double alpha,double rotation):NativeComponent(std::move(grid),std::move(position),epsilon,std::move(sigma),std::move(face),std::move(edge),alpha,rotation),r2_(curvature*curvature),left_(std::abs(curvature)-width/2),right_(-std::abs(curvature)+width/2){if(curvature==0||width<=0||width>2*std::abs(curvature))throw py::value_error("width must be positive and no more than twice curvature.");}protected:bool contains(double x,double y)const override{double lx,ly;local(x,y,lx,ly);return (lx-left_)*(lx-left_)+ly*ly<=r2_&&(lx-right_)*(lx-right_)+ly*ly<=r2_;}private:double r2_,left_,right_;};
 class GratingElement final : public NativeComponent { public: GratingElement(py::object grid,py::tuple position,double epsilon,double period,double duty,int periods,py::object sigma,py::object face,py::object edge,double alpha,double rotation):NativeComponent(std::move(grid),std::move(position),epsilon,std::move(sigma),std::move(face),std::move(edge),alpha,rotation),period_(period),duty_(duty),periods_(periods){if(period<=0||duty<=0||duty>1||periods<1)throw py::value_error("period must be positive, duty_cycle in (0, 1], and num_periods positive.");}protected:bool contains(double x,double y)const override{double lx,ly;local(x,y,lx,ly);if(std::abs(ly)>period_/2||lx<0)return false;int bar=static_cast<int>(lx/period_);return bar<periods_&&lx-bar*period_<=duty_*period_;}private:double period_,duty_;int periods_;};
 
-template <typename Type, typename... Args>
-std::shared_ptr<Type> make_element(Args&&... args) { return std::make_shared<Type>(std::forward<Args>(args)...); }
-
-py::object sigma(const py::kwargs& k) {
-    if (k.contains("sigma")) return k["sigma"];
-    py::object ureg = py::module_::import("TypedUnit").attr("ureg");
-    return py::float_(0.0) * ureg.attr("siemens") / ureg.attr("meter");
+template <typename Element, typename Factory, typename... Arguments>
+void bind_component(py::module_& module, const char* name, Factory factory, Arguments... geometry) {
+    auto units = py::module_::import("TypedUnit").attr("ureg");
+    py::class_<Element, NativeComponent, std::shared_ptr<Element>>(module, name)
+        .def(py::init(factory), py::kw_only(), py::arg("grid"), geometry...,
+             py::arg("sigma") = py::float_(0.0) * units.attr("siemens") / units.attr("meter"),
+             py::arg("facecolor") = "lightblue", py::arg("edgecolor") = "blue",
+             py::arg("alpha") = 0.3, py::arg("rotation") = 0.0);
 }
-py::object face(const py::kwargs& k) { return optional(k, "facecolor", py::str("lightblue")); }
-py::object edge(const py::kwargs& k) { return optional(k, "edgecolor", py::str("blue")); }
-double alpha(const py::kwargs& k) { return optional(k, "alpha", py::float_(.3)).cast<double>(); }
-double rotation(const py::kwargs& k) { return optional(k, "rotation", py::float_(0.)).cast<double>(); }
 
 }  // namespace
 
@@ -135,12 +123,52 @@ Concrete components accept a ``grid``, physical position and material
 properties. Their ``idx`` property is a Boolean mask with ``grid.shape``.
 )doc")
         .def("add_to_epsilon_r_mesh", &NativeComponent::add_to_epsilon_r_mesh).def("add_to_sigma_mesh", &NativeComponent::add_to_sigma_mesh).def("add_non_linear_effect_to_field", &NativeComponent::add_non_linear_effect_to_field).def("add_to_ax", &NativeComponent::add_to_ax).def("plot", &NativeComponent::plot).def_property_readonly("idx", &NativeComponent::idx).def_property_readonly("coordinate", &NativeComponent::coordinate).def_property_readonly("epsilon_r", &NativeComponent::epsilon_r);
-    py::class_<CircleElement, NativeComponent, std::shared_ptr<CircleElement>>(module, "Circle").def(py::init([](py::kwargs k){return make_element<CircleElement>(required(k,"grid"),required(k,"position").cast<py::tuple>(),required(k,"epsilon_r").cast<double>(),meter(required(k,"radius")),sigma(k),face(k),edge(k),alpha(k),rotation(k));}));
-    py::class_<RectangleElement, NativeComponent, std::shared_ptr<RectangleElement>>(module, "Square").def(py::init([](py::kwargs k){double side=meter(required(k,"side_length"));return make_element<RectangleElement>(required(k,"grid"),required(k,"position").cast<py::tuple>(),required(k,"epsilon_r").cast<double>(),side,side,sigma(k),face(k),edge(k),alpha(k),rotation(k));}));
-    py::class_<EllipseElement, NativeComponent, std::shared_ptr<EllipseElement>>(module, "Ellipse").def(py::init([](py::kwargs k){return make_element<EllipseElement>(required(k,"grid"),required(k,"position").cast<py::tuple>(),required(k,"epsilon_r").cast<double>(),meter(required(k,"width")),meter(required(k,"height")),sigma(k),face(k),edge(k),alpha(k),rotation(k));}));
-    py::class_<TriangleElement, NativeComponent, std::shared_ptr<TriangleElement>>(module, "Triangle").def(py::init([](py::kwargs k){return make_element<TriangleElement>(required(k,"grid"),required(k,"position").cast<py::tuple>(),required(k,"epsilon_r").cast<double>(),meter(required(k,"side_length")),sigma(k),face(k),edge(k),alpha(k),rotation(k));}));
-    py::class_<RingElement, NativeComponent, std::shared_ptr<RingElement>>(module, "RingResonator").def(py::init([](py::kwargs k){return make_element<RingElement>(required(k,"grid"),required(k,"position").cast<py::tuple>(),required(k,"epsilon_r").cast<double>(),meter(required(k,"inner_radius")),meter(required(k,"width")),sigma(k),face(k),edge(k),alpha(k),rotation(k));}));
-    py::class_<LensElement, NativeComponent, std::shared_ptr<LensElement>>(module, "Lens").def(py::init([](py::kwargs k){return make_element<LensElement>(required(k,"grid"),required(k,"position").cast<py::tuple>(),required(k,"epsilon_r").cast<double>(),meter(required(k,"curvature")),meter(required(k,"width")),sigma(k),face(k),edge(k),alpha(k),rotation(k));}));
-    py::class_<WaveguideElement, NativeComponent, std::shared_ptr<WaveguideElement>>(module, "Waveguide").def(py::init([](py::kwargs k){return make_element<WaveguideElement>(required(k,"grid"),required(k,"position_0").cast<py::tuple>(),required(k,"position_1").cast<py::tuple>(),required(k,"epsilon_r").cast<double>(),meter(required(k,"width")),sigma(k),face(k),edge(k),alpha(k),rotation(k));}));
-    py::class_<GratingElement, NativeComponent, std::shared_ptr<GratingElement>>(module, "Grating").def(py::init([](py::kwargs k){return make_element<GratingElement>(required(k,"grid"),required(k,"position").cast<py::tuple>(),required(k,"epsilon_r").cast<double>(),meter(required(k,"period")),required(k,"duty_cycle").cast<double>(),required(k,"num_periods").cast<int>(),sigma(k),face(k),edge(k),alpha(k),rotation(k));}));
+    bind_component<CircleElement>(module, "Circle",
+        [](py::object grid, py::tuple position, double epsilon_r, py::object radius,
+           py::object sigma, py::object facecolor, py::object edgecolor, double alpha, double rotation) {
+            return std::make_shared<CircleElement>(grid, position, epsilon_r, meter(radius),
+                sigma, facecolor, edgecolor, alpha, rotation);
+        }, py::arg("position"), py::arg("epsilon_r"), py::arg("radius"));
+    bind_component<RectangleElement>(module, "Square",
+        [](py::object grid, py::tuple position, double epsilon_r, py::object side_length,
+           py::object sigma, py::object facecolor, py::object edgecolor, double alpha, double rotation) {
+            return std::make_shared<RectangleElement>(grid, position, epsilon_r, meter(side_length), meter(side_length),
+                sigma, facecolor, edgecolor, alpha, rotation);
+        }, py::arg("position"), py::arg("epsilon_r"), py::arg("side_length"));
+    bind_component<EllipseElement>(module, "Ellipse",
+        [](py::object grid, py::tuple position, double epsilon_r, py::object width, py::object height,
+           py::object sigma, py::object facecolor, py::object edgecolor, double alpha, double rotation) {
+            return std::make_shared<EllipseElement>(grid, position, epsilon_r, meter(width), meter(height),
+                sigma, facecolor, edgecolor, alpha, rotation);
+        }, py::arg("position"), py::arg("epsilon_r"), py::arg("width"), py::arg("height"));
+    bind_component<TriangleElement>(module, "Triangle",
+        [](py::object grid, py::tuple position, double epsilon_r, py::object side_length,
+           py::object sigma, py::object facecolor, py::object edgecolor, double alpha, double rotation) {
+            return std::make_shared<TriangleElement>(grid, position, epsilon_r, meter(side_length),
+                sigma, facecolor, edgecolor, alpha, rotation);
+        }, py::arg("position"), py::arg("epsilon_r"), py::arg("side_length"));
+    bind_component<RingElement>(module, "RingResonator",
+        [](py::object grid, py::tuple position, double epsilon_r, py::object inner_radius, py::object width,
+           py::object sigma, py::object facecolor, py::object edgecolor, double alpha, double rotation) {
+            return std::make_shared<RingElement>(grid, position, epsilon_r, meter(inner_radius), meter(width),
+                sigma, facecolor, edgecolor, alpha, rotation);
+        }, py::arg("position"), py::arg("epsilon_r"), py::arg("inner_radius"), py::arg("width"));
+    bind_component<LensElement>(module, "Lens",
+        [](py::object grid, py::tuple position, double epsilon_r, py::object curvature, py::object width,
+           py::object sigma, py::object facecolor, py::object edgecolor, double alpha, double rotation) {
+            return std::make_shared<LensElement>(grid, position, epsilon_r, meter(curvature), meter(width),
+                sigma, facecolor, edgecolor, alpha, rotation);
+        }, py::arg("position"), py::arg("epsilon_r"), py::arg("curvature"), py::arg("width"));
+    bind_component<WaveguideElement>(module, "Waveguide",
+        [](py::object grid, py::tuple position_0, py::tuple position_1, double epsilon_r, py::object width,
+           py::object sigma, py::object facecolor, py::object edgecolor, double alpha, double rotation) {
+            return std::make_shared<WaveguideElement>(grid, position_0, position_1, epsilon_r, meter(width),
+                sigma, facecolor, edgecolor, alpha, rotation);
+        }, py::arg("position_0"), py::arg("position_1"), py::arg("epsilon_r"), py::arg("width"));
+    bind_component<GratingElement>(module, "Grating",
+        [](py::object grid, py::tuple position, double epsilon_r, py::object period, double duty_cycle, int num_periods,
+           py::object sigma, py::object facecolor, py::object edgecolor, double alpha, double rotation) {
+            return std::make_shared<GratingElement>(grid, position, epsilon_r, meter(period), duty_cycle, num_periods,
+                sigma, facecolor, edgecolor, alpha, rotation);
+        }, py::arg("position"), py::arg("epsilon_r"), py::arg("period"), py::arg("duty_cycle"), py::arg("num_periods"));
 }

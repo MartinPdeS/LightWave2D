@@ -104,12 +104,12 @@ Scatter a wave from a circular inclusion
 
    experiment.plot()
 
-   experiment.run()
+   result = experiment.run(field_every=5)
 
    # %%
    # Render an animation of the field propagation over time
-   animation = experiment.render_propagation(
-       skip_frame=5,  # Number of frames to skip in the animation
+   animation = result.render_propagation(
+       skip_frame=1,  # Animate every stored field frame
        colormap=colormaps.polytechnique.red_black_blue,  # Colormap for the animation
        enhance_contrast=3,  # Enhance contrast for better visualization
        save_as="./circular_scatterer.gif",  # Save the animation as a GIF file

@@ -1,7 +1,7 @@
 import pytest
 import numpy as np
 from TypedUnit import ureg
-
+from LightWave2D.experiment import Experiment
 from LightWave2D.grid import Grid
 
 
@@ -210,3 +210,30 @@ def test_boundary_coordinates_are_valid_field_indexes(default_grid):
 
 if __name__ == "__main__":
     pytest.main(["-W error", "-s", __file__])
+
+
+def test_field_mesh_uses_field_axis_order(grid):
+    x, y = grid.field_mesh
+    assert x.shape == y.shape == grid.shape == (10, 5)
+    assert x[7, 3] == 7 * ureg.micrometer
+    assert y[7, 3] == 3 * ureg.micrometer
+    assert grid.x_mesh.shape == grid.y_mesh.shape == (5, 10)
+
+
+def test_strict_detector_placement_preserves_default_clipping(experiment):
+    clipped = experiment.add_point_detector(position=("110%", "top"))
+    assert clipped.p0.x_index == experiment.grid.n_x - 1
+    grid = Grid(
+        resolution=1 * ureg.micrometer,
+        size_x=10 * ureg.micrometer,
+        size_y=5 * ureg.micrometer,
+        strict_positions=True,
+    )
+    strict = Experiment(grid=grid)
+    with pytest.raises(ValueError, match=r"x position 110%.*field samples"):
+        strict.add_point_detector(position=("110%", "top"))
+    with pytest.raises(ValueError, match=r"y position -1.*field samples"):
+        strict.add_point_detector(position=("center", -1 * ureg.micrometer))
+    assert not strict.detectors
+    valid = strict.add_point_detector(position=("100%", "top"))
+    assert (valid.p0.x_index, valid.p0.y_index) == (9, 4)

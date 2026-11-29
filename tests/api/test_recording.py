@@ -79,3 +79,28 @@ def test_disk_output_requires_fields(experiment, tmp_path):
     with pytest.raises(ValueError):
         experiment.run(store_fields=False, field_path=path)
     assert not path.exists()
+
+
+def test_trace_keeps_detector_column_and_time_across_runs(experiment):
+    first_probe = excite(experiment)
+    probe = experiment.add_point_detector(position=("left", "center"), coherent=False)
+    first = experiment.run(field_every=5, detector_every=2)
+    trace = first.trace(probe)
+    later = experiment.run(store_fields=False, detector_every=3)
+
+    assert np.shares_memory(trace.ez, first.detector_data[:, 1])
+    np.testing.assert_array_equal(trace.ez, first.detector_data[:, 1])
+    np.testing.assert_array_equal(
+        first.trace(first_probe).ez, first.detector_data[:, 0]
+    )
+    np.testing.assert_array_equal(
+        trace.time.magnitude, experiment.grid.time_stamp[::2].magnitude
+    )
+    np.testing.assert_array_equal(
+        later.trace(probe).time.magnitude, experiment.grid.time_stamp[::3].magnitude
+    )
+    assert len(trace.time) == len(trace.ez) != len(first.recorded_time_stamp)
+
+    new_probe = experiment.add_point_detector(position=("right", "center"))
+    with pytest.raises(ValueError, match="not recorded"):
+        first.trace(new_probe)

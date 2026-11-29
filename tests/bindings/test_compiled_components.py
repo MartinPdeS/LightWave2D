@@ -105,3 +105,14 @@ def test_native_component_rejects_invalid_dimensions(grid):
             epsilon_r=2.0,
             radius=0 * ureg.micrometer,
         )
+
+
+def test_native_component_rejects_unknown_keyword(grid):
+    with pytest.raises(TypeError, match="facecolour"):
+        components.Circle(
+            grid=grid,
+            position=("center", "center"),
+            radius=grid.dx,
+            epsilon_r=2.0,
+            facecolour="green",
+        )

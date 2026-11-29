@@ -1,3 +1,4 @@
+import inspect
 import numpy as np
 import pytest
 from LightWave2D.physics import Physics
@@ -196,3 +197,26 @@ def test_run_rejects_invalid_recording_interval(experiment, store_every):
 
 if __name__ == "__main__":
     pytest.main(["-W error", "-s", __file__])
+
+
+def test_factory_signatures_and_unknown_keywords(experiment):
+    factories = [
+        name
+        for name in dir(experiment)
+        if name.startswith("add_") and not name.startswith("add_to_")
+    ]
+    for name in factories:
+        method = getattr(experiment, name)
+        assert method.__name__ == name
+        assert all(
+            parameter.kind == inspect.Parameter.KEYWORD_ONLY
+            for parameter in inspect.signature(method).parameters.values()
+        )
+    with pytest.raises(TypeError, match="facecolour"):
+        experiment.add_circle(
+            position=("center", "center"),
+            radius=experiment.grid.dx,
+            epsilon_r=2,
+            facecolour="green",
+        )
+    assert not experiment.components

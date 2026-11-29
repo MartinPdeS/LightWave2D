@@ -9,9 +9,31 @@ the spatial resolution to represent both the smallest geometric feature and the
 shortest wavelength in the medium. Confirm convergence by repeating the same
 measurement on a finer grid; do not rely on a single resolution.
 
-The field samples span ``0`` through ``size - resolution`` along each axis.
+The field samples span ``0`` through ``size_x - dx`` or ``size_y - dy`` along each axis.
 The position names ``left``/``right`` and ``bottom``/``top`` therefore always
 resolve to valid field indexes.
+
+Use ``Grid(..., strict_positions=True)`` to report out-of-range coordinates
+when placing detectors, sources, and components. By default the grid clips
+them to the nearest boundary sample. Strict placement checks the supplied
+coordinates. Extended shapes may still intersect the boundary.
+
+For a rectangular domain, use the field-aligned meshes when indexing a frame:
+
+.. code-block:: python
+
+   from TypedUnit import ureg
+   from LightWave2D.grid import Grid
+
+   grid = Grid(resolution=1 * ureg.micrometer, size_x=8 * ureg.micrometer,
+               size_y=5 * ureg.micrometer, strict_positions=True)
+   x, y = grid.field_mesh
+   assert x.shape == y.shape == (8, 5)
+   assert x[6, 2] == grid.x_stamp[6]
+   assert y[6, 2] == grid.y_stamp[2]
+
+Each coordinate pair locates ``result.Ez_t[frame, x_index, y_index]``.
+The existing ``grid.x_mesh`` and ``grid.y_mesh`` use plotting order ``(ny, nx)``.
 
 Sources
 -------
@@ -34,8 +56,6 @@ running a long job.
 Measurements
 ------------
 
-Point detectors expose the sampled electric field in ``detector.data`` and the
-corresponding physical times in ``detector.time_stamp``. Place a detector before
-calling ``run``; the compiled solver samples it at the requested recording
-cadence. Use the data directly for time traces or pass it to NumPy's FFT tools
-for spectral analysis.
+Add a point detector before running the experiment. Retrieve its signed field
+and physical sample times together with ``trace = result.trace(detector)``.
+Use ``trace.ez`` and ``trace.time`` for a time-domain measurement.

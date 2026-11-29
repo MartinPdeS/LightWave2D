@@ -8,8 +8,8 @@ measurements on large grids.
 """
 
 # %%
+import matplotlib.pyplot as plt
 from TypedUnit import ureg
-
 from LightWave2D.experiment import Experiment
 from LightWave2D.grid import Grid
 
@@ -34,6 +34,10 @@ experiment.add_pml(width="15%", order=3)
 # %%
 # Keep one sample every five solver steps. ``Ez_t`` remains ``None`` after this
 # run, while the detector retains both the samples and their physical times.
-experiment.run(store_fields=False, store_every=5)
+result = experiment.run(store_fields=False, detector_every=5)
 
-detector.plot_data()
+trace = result.trace(detector)
+figure, axes = plt.subplots()
+axes.plot(trace.time.to("femtosecond").magnitude, trace.ez)
+axes.set(xlabel="Time (fs)", ylabel="Electric field (solver units)")
+plt.show()
