@@ -1,45 +1,42 @@
-Examples by task
-================
+Coding examples
+===============
 
-Start with :doc:`the first pulse measurement <gallery/detector/first_measurement>`.
-Each gallery page includes the source code, its output and downloads for both
-a Python script and a Jupyter notebook. For examples from a development
-checkout, install that checkout as described in :doc:`getting_started`.
+Start with :doc:`your first pulse measurement <gallery/detector/first_measurement>`
+to see a simulated field alongside its detector trace. Choose a section below
+to browse the examples by thumbnail. Each example includes its output and
+downloads for both a Python script and a Jupyter notebook.
 
-Design an experiment
---------------------
+.. grid:: 1 2 3 3
+   :gutter: 2
 
-* :doc:`Inspect a shared material and an air hole <gallery/scattering/material_layout>`.
-  Check the refractive index at known coordinates before launching a wave.
-* :doc:`Compare pulse arrivals across three grids <gallery/detector/fixed_duration>`.
-  Hold the physical duration fixed while the number of time steps changes.
+   .. grid-item-card:: Detectors and field measurements
+      :link: /gallery/detector/index
+      :link-type: doc
 
-Choose a measurement
---------------------
+      Compare pulse arrival times, map amplitude and phase at two wavelengths,
+      or reopen a field snapshot from disk.
 
-* :doc:`Record a probe without a field movie <gallery/detector/detector_only>`
-  when a single time trace is enough.
-* :doc:`Map amplitude and phase at two wavelengths <gallery/detector/two_wavelength_maps>`
-  and compare a pixel with a Fourier sum of the probe signal.
-* :doc:`Measure reflected and transmitted power <gallery/scattering/reference_flux>`
-  with a reference run and a source-bandwidth check.
-* :doc:`Reopen a field snapshot <gallery/detector/reopen_snapshot>`
-  and match its timestamp to a separately sampled probe.
+   .. grid-item-card:: Materials and scattering
+      :link: /gallery/scattering/index
+      :link-type: doc
 
-Follow a wave through a component
----------------------------------
+      Inspect a refractive-index map, watch a pulse scatter from an inclusion,
+      or measure reflection and transmission against a reference run.
 
-* :doc:`Launch and measure two guided modes <gallery/extra/guided_mode_power>`.
-  Compare the transverse profiles and the signed power on each side of the source.
-* :doc:`Watch a convex lens focus a wave <gallery/extra/lens>` or
-  :doc:`watch a bus waveguide excite a ring <gallery/extra/resonator>`.
-  Both examples save the propagation as an animation.
-* :doc:`Illuminate a circular inclusion <gallery/scattering/spherical>` or
-  :doc:`an elliptical inclusion <gallery/scattering/ellipse>` to inspect scattering.
+   .. grid-item-card:: Optical components
+      :link: /gallery/extra/index
+      :link-type: doc
+
+      Follow a wave through a lens, compare the power carried by two guided
+      modes, or watch a bus waveguide excite a ring.
+
+For examples from a development checkout, follow the
+:doc:`installation instructions <getting_started>` for that checkout.
 
 .. toctree::
-   :maxdepth: 1
+   :hidden:
+   :maxdepth: 2
 
-   gallery/scattering/index
-   gallery/detector/index
-   gallery/extra/index
+   /gallery/detector/index
+   /gallery/scattering/index
+   /gallery/extra/index
