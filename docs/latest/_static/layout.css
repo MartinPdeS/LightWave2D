@@ -75,15 +75,15 @@ html {
         width: var(--documentation-sidebar-width);
     }
 
-    #pst-header .navbar-brand img.logo__image {
-        width: 4rem;
-        height: 4rem;
-        object-fit: contain;
-    }
-
     #pst-header .navbar-brand .logo__title {
         font-size: 2rem;
         line-height: 1;
         letter-spacing: -0.035em;
     }
+}
+
+#pst-header .navbar-brand img.logo__image {
+    width: min(14rem, 52vw);
+    height: auto;
+    filter: none;
 }

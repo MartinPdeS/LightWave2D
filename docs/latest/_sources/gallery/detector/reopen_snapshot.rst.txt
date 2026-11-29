@@ -60,7 +60,7 @@ during the run, and check what survives when the field file is reopened.
  .. code-block:: none
 
 
-    <LightWave2D.pml.PML object at 0x7a70e0611fb0>
+    <LightWave2D.pml.PML object at 0x784751f12470>
 
 
 
@@ -125,7 +125,7 @@ signals belong to the original run.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.198 seconds)
+   **Total running time of the script:** (0 minutes 0.185 seconds)
 
 
 .. _sphx_glr_download_gallery_detector_reopen_snapshot.py:

@@ -71,7 +71,7 @@ the hole last so its mask replaces the glass at the overlapping samples.
  .. code-block:: none
 
 
-    <LightWave2D.components.Circle object at 0x7a70df879170>
+    <LightWave2D.components.Circle object at 0x7847697779f0>
 
 
 
@@ -135,7 +135,7 @@ check catches mistakes that a geometry outline alone would hide.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.775 seconds)
+   **Total running time of the script:** (0 minutes 0.703 seconds)
 
 
 .. _sphx_glr_download_gallery_scattering_material_layout.py:

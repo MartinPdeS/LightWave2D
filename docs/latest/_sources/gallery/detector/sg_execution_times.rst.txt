@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:02.203** total execution time for 6 files **from gallery/detector**:
+**00:02.165** total execution time for 6 files **from gallery/detector**:
 
 .. container::
 
@@ -33,20 +33,20 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_detector_first_measurement.py` (``first_measurement.py``)
-     - 00:00.797
+     - 00:00.738
      - 0.0
    * - :ref:`sphx_glr_gallery_detector_two_wavelength_maps.py` (``two_wavelength_maps.py``)
-     - 00:00.544
+     - 00:00.494
      - 0.0
    * - :ref:`sphx_glr_gallery_detector_source_detector.py` (``source_detector.py``)
-     - 00:00.356
+     - 00:00.445
      - 0.0
    * - :ref:`sphx_glr_gallery_detector_reopen_snapshot.py` (``reopen_snapshot.py``)
-     - 00:00.198
+     - 00:00.185
      - 0.0
    * - :ref:`sphx_glr_gallery_detector_fixed_duration.py` (``fixed_duration.py``)
-     - 00:00.179
+     - 00:00.183
      - 0.0
    * - :ref:`sphx_glr_gallery_detector_detector_only.py` (``detector_only.py``)
-     - 00:00.129
+     - 00:00.120
      - 0.0

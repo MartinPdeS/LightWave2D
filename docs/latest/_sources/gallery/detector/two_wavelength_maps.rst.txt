@@ -56,7 +56,7 @@ amplitude and phase independently.
  .. code-block:: none
 
 
-    <LightWave2D.pml.PML object at 0x7a70df352270>
+    <LightWave2D.pml.PML object at 0x7847689454b0>
 
 
 
@@ -148,7 +148,7 @@ magnitude. The time vector is in seconds and the frequency is in Hz.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.544 seconds)
+   **Total running time of the script:** (0 minutes 0.494 seconds)
 
 
 .. _sphx_glr_download_gallery_detector_two_wavelength_maps.py:
