@@ -40,7 +40,8 @@ Sources
 
 Use :meth:`Experiment.add_point_source <LightWave2D.experiment.Experiment.add_point_source>`
 or :meth:`Experiment.add_line_source <LightWave2D.experiment.Experiment.add_line_source>`
-for monochromatic excitation. Use ``add_point_pulse`` or ``add_line_pulse``
+for a continuous wave. A scalar wavelength and amplitude define one frequency.
+For multiple frequencies, supply one amplitude per vacuum wavelength. Use ``add_point_pulse`` or ``add_line_pulse``
 for a Gaussian time-domain pulse and broad spectral content. Keep sources away
 from material interfaces and absorbing boundaries unless the boundary behavior
 itself is being studied.
@@ -52,6 +53,34 @@ Components set relative permittivity inside their geometry. Add a PML for open
 simulations and reserve enough cells between a source or scatterer and the PML
 for the desired near field. Verify the setup with ``experiment.plot()`` before
 running a long job.
+
+The geometry arguments describe lengths in the plane:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 36 40
+
+   * - Component
+     - Dimensions
+     - Placement
+   * - Circle, square, triangle
+     - Radius or side length
+     - A single position locates the center.
+   * - Ellipse
+     - Full width and full height
+     - Rotation is in degrees about its center.
+   * - Waveguide
+     - Width across the guide
+     - Two endpoints define the centerline.
+   * - Ring resonator
+     - Inner radius and radial width
+     - The outer radius is their sum.
+   * - Lens
+     - Radius of curvature and center thickness (width)
+     - Two intersecting circular masks form the lens.
+   * - Grating
+     - Period, duty cycle and number of periods
+     - The position marks the start of the first period.
 
 Measurements
 ------------

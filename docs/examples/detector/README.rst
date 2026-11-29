@@ -1,7 +1,9 @@
 .. _detector_index:
 
-Detector Examples
+Detector examples
 -----------------
-Each page focuses on what a point detector records. :doc:`source_detector`
-keeps field history for a visual comparison; :doc:`detector_only` records only
-the trace and is the practical choice for large simulations.
+
+Start with :doc:`first_measurement` to follow a pulse from a line source to a
+probe. :doc:`source_detector` records a continuous source with full field
+history. :doc:`detector_only` samples a probe every five steps with field
+recording disabled.

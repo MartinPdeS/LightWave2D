@@ -1,66 +1,79 @@
-Getting started
-===============
+Your first field map and detector trace
+=======================================
 
-Installation
-------------
+Send a short pulse across a dielectric circle. A downstream probe will record
+the signed electric field at one cell, while occasional field frames show where
+the pulse travels. Run the Python blocks below in order in one interpreter.
 
-Install LightWave2D and its runtime dependencies from PyPI:
+Install LightWave2D
+-------------------
+
+Install the released package with ``python -m pip install LightWave2D``.
+To follow this guide against the APIs on ``master``, install the checkout in a
+virtual environment. Building the native extensions requires a C++20 compiler,
+CMake and OpenMP.
 
 .. code-block:: bash
 
-   python -m pip install LightWave2D
+   git clone https://github.com/MartinPdeS/LightWave2D.git
+   cd LightWave2D
+   python -m pip install .
+   cd ..
 
-Use the documentation extra when building this site locally:
+Define the domain
+-----------------
 
-.. code-block:: bash
+:class:`~LightWave2D.grid.Grid` sets the physical extent, target cell spacing
+and number of time steps. Use a length quantity even for small dimensions.
+The grid calculates the time step and exposes it as ``grid.dt``.
 
-   python -m pip install -e ".[documentation]"
-   cd docs
-   make html
+.. literalinclude:: ../examples/detector/first_measurement.py
+   :language: python
+   :start-after: # Define the domain
+   :end-before: # %%
 
-Your first simulation
----------------------
+Place the source, circle and probe
+----------------------------------
 
-This complete example creates a small dielectric scatterer, injects a
-continuous line source, absorbs outgoing waves with a PML, and records a
-downsampled field history for plotting.
+Read positions as ``(x, y)``. The line source spans a vertical segment to the
+left of the circle. The probe sits to its right. The pulse reaches its maximum
+at 6 fs at the source. Its arrival at the probe occurs later. The absorbing
+layer occupies the outer 12% at each end of each axis.
+
+.. literalinclude:: ../examples/detector/first_measurement.py
+   :language: python
+   :start-after: # Place the source, circle and probe
+   :end-before: # %%
+
+Call ``experiment.plot()`` to inspect placement before running the solver.
+
+Record and inspect the run
+--------------------------
+
+.. literalinclude:: ../examples/detector/first_measurement.py
+   :language: python
+   :start-after: # Record the run
+   :end-before: # %%
+
+Each of the 30 frames contains 128 x samples and 64 y samples. The detector
+keeps all 240 time samples. Field frame 20 corresponds to solver step 160
+because recording begins at step zero. Plot that snapshot with:
 
 .. code-block:: python
 
-   from TypedUnit import ureg
-   from LightWave2D.experiment import Experiment
-   from LightWave2D.grid import Grid
+   result.plot_frame(frame_number=20)
 
-   grid = Grid(
-       resolution=0.25 * ureg.micrometer,
-       size_x=20 * ureg.micrometer,
-       size_y=12 * ureg.micrometer,
-       n_steps=300,
-       strict_positions=True,
-   )
-   experiment = Experiment(grid=grid)
-   experiment.add_circle(
-       position=("55%", "center"),
-       radius=1.5 * ureg.micrometer,
-       epsilon_r=2.25,
-   )
-   experiment.add_line_source(
-       position_0=("15%", "bottom"),
-       position_1=("15%", "top"),
-       wavelength=1.55 * ureg.micrometer,
-       amplitude=1.0,
-   )
-   experiment.add_pml(width="10%", order=3)
-   result = experiment.run(field_every=5)
-   result.plot_frame(frame_number=-1)
+To see when the disturbance reaches the probe, plot its field against its own
+timestamps. Negative values indicate the opposite electric-field direction.
 
-All spatial inputs accept ``TypedUnit`` quantities. Position strings such as
-``"center"`` and ``"25%"`` are resolved against the valid field-sample area.
+.. literalinclude:: ../examples/detector/first_measurement.py
+   :language: python
+   :start-after: # Inspect the signed electric field
 
-Where to go next
-----------------
+In this run the trace stays near zero for the first 30 fs and reaches its
+first positive peak near 36 fs. Later peaks include waves that have taken
+different paths. A single probe measures their combined field.
 
-* Read :doc:`simulation_design` before choosing a production grid.
-* Read :doc:`usage` to reduce field-history memory or run detector-only jobs.
-* Browse the gallery for complete scattering, detector, and photonic-component
-  examples.
+See the :doc:`rendered trace and downloadable script <gallery/detector/first_measurement>`.
+To isolate the circle's contribution from the incident pulse, continue to
+:doc:`measurements`.

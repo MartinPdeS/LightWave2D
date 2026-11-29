@@ -1,149 +1,83 @@
-Theoretical Background
-=======================
+Fields, materials and numerical accuracy
+========================================
 
-Finite-Difference Time-Domain Method (FDTD)
--------------------------------------------
+Polarization and field updates
+------------------------------
 
-.. note::
+The model has two spatial coordinates, x and y. The electric field points out
+of the plane (Ez), and the magnetic field has in-plane components (Hx, Hy).
+A circle on this grid describes a cross-section invariant along z. A comparison
+with a three-dimensional sphere would require a different physical model.
 
-    The Finite-Difference Time-Domain (FDTD) method is a numerical analysis technique used to model computational electrodynamics. It is particularly useful for solving Maxwell's equations for complex structures and media.
-    LightWave2D employs the FDTD method to simulate the interaction of electromagnetic waves with various components in a two-dimensional grid. This allows for the accurate analysis of wave propagation, scattering, and diffraction.
-
-    The FDTD method discretizes both the spatial and temporal domains. It uses central-difference approximations to Maxwell's curl equations. By stepping through time iteratively, it updates the electric and magnetic fields within the simulation grid.
-
-.. math::
-    &\frac{\partial \vec{E}}{\partial t} = \frac{1}{\epsilon} \nabla \times \vec{H} - \frac{\sigma}{\epsilon} \vec{E} \\
-    &\frac{\partial \vec{H}}{\partial t} = -\frac{1}{\mu} \nabla \times \vec{E}
-
-
-
-Here, E and H represent the electric and magnetic fields, respectively. :math:`\epsilon` and :math:`\mu` are the permittivity and permeability of the medium, and :math:`\sigma` is the electrical conductivity.
-
-Component Modeling
-------------------
-
-Waveguide
----------
-
-.. note::
-
-    A waveguide in LightWave2D guides electromagnetic waves from one point to another with minimal loss. The waveguide's width and height can be specified in grid cells or set to 'full' to occupy the entire grid dimension.
+In a source-free, lossless, nonmagnetic region the equations reduce to
 
 .. math::
-    &\epsilon_r(x, y) =
-    \begin{cases}
-        \epsilon_{r, \text{wg}} & \text{if } (x, y) \in \text{Waveguide} \\
-        \epsilon_{r, \text{bg}} & \text{otherwise}
-    \end{cases}
 
-Square Scatterer
-----------------
+   \partial_t H_x &= -\mu_0^{-1}\,\partial_y E_z, \\
+   \partial_t H_y &=  \mu_0^{-1}\,\partial_x E_z, \\
+   \partial_t E_z &= (\epsilon_0\epsilon_r)^{-1}
+                       (\partial_x H_y - \partial_y H_x).
 
-.. note::
+The solver advances the magnetic and electric fields with staggered
+finite differences. Sources add their excitation to Ez at the selected
+cells. Field frames and point probes record Ez after this update. A flux
+monitor also uses the magnetic field. It averages neighboring magnetic samples
+in space and consecutive electric samples in time so they describe a common
+location and half-step. Its timestamps therefore precede the corresponding
+point-probe timestamps by half a solver time step.
 
-    The square scatterer is a simple component with a uniform relative permittivity. It is defined by its center position and side length.
+Cell size, time step and duration
+---------------------------------
 
-.. math::
-    &\epsilon_r(x, y) =
-    \begin{cases}
-        \epsilon_{r, \text{sq}} & \text{if } (x, y) \in \text{Square} \\
-        \epsilon_{r, \text{bg}} & \text{otherwise}
-    \end{cases}
+The grid takes the integer part of each physical dimension divided by the
+requested resolution to obtain the cell counts. It then divides each full
+dimension by its cell count to obtain the actual spacings, dx and dy. For a
+domain that does not divide evenly, inspect ``grid.dx`` and ``grid.dy``.
 
-Circle Scatterer
-----------------
-
-.. note::
-
-    A circular scatterer is another basic component defined by its center position and radius. It scatters incident waves uniformly.
+The vacuum Courant time step is
 
 .. math::
-    &\epsilon_r(x, y) =
-    \begin{cases}
-        \epsilon_{r, \text{circle}} & \text{if } (x, y) \in \text{Circle} \\
-        \epsilon_{r, \text{bg}} & \text{otherwise}
-    \end{cases}
 
-Ellipse Scatterer
------------------
+   \Delta t = \frac{1}{c\sqrt{\Delta x^{-2}+\Delta y^{-2}}}.
 
-.. note::
+With N steps, timestamps run from zero through (N − 1) Δt. On a finer grid,
+the same step count covers a shorter physical time. Increase the step count
+when comparing pulse arrival times or spectra across resolutions.
 
-    An elliptical scatterer is defined by its center position, width, height, and rotation angle. It provides an anisotropic scattering effect.
+Material masks and interfaces
+-----------------------------
 
-.. math::
-    &\epsilon_r(x, y) =
-    \begin{cases}
-        \epsilon_{r, \text{ellipse}} & \text{if } (x, y) \in \text{Ellipse} \\
-        \epsilon_{r, \text{bg}} & \text{otherwise}
-    \end{cases}
+The background has relative permittivity one. Each component selects grid
+samples inside its geometry and writes its relative permittivity and
+conductivity there. Later components set the values where masks overlap.
+A curved interface therefore changes in discrete steps as the grid is refined.
+In a lossless nonmagnetic material, the local wavelength is the vacuum
+wavelength divided by the square root of the relative permittivity.
 
-Triangle Scatterer
-------------------
+The boundary layer grades the conductivity toward the edges. Its width is a
+percentage of each axis, so a rectangular domain can have different physical
+layer thicknesses along x and y. Components that extend into the layer can
+overwrite its conductivity within their masks.
 
-.. note::
+Check a numerical prediction
+----------------------------
 
-    A triangular scatterer is defined by its center position and side length. It provides a unique scattering pattern due to its geometric shape.
+* **Pulse speed.** In a vacuum reference run, record the same pulse at two
+  separated probes. Divide their separation by the difference in arrival
+  times. Use the same pulse feature at both probes and exclude later returns.
+* **Normal incidence.** For a lossless planar interface from refractive index
+  1 to 2, the electric-field reflection amplitude is −1/3. The reflected
+  power fraction is 1/9. The repository's plane-wave regression tests use
+  this distinction when comparing a field trace and a flux spectrum.
+* **Boundary return.** Run the empty domain, then change the distance to the
+  boundary or its layer thickness. A delayed feature that moves when the
+  boundary moves can contaminate a measurement. In the repository's graded
+  boundary pulse test, the acceptance threshold is 30% of the bare-boundary
+  return amplitude for that particular setup.
+* **Mesh convergence.** Repeat the measurement with smaller cells while
+  keeping the physical geometry, source waveform and observation time fixed.
+  Compare the quantity you intend to report, such as pulse arrival time or
+  reflected power over a frequency band.
 
-.. math::
-    &\epsilon_r(x, y) =
-    \begin{cases}
-        \epsilon_{r, \text{triangle}} & \text{if } (x, y) \in \text{Triangle} \\
-        \epsilon_{r, \text{bg}} & \text{otherwise}
-    \end{cases}
-
-Lens
-----
-
-.. note::
-
-    A lens in LightWave2D focuses or defocuses waves based on its radius of curvature and width. It can be either convex or concave.
-
-.. math::
-    &\epsilon_r(x, y) =
-    \begin{cases}
-        \epsilon_{r, \text{lens}} & \text{if } (x, y) \in \text{Lens} \\
-        \epsilon_{r, \text{bg}} & \text{otherwise}
-    \end{cases}
-
-Grating
--------
-
-.. note::
-
-    A grating is used to diffract light and study diffraction patterns. It is defined by its period, duty cycle, and number of periods.
-
-.. math::
-    &\epsilon_r(x, y) =
-    \begin{cases}
-        \epsilon_{r, \text{grating}} & \text{if } (x, y) \in \text{Grating} \\
-        \epsilon_{r, \text{bg}} & \text{otherwise}
-    \end{cases}
-
-Ring Resonator
---------------
-
-.. note::
-
-    A ring resonator is used to study resonant effects. It is defined by its inner and outer radius.
-
-.. math::
-    &\epsilon_r(x, y) =
-    \begin{cases}
-        \epsilon_{r, \text{ring}} & \text{if } (x, y) \in \text{Ring Resonator} \\
-        \epsilon_{r, \text{bg}} & \text{otherwise}
-    \end{cases}
-
-Rectangular Waveguide
----------------------
-
-.. note::
-
-    A rectangular waveguide is used to guide electromagnetic waves with a defined width, height, and length.
-
-.. math::
-    &\epsilon_r(x, y) =
-    \begin{cases}
-        \epsilon_{r, \text{rect}} & \text{if } (x, y) \in \text{Rectangular Waveguide} \\
-        \epsilon_{r, \text{bg}} & \text{otherwise}
-    \end{cases}
+See :doc:`simulation_design` for placement and :doc:`measurements` for the
+reference subtraction and flux sign conventions used in a two-run experiment.
