@@ -8,6 +8,8 @@ observation window fixed in physical units. Compare the signed traces on
 their own time axes.
 """
 
+# sphinx_gallery_thumbnail_number = 2
+
 import matplotlib.pyplot as plt
 import numpy as np
 from TypedUnit import ureg
@@ -54,6 +56,10 @@ axes.axvline(14, color="0.4", linestyle=":", label="Direct arrival estimate")
 axes.set(xlabel="Time (fs)", ylabel="Field / peak field", xlim=(6, 19))
 axes.legend()
 plt.show()
+
+# %%
+# The comparisons above share this physical layout.
+experiment.plot()
 
 # %%
 # The three traces have 42, 82 and 163 samples. Their first peaks arrive at

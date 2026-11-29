@@ -43,6 +43,8 @@ reference = experiment.run(duration=duration, store_fields=False)
 experiment.add_circle(
     position=("55%", "center"), radius=1 * um, material=Material(refractive_index=2)
 )
+experiment.plot()
+
 sample = experiment.run(duration=duration, store_fields=False)
 incident = reference.flux_record(upstream).spectrum(window="boxcar")
 reflected = sample.flux_record(upstream).spectrum(

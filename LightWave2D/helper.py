@@ -38,7 +38,9 @@ def plot_helper(func: Callable) -> Callable:
                 _, ax = plt.subplots(1, 1, figsize=figsize)
                 ax.set_aspect("equal")
                 ax.set(
-                    title="Fiber structure",
+                    title="Simulation layout",
+                    xlim=(0, self.grid.size_x.to("meter").magnitude),
+                    ylim=(0, self.grid.size_y.to("meter").magnitude),
                     xlabel=r"x-distance [m]",
                     ylabel=r"y-distance [m]",
                 )

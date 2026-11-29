@@ -34,11 +34,7 @@ field map and a time trace.
    :hidden:
    :maxdepth: 2
 
-   First simulation <getting_started>
-   Simulation design <simulation_design>
-   Recording results <usage>
-   Measurements <measurements>
-   Guided propagation <guided_propagation>
+   Getting started <getting_started>
+   User guides <guides>
    Examples <gallery>
-   Troubleshooting <troubleshooting>
    Reference <reference>

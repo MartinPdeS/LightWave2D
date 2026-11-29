@@ -45,7 +45,7 @@ layer occupies the outer 12% at each end of each axis.
    :start-after: # Place the source, circle and probe
    :end-before: # %%
 
-Call ``experiment.plot()`` to inspect placement before running the solver.
+The layout shows the source and probe on opposite sides of the circle.
 
 Record and inspect the run
 --------------------------

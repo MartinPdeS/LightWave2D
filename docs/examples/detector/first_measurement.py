@@ -38,6 +38,8 @@ experiment.add_circle(
 probe = experiment.add_point_detector(position=("75%", "center"))
 experiment.add_pml(width="12%", sigma_max=5000 * ureg.siemens / ureg.meter)
 
+experiment.plot()
+
 # %%
 # Record the run
 result = experiment.run(field_every=8, detector_every=1)
