@@ -46,7 +46,7 @@ Practical setup checklist
   wave source for a single-frequency steady-state field.
 
 Keeping results from multiple runs
----------------------------------
+----------------------------------
 
 ``run()`` returns a :class:`~LightWave2D.result.SimulationResult`. Keep this
 object to compare runs without copying the full field history yourself:
@@ -94,7 +94,7 @@ before and after rebuilding. The script reports median timings for two grid
 resolutions, including setup and detector recording but no field history.
 
 Independent sampling and disk recording
---------------------------------------
+---------------------------------------
 
 ``field_every`` and ``detector_every`` override ``store_every`` independently.
 Point detectors and flux monitors share ``detector_every``. For dense detector
@@ -131,7 +131,7 @@ not detector signals, flux records, or geometry overlays. Animation color-limit
 calculation scans one frame at a time to avoid a full-history temporary array.
 
 Spectra and power-flux monitors
-------------------------------
+-------------------------------
 
 Point detector spectra return frequencies in Hz and complex, one-sided
 electric-field amplitudes:
