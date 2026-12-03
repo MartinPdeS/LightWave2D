@@ -53,7 +53,7 @@ Versions are explicit in `[project].version`; builds never derive versions from
 Git. Install the pinned release tool in the interpreter used by Make:
 
 ```sh
-python -m pip install "martinpdes-maintenance==0.2.2"
+python -m pip install "martinpdes-maintenance==0.2.4"
 make release-check PYTHON=python
 ```
 
