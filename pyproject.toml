@@ -81,17 +81,6 @@ documentation = [
 
 dev = ["martinpdes-maintenance[quality]==0.2.4", "flake8==7.3.0"]
 
-[tool.ruff]
-target-version = "py310"
-line-length = 300
-extend-exclude = ["development", "docs", "build", "htmlcov"]
-
-[tool.ruff.lint]
-select = ["E9", "F63", "F7", "F82"]
-
-[tool.ruff.lint.per-file-ignores]
-"tests/**" = ["F401"]
-
 [tool.cibuildwheel]
 build-frontend = "build"
 test-extras = ["testing"]
