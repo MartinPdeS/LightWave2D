@@ -4,6 +4,7 @@
 !AGENTS.md
 
 # Except ...
+!/.clang-format
 !.github
 !LightWave2D
 !development
