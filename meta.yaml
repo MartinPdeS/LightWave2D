@@ -38,7 +38,7 @@ requirements:
     - numpy >=2.3.3,<3  # [py>=314]
   run:
     - python {{PY_VER}}*
-    - martinpdes::mpsplots
+    - matplotlib-base
     - martinpdes::typedunit >=0.2.9
     - shapely ~=2.0
     - scipy >=1.10

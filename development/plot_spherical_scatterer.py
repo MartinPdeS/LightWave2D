@@ -10,7 +10,7 @@ We will define the simulation grid, add a circular scatterer and a line source, 
 # Importing the necessary packages
 from LightWave2D.grid import Grid
 from LightWave2D.experiment import Experiment
-from MPSPlots import colormaps
+from LightWave2D import colormaps
 
 # %%
 # Define the simulation grid
@@ -62,6 +62,6 @@ experiment.save_frame_as_image(
     filename='./fdtd_1mu.png',
     frame_number=-1,  # Plot the last frame
     scale_max=1,      # Maximum scale for the field visualization
-    colormap=colormaps.polytechnique.red_black_blue,  # Colormap for the plot
+    colormap=colormaps.polytechnique_blue_black_red,  # Colormap for the plot
     dpi=600
 )

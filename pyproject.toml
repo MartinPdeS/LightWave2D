@@ -56,7 +56,7 @@ urls = {"Documentation" = "https://martinpdes.github.io/LightWave2D/", "Reposito
 dependencies = [
 
     "scipy>=1.10",
-    "MPSPlots ==1.8.9",
+    "matplotlib",
     'shapely ~=2.0',
     # NumPy 2.3 introduced CPython 3.14 wheels; retain the older pin below 3.14.
     "numpy ==2.2.6; python_version < '3.14'",

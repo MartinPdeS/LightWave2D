@@ -3,7 +3,6 @@
 from typing import Callable, Optional, Tuple
 
 import matplotlib.pyplot as plt
-from MPSPlots.styles import mps
 
 __all__ = ["plot_helper"]
 
@@ -34,7 +33,7 @@ def plot_helper(func: Callable) -> Callable:
         """Wrapper injected around the plotting function."""
 
         if ax is None:
-            with plt.style.context(mps):
+            with plt.style.context({}):
                 _, ax = plt.subplots(1, 1, figsize=figsize)
                 ax.set_aspect("equal")
                 ax.set(

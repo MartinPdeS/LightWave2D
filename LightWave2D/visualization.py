@@ -8,7 +8,7 @@ import matplotlib.animation as animation
 import matplotlib.ticker as ticker
 from matplotlib.contour import ContourSet
 from matplotlib.patches import Patch
-from MPSPlots import colormaps
+from LightWave2D import colormaps
 from LightWave2D.helper import plot_helper
 from TypedUnit import ureg
 
@@ -84,7 +84,7 @@ def plot_frame(
     frame_number: Optional[int] = None,
     enhance_contrast: float = 1,
     show_intensity: bool = False,
-    colormap: Optional[Union[str, object]] = colormaps.polytechnique.blue_black_red,
+    colormap: Optional[Union[str, object]] = colormaps.polytechnique_blue_black_red,
     *,
     time=None,
     quantity=None,
