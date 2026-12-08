@@ -8,15 +8,15 @@
 | LightWave2D/experiment.py    |      158 |        7 |       12 |        1 |     95.29% |72, 356-359, 480-483, 542-545 |
 | LightWave2D/field\_maps.py   |       55 |       10 |       18 |        7 |     76.71% |22-33, 79, 83, 94, 95-\>97, 116, 124, 126 |
 | LightWave2D/guided\_modes.py |       76 |       13 |       28 |       11 |     76.92% |47, 49, 52, 55, 59-63, 79, 88, 95, 101, 111, 121, 135 |
-| LightWave2D/helper.py        |       18 |        7 |        6 |        3 |     58.33% |37-47, 54, 57 |
+| LightWave2D/helper.py        |       17 |        7 |        6 |        3 |     56.52% |36-46, 53, 56 |
 | LightWave2D/materials.py     |       27 |        3 |       14 |        4 |     82.93% |23, 43, 48, 49-\>51 |
 | LightWave2D/monitors.py      |       67 |        7 |       28 |        9 |     83.16% |11, 13, 18, 21, 25-\>27, 59, 83, 140, 148-\>150 |
 | LightWave2D/result.py        |       73 |        5 |        6 |        1 |     92.41% |88-89, 108-109, 228 |
 | LightWave2D/utils.py         |       29 |        2 |       10 |        1 |     92.31% |     52-53 |
 | LightWave2D/visualization.py |      121 |        7 |       50 |       10 |     90.06% |31-\>35, 37-\>35, 55-\>57, 120, 123, 130, 207, 209, 211, 316 |
-| **TOTAL**                    |  **728** |   **64** |  **212** |   **50** | **87.87%** |           |
+| **TOTAL**                    |  **730** |   **64** |  **212** |   **50** | **87.90%** |           |
 
-1 file skipped due to complete coverage.
+2 files skipped due to complete coverage.
 
 
 ## Setup coverage badge
