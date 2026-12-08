@@ -1,5 +1,16 @@
-LightWave2D documentation
-=========================
+.. title:: LightWave2D
+
+.. image:: _static/logo.png
+   :alt: LightWave2D — Two-dimensional wave propagation
+   :align: center
+   :width: 520px
+   :class: only-light
+
+.. image:: _static/logo-dark.png
+   :alt: LightWave2D — Two-dimensional wave propagation
+   :align: center
+   :width: 520px
+   :class: only-dark
 
 LightWave2D simulates an out-of-plane electric field propagating through a
 two-dimensional arrangement of dielectric components. You can watch a field
