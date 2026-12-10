@@ -79,8 +79,10 @@ We will define the simulation grid, add a circular scatterer and a line source, 
        sigma_max=5000 * (ureg.siemens / ureg.meter),  # Maximum conductivity for the PML
    )
 
+   # %%
    experiment.plot()
 
+   # %%
    result = experiment.run(field_every=5)
 
    # %%
