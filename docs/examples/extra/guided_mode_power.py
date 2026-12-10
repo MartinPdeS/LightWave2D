@@ -27,6 +27,8 @@ period = samples_per_period * grid.dt
 wavelength = period * (299792458 * ureg.meter / ureg.second)
 power = 2 * ureg.watt / ureg.meter
 glass = Material(refractive_index=1.6)
+
+# %%
 figure, (profiles, powers) = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
 
 for order in (0, 1):

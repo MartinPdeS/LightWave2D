@@ -43,6 +43,8 @@ experiment.add_guided_mode_source(
     wavelength=1.55 * um,
     power=1 * ureg.watt / ureg.meter,
 )
+
+# %%
 experiment.plot()
 
 # %%
@@ -50,6 +52,8 @@ experiment.plot()
 # of about 20 µm. Keep sparse frames over 190 fs so the movie includes both
 # the early bus field and later circulation.
 result = experiment.run(duration=190 * ureg.femtosecond, field_every=20)
+
+# %%
 result.plot_frame(time=165 * ureg.femtosecond, quantity="abs_ez")
 
 # %%

@@ -44,8 +44,10 @@ experiment.add_pml(
     sigma_max=10_000 * (ureg.siemens / ureg.meter),  # Maximum conductivity for the PML
 )
 
+# %%
 experiment.plot()
 
+# %%
 experiment.run()
 
 # %%

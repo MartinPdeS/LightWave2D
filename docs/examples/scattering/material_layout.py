@@ -39,6 +39,7 @@ for x, y in samples:
     measured.append(index[cell.x_index, cell.y_index])
 np.testing.assert_allclose(measured, [1.0, 1.5, 1.5, 1.0])
 
+# %%
 figure, axes = plt.subplots(figsize=(7, 3.6), layout="constrained")
 image = axes.pcolormesh(
     grid.x_stamp.to("µm").magnitude,

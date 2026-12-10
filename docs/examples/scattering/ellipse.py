@@ -42,10 +42,13 @@ experiment.add_pml(
     sigma_max=5000 * ureg.siemens / ureg.meter,  # Maximum conductivity for the PML
 )
 
+# %%
 experiment.plot()
 
+# %%
 experiment.run()
 
+# %%
 animation = experiment.render_propagation(
     skip_frame=5,  # Number of frames to skip in the animation
     colormap=colormaps.polytechnique_blue_black_red,  # Colormap for the animation
