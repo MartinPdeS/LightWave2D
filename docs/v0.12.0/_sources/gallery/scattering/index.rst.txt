@@ -1,0 +1,164 @@
+:orphan:
+
+.. _scattering_index:
+
+Materials and scattering
+------------------------
+
+Inspect the material mask in :doc:`material_layout`, then follow a wave
+through glass in :doc:`spherical`. Compare the shape of the transmitted
+field in :doc:`ellipse` and :doc:`square`.
+
+For a pulse, start with the field difference in :doc:`spherical_pulse`.
+Compare that spatial picture with a single probe in :doc:`pulse_response`
+and an integrated power measurement in :doc:`reference_flux`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Turn a dielectric ellipse through 90 degrees while keeping its center, area and illumination fixed. Compare the spatial distribution of the electric-field amplitude at the driving wavelength.">
+
+.. only:: html
+
+  .. image:: /gallery/scattering/images/thumb/sphx_glr_ellipse_thumb.png
+    :alt:
+
+  :doc:`/gallery/scattering/ellipse`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Rotate an ellipse and compare its transmitted field</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A device has a square pad and a circular inclusion made of the same glass. An air hole cuts through the pad. Before adding a source, inspect the index map and verify what a field sample sees in each region.">
+
+.. only:: html
+
+  .. image:: /gallery/scattering/images/thumb/sphx_glr_material_layout_thumb.png
+    :alt:
+
+  :doc:`/gallery/scattering/material_layout`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Check the refractive index of a patterned dielectric</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A downstream probe receives waves passing through and around a dielectric circle. Compare the signed waveform and the magnitude of its Fourier amplitude with an empty-domain reference.">
+
+.. only:: html
+
+  .. image:: /gallery/scattering/images/thumb/sphx_glr_pulse_response_thumb.png
+    :alt:
+
+  :doc:`/gallery/scattering/pulse_response`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Compare a pulse and its spectrum at one probe</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How much of an incident pulse returns through an upstream aperture? Run the same source twice and add a dielectric circle on the second pass. Subtract the incident electric and magnetic fields before forming the reflected power.">
+
+.. only:: html
+
+  .. image:: /gallery/scattering/images/thumb/sphx_glr_reference_flux_thumb.png
+    :alt:
+
+  :doc:`/gallery/scattering/reference_flux`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measure a scatterer against an empty-domain reference</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A 1.55 µm wave enters a circle with refractive index 1.5. Look for closer wavefronts inside the glass and a curved wavefront beyond the exit surface.">
+
+.. only:: html
+
+  .. image:: /gallery/scattering/images/thumb/sphx_glr_spherical_thumb.png
+    :alt:
+
+  :doc:`/gallery/scattering/spherical`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Follow a wave through a dielectric circle</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="What part of a field map comes from the circle? Run the experiment once in vacuum and once with glass. Subtract the signed fields at the same time to reveal the wave traveling back toward the source.">
+
+.. only:: html
+
+  .. image:: /gallery/scattering/images/thumb/sphx_glr_spherical_pulse_thumb.png
+    :alt:
+
+  :doc:`/gallery/scattering/spherical_pulse`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Separate an incident pulse from the scattered field</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Measure a transverse line of the field 2 µm beyond a square. Compare the line with a vacuum reference to distinguish the effect of the square from the finite width of the illuminating source.">
+
+.. only:: html
+
+  .. image:: /gallery/scattering/images/thumb/sphx_glr_square_thumb.png
+    :alt:
+
+  :doc:`/gallery/scattering/square`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scan the field behind a square inclusion</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/scattering/ellipse
+   /gallery/scattering/material_layout
+   /gallery/scattering/pulse_response
+   /gallery/scattering/reference_flux
+   /gallery/scattering/spherical
+   /gallery/scattering/spherical_pulse
+   /gallery/scattering/square
+

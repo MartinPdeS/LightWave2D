@@ -38,14 +38,14 @@ Place the source, circle and probe
 Read positions as ``(x, y)``. The line source spans a vertical segment to the
 left of the circle. The probe sits to its right. The pulse reaches its maximum
 at 6 fs at the source. Its arrival at the probe occurs later. The absorbing
-layer occupies the outer 12% at each end of each axis.
+layer occupies the outer 12 cells (1.5 µm) at each edge.
 
 .. literalinclude:: ../examples/detector/first_measurement.py
    :language: python
    :start-after: # Place the source, circle and probe
    :end-before: # %%
 
-The layout shows the source and probe on opposite sides of the circle.
+Call ``experiment.plot()`` to see the source and probe on opposite sides of the circle.
 
 Record and inspect the run
 --------------------------

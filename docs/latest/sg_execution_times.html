@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Computation times &#8212; LightWave2D 0.11.8 documentation</title>
+    <title>Computation times &#8212; LightWave2D 0.12.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=95318798" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=9b6bb9a3" />
+    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=393d37e8" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=50cfaedc"></script>
+    <script src="_static/documentation_options.js?v=b7cb6ee7"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.8" />
+  <meta name="docsearch:version" content="0.12.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -161,8 +161,8 @@
       
     
     
-    <img src="_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.11.8 documentation - Home"/>
-    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.11.8 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.12.0 documentation - Home"/>
+    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.12.0 documentation - Home"/>
   
   
 </a></div>
@@ -474,41 +474,48 @@
 <li class="toctree-l2"><a class="reference internal" href="measurements.html">Spectra and power-flux monitors</a></li>
 
 
+
 <li class="toctree-l2"><a class="reference internal" href="guided_propagation.html">Launching guided modes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="gallery.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/detector/index.html">Detector examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/detector/detector_only.html">Detector-only recording</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/detector/index.html">Detectors and field maps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/detector/detector_only.html">How often should a probe record a wave?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detector/first_measurement.html">Measure a pulse beyond a dielectric circle</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detector/fixed_duration.html">Compare pulse arrival at a fixed physical duration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detector/reopen_snapshot.html">Reopen a field snapshot at a physical time</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/detector/source_detector.html">Field-history detector trace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/detector/source_detector.html">Find a detector sample in a field snapshot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detector/two_wavelength_maps.html">Separate two emitters by wavelength</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/scattering/index.html">Scattering Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/ellipse.html">Elliptic Scatterer</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/scattering/index.html">Materials and scattering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/ellipse.html">Rotate an ellipse and compare its transmitted field</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/scattering/material_layout.html">Check the refractive index of a patterned dielectric</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/pulse_response.html">Broadband pulse response</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/pulse_response.html">Compare a pulse and its spectrum at one probe</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/scattering/reference_flux.html">Measure a scatterer against an empty-domain reference</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/spherical.html">Circular Scatterer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/spherical_pulse.html">Circular Scatterer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/square.html">Square Scatterer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/spherical.html">Follow a wave through a dielectric circle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/spherical_pulse.html">Separate an incident pulse from the scattered field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/square.html">Scan the field behind a square inclusion</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/extra/index.html">Optical components</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/extra/guided_mode_power.html">Measure the power carried by two guided modes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/extra/lens.html">Watch a wave pass through a convex lens</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/extra/resonator.html">Couple a bus waveguide to a dielectric ring</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/waveguide.html">Waveguide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extra/waveguide.html">Trace a guided mode along a dielectric strip</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Validation benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/boundary_echo.html">How much of a pulse returns from the boundary?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/fresnel.html">Does a dielectric interface reflect the predicted field?</a></li>
 </ul>
 </details></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="reference.html">Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="theory.html">Fields, materials and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Numerical validation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code.html">Python API reference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
 </ul>
@@ -575,7 +582,7 @@
   
   <section id="computation-times">
 <span id="sphx-glr-sg-execution-times"></span><h1>Computation times<a class="headerlink" href="#computation-times" title="Link to this heading">#</a></h1>
-<p><strong>03:53.459</strong> total execution time for 17 files <strong>from all galleries</strong>:</p>
+<p><strong>00:30.085</strong> total execution time for 19 files <strong>from all galleries</strong>:</p>
 <div class="docutils container">
 <style scoped>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
@@ -596,72 +603,80 @@ $(document).ready( function () {
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/scattering/spherical.html#sphx-glr-gallery-scattering-spherical-py"><span class="std std-ref">Circular Scatterer</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/scattering/spherical.py</span></code>)</p></td>
-<td><p>02:14.136</p></td>
-<td><p>0.0</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/scattering/ellipse.html#sphx-glr-gallery-scattering-ellipse-py"><span class="std std-ref">Elliptic Scatterer</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/scattering/ellipse.py</span></code>)</p></td>
-<td><p>00:27.353</p></td>
-<td><p>0.0</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/scattering/spherical_pulse.html#sphx-glr-gallery-scattering-spherical-pulse-py"><span class="std std-ref">Circular Scatterer</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/scattering/spherical_pulse.py</span></code>)</p></td>
-<td><p>00:22.832</p></td>
-<td><p>0.0</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/scattering/square.html#sphx-glr-gallery-scattering-square-py"><span class="std std-ref">Square Scatterer</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/scattering/square.py</span></code>)</p></td>
-<td><p>00:16.629</p></td>
-<td><p>0.0</p></td>
-</tr>
 <tr class="row-even"><td><p><a class="reference internal" href="gallery/extra/resonator.html#sphx-glr-gallery-extra-resonator-py"><span class="std std-ref">Couple a bus waveguide to a dielectric ring</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/extra/resonator.py</span></code>)</p></td>
-<td><p>00:13.603</p></td>
+<td><p>00:07.193</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="gallery/extra/lens.html#sphx-glr-gallery-extra-lens-py"><span class="std std-ref">Watch a wave pass through a convex lens</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/extra/lens.py</span></code>)</p></td>
-<td><p>00:09.755</p></td>
+<td><p>00:04.614</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/extra/waveguide.html#sphx-glr-gallery-extra-waveguide-py"><span class="std std-ref">Waveguide</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/extra/waveguide.py</span></code>)</p></td>
-<td><p>00:02.402</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/scattering/ellipse.html#sphx-glr-gallery-scattering-ellipse-py"><span class="std std-ref">Rotate an ellipse and compare its transmitted field</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/scattering/ellipse.py</span></code>)</p></td>
+<td><p>00:03.641</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/scattering/reference_flux.html#sphx-glr-gallery-scattering-reference-flux-py"><span class="std std-ref">Measure a scatterer against an empty-domain reference</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/scattering/reference_flux.py</span></code>)</p></td>
-<td><p>00:01.981</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/scattering/spherical.html#sphx-glr-gallery-scattering-spherical-py"><span class="std std-ref">Follow a wave through a dielectric circle</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/scattering/spherical.py</span></code>)</p></td>
+<td><p>00:02.415</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/scattering/spherical_pulse.html#sphx-glr-gallery-scattering-spherical-pulse-py"><span class="std std-ref">Separate an incident pulse from the scattered field</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/scattering/spherical_pulse.py</span></code>)</p></td>
+<td><p>00:01.964</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/scattering/square.html#sphx-glr-gallery-scattering-square-py"><span class="std std-ref">Scan the field behind a square inclusion</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/scattering/square.py</span></code>)</p></td>
+<td><p>00:01.946</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/scattering/reference_flux.html#sphx-glr-gallery-scattering-reference-flux-py"><span class="std std-ref">Measure a scatterer against an empty-domain reference</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/scattering/reference_flux.py</span></code>)</p></td>
+<td><p>00:01.934</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/scattering/pulse_response.html#sphx-glr-gallery-scattering-pulse-response-py"><span class="std std-ref">Compare a pulse and its spectrum at one probe</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/scattering/pulse_response.py</span></code>)</p></td>
+<td><p>00:01.880</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="gallery/detector/first_measurement.html#sphx-glr-gallery-detector-first-measurement-py"><span class="std std-ref">Measure a pulse beyond a dielectric circle</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/detector/first_measurement.py</span></code>)</p></td>
-<td><p>00:01.011</p></td>
-<td><p>0.0</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/scattering/pulse_response.html#sphx-glr-gallery-scattering-pulse-response-py"><span class="std std-ref">Broadband pulse response</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/scattering/pulse_response.py</span></code>)</p></td>
-<td><p>00:00.899</p></td>
-<td><p>0.0</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/detector/source_detector.html#sphx-glr-gallery-detector-source-detector-py"><span class="std std-ref">Field-history detector trace</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/detector/source_detector.py</span></code>)</p></td>
-<td><p>00:00.815</p></td>
+<td><p>00:01.277</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="gallery/scattering/material_layout.html#sphx-glr-gallery-scattering-material-layout-py"><span class="std std-ref">Check the refractive index of a patterned dielectric</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/scattering/material_layout.py</span></code>)</p></td>
-<td><p>00:00.659</p></td>
+<td><p>00:00.666</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/detector/two_wavelength_maps.html#sphx-glr-gallery-detector-two-wavelength-maps-py"><span class="std std-ref">Separate two emitters by wavelength</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/detector/two_wavelength_maps.py</span></code>)</p></td>
-<td><p>00:00.503</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/validation/fresnel.html#sphx-glr-gallery-validation-fresnel-py"><span class="std std-ref">Does a dielectric interface reflect the predicted field?</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/validation/fresnel.py</span></code>)</p></td>
+<td><p>00:00.563</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="gallery/extra/guided_mode_power.html#sphx-glr-gallery-extra-guided-mode-power-py"><span class="std std-ref">Measure the power carried by two guided modes</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/extra/guided_mode_power.py</span></code>)</p></td>
-<td><p>00:00.427</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/detector/two_wavelength_maps.html#sphx-glr-gallery-detector-two-wavelength-maps-py"><span class="std std-ref">Separate two emitters by wavelength</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/detector/two_wavelength_maps.py</span></code>)</p></td>
+<td><p>00:00.435</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/detector/reopen_snapshot.html#sphx-glr-gallery-detector-reopen-snapshot-py"><span class="std std-ref">Reopen a field snapshot at a physical time</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/detector/reopen_snapshot.py</span></code>)</p></td>
-<td><p>00:00.174</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/extra/guided_mode_power.html#sphx-glr-gallery-extra-guided-mode-power-py"><span class="std std-ref">Measure the power carried by two guided modes</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/extra/guided_mode_power.py</span></code>)</p></td>
+<td><p>00:00.407</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/extra/waveguide.html#sphx-glr-gallery-extra-waveguide-py"><span class="std std-ref">Trace a guided mode along a dielectric strip</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/extra/waveguide.py</span></code>)</p></td>
+<td><p>00:00.317</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/validation/boundary_echo.html#sphx-glr-gallery-validation-boundary-echo-py"><span class="std std-ref">How much of a pulse returns from the boundary?</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/validation/boundary_echo.py</span></code>)</p></td>
+<td><p>00:00.196</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="gallery/detector/detector_only.html#sphx-glr-gallery-detector-detector-only-py"><span class="std std-ref">How often should a probe record a wave?</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/detector/detector_only.py</span></code>)</p></td>
+<td><p>00:00.183</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/detector/source_detector.html#sphx-glr-gallery-detector-source-detector-py"><span class="std std-ref">Find a detector sample in a field snapshot</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/detector/source_detector.py</span></code>)</p></td>
+<td><p>00:00.172</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="gallery/detector/fixed_duration.html#sphx-glr-gallery-detector-fixed-duration-py"><span class="std std-ref">Compare pulse arrival at a fixed physical duration</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/detector/fixed_duration.py</span></code>)</p></td>
-<td><p>00:00.169</p></td>
+<td><p>00:00.146</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="gallery/detector/detector_only.html#sphx-glr-gallery-detector-detector-only-py"><span class="std std-ref">Detector-only recording</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/detector/detector_only.py</span></code>)</p></td>
-<td><p>00:00.110</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gallery/detector/reopen_snapshot.html#sphx-glr-gallery-detector-reopen-snapshot-py"><span class="std std-ref">Reopen a field snapshot at a physical time</span></a> (<code class="docutils literal notranslate"><span class="pre">../examples/detector/reopen_snapshot.py</span></code>)</p></td>
+<td><p>00:00.136</p></td>
 <td><p>0.0</p></td>
 </tr>
 </tbody>

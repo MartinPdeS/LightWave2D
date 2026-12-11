@@ -49,10 +49,11 @@ itself is being studied.
 Materials and boundaries
 ------------------------
 
-Components set relative permittivity inside their geometry. Add a PML for open
-simulations and reserve enough cells between a source or scatterer and the PML
-for the desired near field. Verify the setup with ``experiment.plot()`` before
-running a long job.
+Components set relative permittivity inside their geometry. For open
+boundaries, start with ``experiment.add_cpml(thickness=20)`` and leave room
+for the near field between the scatterer and the absorbing strips. Keep
+sources and probes outside the strips. Use :doc:`the echo benchmark
+<gallery/validation/boundary_echo>` to check the return at a probe.
 
 The geometry arguments describe lengths in the plane:
 

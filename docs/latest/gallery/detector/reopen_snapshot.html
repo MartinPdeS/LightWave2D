@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Reopen a field snapshot at a physical time &#8212; LightWave2D 0.11.8 documentation</title>
+    <title>Reopen a field snapshot at a physical time &#8212; LightWave2D 0.12.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=95318798" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=9b6bb9a3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=393d37e8" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=50cfaedc"></script>
+    <script src="../../_static/documentation_options.js?v=b7cb6ee7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,12 +63,12 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Field-history detector trace" href="source_detector.html" />
+    <link rel="next" title="Find a detector sample in a field snapshot" href="source_detector.html" />
     <link rel="prev" title="Compare pulse arrival at a fixed physical duration" href="fixed_duration.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.8" />
+  <meta name="docsearch:version" content="0.12.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.11.8 documentation - Home"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.11.8 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.12.0 documentation - Home"/>
+    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.12.0 documentation - Home"/>
   
   
 </a></div>
@@ -470,34 +470,39 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="../../gallery.html">Coding examples</a>
+    <a href="../../gallery.html">Examples and benchmarks</a>
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Detector examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="detector_only.html">Detector-only recording</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Detectors and field maps</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="detector_only.html">How often should a probe record a wave?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="first_measurement.html">Measure a pulse beyond a dielectric circle</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fixed_duration.html">Compare pulse arrival at a fixed physical duration</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Reopen a field snapshot at a physical time</a></li>
-<li class="toctree-l2"><a class="reference internal" href="source_detector.html">Field-history detector trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="source_detector.html">Find a detector sample in a field snapshot</a></li>
 <li class="toctree-l2"><a class="reference internal" href="two_wavelength_maps.html">Separate two emitters by wavelength</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../scattering/index.html">Scattering Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../scattering/ellipse.html">Elliptic Scatterer</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../scattering/index.html">Materials and scattering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/ellipse.html">Rotate an ellipse and compare its transmitted field</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/material_layout.html">Check the refractive index of a patterned dielectric</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../scattering/pulse_response.html">Broadband pulse response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/pulse_response.html">Compare a pulse and its spectrum at one probe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/reference_flux.html">Measure a scatterer against an empty-domain reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../scattering/spherical.html">Circular Scatterer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../scattering/spherical_pulse.html">Circular Scatterer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../scattering/square.html">Square Scatterer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/spherical.html">Follow a wave through a dielectric circle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/spherical_pulse.html">Separate an incident pulse from the scattered field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/square.html">Scan the field behind a square inclusion</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../extra/index.html">Optical components</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../extra/guided_mode_power.html">Measure the power carried by two guided modes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extra/lens.html">Watch a wave pass through a convex lens</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extra/resonator.html">Couple a bus waveguide to a dielectric ring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/waveguide.html">Waveguide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/waveguide.html">Trace a guided mode along a dielectric strip</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../validation/index.html">Validation benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../validation/boundary_echo.html">How much of a pulse returns from the boundary?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/fresnel.html">Does a dielectric interface reflect the predicted field?</a></li>
 </ul>
 </details></li>
 </ul></div>
@@ -541,10 +546,10 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../../gallery.html" class="nav-link">Coding examples</a></li>
+    <li class="breadcrumb-item"><a href="../../gallery.html" class="nav-link">Examples and benchmarks</a></li>
     
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Detector examples</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Detectors and field maps</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Reopen a field snapshot at a physical time</span></li>
   </ul>
@@ -594,11 +599,8 @@ during the run, and check what survives when the field file is reopened.</p>
 </span>    <span class="n">duration</span><span class="o">=</span><span class="mf">1.5</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">femtosecond</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span><span class="n">probe</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">add_point_detector</span><span class="p">(</span><span class="n">position</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">60</span><span class="s2">%</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">center</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span><span class="n">experiment</span><span class="o">.</span><span class="n">add_pml</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">12</span><span class="s2">%</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">sigma_max</span><span class="o">=</span><span class="mi">5000</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">)</span><span class="w">
+</span><span class="n">experiment</span><span class="o">.</span><span class="n">add_cpml</span><span class="p">(</span><span class="n">thickness</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;LightWave2D.pml.PML object at 0x74342f90c370&gt;
-</pre></div>
-</div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">experiment</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <img src="../../_images/sphx_glr_reopen_snapshot_001.png" srcset="../../_images/sphx_glr_reopen_snapshot_001.png" alt="Simulation layout" class = "sphx-glr-single-img"/><p>A temporary directory makes the example repeatable. For a persistent run,
@@ -619,7 +621,7 @@ beside it. Save the detector trace separately if it is needed later.</p>
 </span>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">original</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">probe</span><span class="p">)</span><span class="o">.</span><span class="n">ez</span><span class="p">)</span><span class="si">}</span><span class="s2"> detector samples; </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">reopened</span><span class="o">.</span><span class="n">Ez_t</span><span class="p">)</span><span class="si">}</span><span class="s2"> field frames</span><span class="s2">&quot;</span><span class="w">
 </span>    <span class="p">)</span><span class="w">
 </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Nearest stored time: </span><span class="si">{</span><span class="n">stored_time</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s1">'</span><span class="s1">fs</span><span class="s1">'</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f~P</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span>    <span class="n">reopened</span><span class="o">.</span><span class="n">plot_frame</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="n">requested</span><span class="p">)</span><span class="w">
+</span>    <span class="n">reopened</span><span class="o">.</span><span class="n">plot_frame</span><span class="p">(</span><span class="n">colormap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">RdBu_r</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="n">requested</span><span class="p">)</span><span class="w">
 </span>    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span>    <span class="c1"># Release both memory maps before the temporary files are removed on Windows.</span><span class="w">
 </span>    <span class="k">del</span> <span class="n">reopened</span><span class="p">,</span> <span class="n">original</span><span class="p">,</span> <span class="n">experiment</span><span class="w">
@@ -634,7 +636,7 @@ changes the spacing between selectable snapshots. The solver time step and
 the default detector sampling interval stay fixed. The reopened result has
 spatial coordinates and field times, while geometry overlays and detector
 signals belong to the original run.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.174 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.136 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-detector-reopen-snapshot-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/33889d819d5f118cc78c6dd41c8922af/reopen_snapshot.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">reopen_snapshot.ipynb</span></code></a></p>

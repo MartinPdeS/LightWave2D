@@ -8,6 +8,9 @@ stored time window includes propagation from the source, through the glass
 and into the region where the transmitted wavefront narrows.
 """
 
+# sphinx_gallery_thumbnail_number = 2
+
+import matplotlib.pyplot as plt
 from TypedUnit import ureg
 from LightWave2D import Material
 from LightWave2D.experiment import Experiment
@@ -28,7 +31,7 @@ experiment.add_line_source(
     wavelength=1.55 * um,
     amplitude=1,
 )
-experiment.add_pml(width="10%", sigma_max=5000 * ureg.siemens / ureg.meter)
+experiment.add_cpml(thickness=12)
 
 # %%
 experiment.plot()
@@ -40,12 +43,13 @@ experiment.plot()
 result = experiment.run(duration=100 * ureg.femtosecond, field_every=10)
 
 # %%
-result.plot_frame(time=85 * ureg.femtosecond)
+result.plot_frame(colormap="RdBu_r", time=85 * ureg.femtosecond)
+plt.show()
 
 # %%
-# Animate every recorded frame. To estimate a focal position quantitatively,
-# sample a wavelength-resolved field along the optical axis and compare it
-# with an empty-domain run at the same illumination.
-animation = result.render_propagation(
-    skip_frame=1, enhance_contrast=2, save_as="lens.gif", fps=20
-)
+# To animate the stored frames locally, run the following line. Set
+# ``save_as`` to a new GIF path to export a copy.
+#
+# .. code-block:: python
+#
+#    animation = result.render_propagation(skip_frame=1, enhance_contrast=2, fps=20)

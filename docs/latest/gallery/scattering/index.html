@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Scattering Examples &#8212; LightWave2D 0.11.8 documentation</title>
+    <title>Materials and scattering &#8212; LightWave2D 0.12.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=95318798" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=9b6bb9a3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=393d37e8" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=50cfaedc"></script>
+    <script src="../../_static/documentation_options.js?v=b7cb6ee7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,12 +63,12 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Elliptic Scatterer" href="ellipse.html" />
+    <link rel="next" title="Rotate an ellipse and compare its transmitted field" href="ellipse.html" />
     <link rel="prev" title="Separate two emitters by wavelength" href="../detector/two_wavelength_maps.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.8" />
+  <meta name="docsearch:version" content="0.12.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.11.8 documentation - Home"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.11.8 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.12.0 documentation - Home"/>
+    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.12.0 documentation - Home"/>
   
   
 </a></div>
@@ -470,34 +470,39 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="../../gallery.html">Coding examples</a>
+    <a href="../../gallery.html">Examples and benchmarks</a>
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../detector/index.html">Detector examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../detector/detector_only.html">Detector-only recording</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../detector/index.html">Detectors and field maps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../detector/detector_only.html">How often should a probe record a wave?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../detector/first_measurement.html">Measure a pulse beyond a dielectric circle</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../detector/fixed_duration.html">Compare pulse arrival at a fixed physical duration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../detector/reopen_snapshot.html">Reopen a field snapshot at a physical time</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../detector/source_detector.html">Field-history detector trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../detector/source_detector.html">Find a detector sample in a field snapshot</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../detector/two_wavelength_maps.html">Separate two emitters by wavelength</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Scattering Examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="ellipse.html">Elliptic Scatterer</a></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Materials and scattering</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ellipse.html">Rotate an ellipse and compare its transmitted field</a></li>
 <li class="toctree-l2"><a class="reference internal" href="material_layout.html">Check the refractive index of a patterned dielectric</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pulse_response.html">Broadband pulse response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pulse_response.html">Compare a pulse and its spectrum at one probe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reference_flux.html">Measure a scatterer against an empty-domain reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="spherical.html">Circular Scatterer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="spherical_pulse.html">Circular Scatterer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="square.html">Square Scatterer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spherical.html">Follow a wave through a dielectric circle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spherical_pulse.html">Separate an incident pulse from the scattered field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="square.html">Scan the field behind a square inclusion</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../extra/index.html">Optical components</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../extra/guided_mode_power.html">Measure the power carried by two guided modes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extra/lens.html">Watch a wave pass through a convex lens</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extra/resonator.html">Couple a bus waveguide to a dielectric ring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/waveguide.html">Waveguide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/waveguide.html">Trace a guided mode along a dielectric strip</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../validation/index.html">Validation benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../validation/boundary_echo.html">How much of a pulse returns from the boundary?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/fresnel.html">Does a dielectric interface reflect the predicted field?</a></li>
 </ul>
 </details></li>
 </ul></div>
@@ -541,9 +546,9 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../../gallery.html" class="nav-link">Coding examples</a></li>
+    <li class="breadcrumb-item"><a href="../../gallery.html" class="nav-link">Examples and benchmarks</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Scattering Examples</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Materials and scattering</span></li>
   </ul>
 </nav>
 </div>
@@ -562,35 +567,35 @@
                   
   
   
-  <section id="scattering-examples">
-<span id="scattering-index"></span><h1>Scattering Examples<a class="headerlink" href="#scattering-examples" title="Link to this heading">#</a></h1>
-<p>Each page isolates one scatterer geometry or one broadband response. Start
-with <a class="reference internal" href="spherical.html"><span class="doc">Circular Scatterer</span></a> for a circular scatterer, then compare the square and
-ellipse. <a class="reference internal" href="spherical_pulse.html"><span class="doc">Circular Scatterer</span></a> focuses only on pulse propagation.</p>
-<p>Use <a class="reference internal" href="material_layout.html"><span class="doc">Check the refractive index of a patterned dielectric</span></a> to verify the rasterized geometry before a run.
-For a quantitative scattering measurement, <a class="reference internal" href="reference_flux.html"><span class="doc">Measure a scatterer against an empty-domain reference</span></a> normalizes
-the reflected and transmitted flux to the incident spectrum.</p>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the setup and execution of an elliptic scatterer experiment using LightWave2D. We will define the simulation grid, add an elliptic scatterer and a line source, apply a perfectly matched layer (PML), run the simulation, and visualize the results."><img alt="" src="../../_images/sphx_glr_ellipse_thumb.png" />
-<p><a class="reference internal" href="ellipse.html"><span class="doc">Elliptic Scatterer</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Elliptic Scatterer</div>
+  <section id="materials-and-scattering">
+<span id="scattering-index"></span><h1>Materials and scattering<a class="headerlink" href="#materials-and-scattering" title="Link to this heading">#</a></h1>
+<p>Inspect the material mask in <a class="reference internal" href="material_layout.html"><span class="doc">Check the refractive index of a patterned dielectric</span></a>, then follow a wave
+through glass in <a class="reference internal" href="spherical.html"><span class="doc">Follow a wave through a dielectric circle</span></a>. Compare the shape of the transmitted
+field in <a class="reference internal" href="ellipse.html"><span class="doc">Rotate an ellipse and compare its transmitted field</span></a> and <a class="reference internal" href="square.html"><span class="doc">Scan the field behind a square inclusion</span></a>.</p>
+<p>For a pulse, start with the field difference in <a class="reference internal" href="spherical_pulse.html"><span class="doc">Separate an incident pulse from the scattered field</span></a>.
+Compare that spatial picture with a single probe in <a class="reference internal" href="pulse_response.html"><span class="doc">Compare a pulse and its spectrum at one probe</span></a>
+and an integrated power measurement in <a class="reference internal" href="reference_flux.html"><span class="doc">Measure a scatterer against an empty-domain reference</span></a>.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Turn a dielectric ellipse through 90 degrees while keeping its center, area and illumination fixed. Compare the spatial distribution of the electric-field amplitude at the driving wavelength."><img alt="" src="../../_images/sphx_glr_ellipse_thumb.png" />
+<p><a class="reference internal" href="ellipse.html"><span class="doc">Rotate an ellipse and compare its transmitted field</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Rotate an ellipse and compare its transmitted field</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="A device has a square pad and a circular inclusion made of the same glass. An air hole cuts through the pad. Before adding a source, inspect the index map and verify what a field sample sees in each region."><img alt="" src="../../_images/sphx_glr_material_layout_thumb.png" />
 <p><a class="reference internal" href="material_layout.html"><span class="doc">Check the refractive index of a patterned dielectric</span></a></p>
   <div class="sphx-glr-thumbnail-title">Check the refractive index of a patterned dielectric</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Excite a dielectric circle with a short pulse and measure the transmitted time trace. Pulse sources are useful when a single simulation must cover a range of frequencies."><img alt="" src="../../_images/sphx_glr_pulse_response_thumb.png" />
-<p><a class="reference internal" href="pulse_response.html"><span class="doc">Broadband pulse response</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Broadband pulse response</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A downstream probe receives waves passing through and around a dielectric circle. Compare the signed waveform and the magnitude of its Fourier amplitude with an empty-domain reference."><img alt="" src="../../_images/sphx_glr_pulse_response_thumb.png" />
+<p><a class="reference internal" href="pulse_response.html"><span class="doc">Compare a pulse and its spectrum at one probe</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Compare a pulse and its spectrum at one probe</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="How much of an incident pulse returns through an upstream aperture? Run the same source twice and add a dielectric circle on the second pass. Subtract the incident electric and magnetic fields before forming the reflected power."><img alt="" src="../../_images/sphx_glr_reference_flux_thumb.png" />
 <p><a class="reference internal" href="reference_flux.html"><span class="doc">Measure a scatterer against an empty-domain reference</span></a></p>
   <div class="sphx-glr-thumbnail-title">Measure a scatterer against an empty-domain reference</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the setup and execution of a circular scatterer experiment using LightWave2D. We will define the simulation grid, add a circular scatterer and a line source, apply a perfectly matched layer (PML), run the simulation, and visualize the results."><img alt="" src="../../_images/sphx_glr_spherical_thumb.png" />
-<p><a class="reference internal" href="spherical.html"><span class="doc">Circular Scatterer</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Circular Scatterer</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the setup and execution of a circular scatterer experiment using LightWave2D. We will define the simulation grid, add a circular scatterer and a line source, apply a perfectly matched layer (PML), run the simulation, and visualize the results."><img alt="" src="../../_images/sphx_glr_spherical_pulse_thumb.png" />
-<p><a class="reference internal" href="spherical_pulse.html"><span class="doc">Circular Scatterer</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Circular Scatterer</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Observe the field scattered by one square dielectric inclusion. The animation is the sole result; detector traces are covered in the Measurements section."><img alt="" src="../../_images/sphx_glr_square_thumb.png" />
-<p><a class="reference internal" href="square.html"><span class="doc">Square Scatterer</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Square Scatterer</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A 1.55 µm wave enters a circle with refractive index 1.5. Look for closer wavefronts inside the glass and a curved wavefront beyond the exit surface."><img alt="" src="../../_images/sphx_glr_spherical_thumb.png" />
+<p><a class="reference internal" href="spherical.html"><span class="doc">Follow a wave through a dielectric circle</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Follow a wave through a dielectric circle</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="What part of a field map comes from the circle? Run the experiment once in vacuum and once with glass. Subtract the signed fields at the same time to reveal the wave traveling back toward the source."><img alt="" src="../../_images/sphx_glr_spherical_pulse_thumb.png" />
+<p><a class="reference internal" href="spherical_pulse.html"><span class="doc">Separate an incident pulse from the scattered field</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Separate an incident pulse from the scattered field</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Measure a transverse line of the field 2 µm beyond a square. Compare the line with a vacuum reference to distinguish the effect of the square from the finite width of the illuminating source."><img alt="" src="../../_images/sphx_glr_square_thumb.png" />
+<p><a class="reference internal" href="square.html"><span class="doc">Scan the field behind a square inclusion</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Scan the field behind a square inclusion</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 </section>

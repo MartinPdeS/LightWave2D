@@ -25,11 +25,25 @@ How much of an incident pulse returns through an upstream aperture? Run the
 same source twice and add a dielectric circle on the second pass. Subtract
 the incident electric and magnetic fields before forming the reflected power.
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-12
+.. GENERATED FROM PYTHON SOURCE LINES 9-11
+
+.. code-block:: Python
+   :dedent: 1
+
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 13-14
 
 Build the reference
 
-.. GENERATED FROM PYTHON SOURCE LINES 12-41
+.. GENERATED FROM PYTHON SOURCE LINES 14-44
 
 .. code-block:: Python
 
@@ -52,7 +66,8 @@ Build the reference
         duration=2 * ureg.femtosecond,
         delay=6 * ureg.femtosecond,
     )
-    experiment.add_pml(width="10%", sigma_max=5000 * ureg.siemens / ureg.meter)
+    experiment.add_cpml(thickness=12)
+    box = experiment.add_flux_box(lower=("40%", "25%"), upper=("70%", "75%"))
     upstream = experiment.add_flux_monitor(
         position_0=("30%", "20%"), position_1=("30%", "80%"), normal=1
     )
@@ -69,11 +84,11 @@ Build the reference
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-43
+.. GENERATED FROM PYTHON SOURCE LINES 45-46
 
 Measure the circle
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-47
+.. GENERATED FROM PYTHON SOURCE LINES 46-49
 
 .. code-block:: Python
 
@@ -84,17 +99,16 @@ Measure the circle
 
 
 
-
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
 
 
-    <LightWave2D.components.Circle object at 0x743442cbe5b0>
+    <LightWave2D.components.Circle object at 0x7bd2e3aa0070>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-50
+.. GENERATED FROM PYTHON SOURCE LINES 50-52
 
 .. code-block:: Python
 
@@ -112,19 +126,22 @@ Measure the circle
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-61
+.. GENERATED FROM PYTHON SOURCE LINES 53-54
+
+Run the sample
+
+.. GENERATED FROM PYTHON SOURCE LINES 54-63
 
 .. code-block:: Python
 
     sample = experiment.run(duration=duration, store_fields=False)
-    incident = reference.flux_record(upstream).spectrum(window="boxcar")
-    reflected = sample.flux_record(upstream).spectrum(
-        window="boxcar", subtract=reference.flux_record(upstream)
+    spectrum = sample.broadband(
+        reference=reference, upstream=upstream, downstream=downstream, box=box, cutoff=0.01
     )
-    outgoing = sample.flux_record(downstream).spectrum(window="boxcar")
-    baseline = reference.flux_record(downstream).spectrum(window="boxcar")
-    reflection = -reflected.normalized(incident, cutoff=0.01)
-    transmission = outgoing.normalized(baseline, cutoff=0.01)
+    incident = spectrum.incident
+    baseline = spectrum.baseline
+    reflection = spectrum.reflection
+    transmission = spectrum.transmission
 
 
 
@@ -133,13 +150,13 @@ Measure the circle
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-65
+.. GENERATED FROM PYTHON SOURCE LINES 64-67
 
 Keep positive-frequency bins where both reference powers exceed 1% of their
 respective peak magnitudes. Show the reference spectra alongside the ratios
 so the reader can see which part of the incident band supports the comparison.
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-69
+.. GENERATED FROM PYTHON SOURCE LINES 67-71
 
 .. code-block:: Python
 
@@ -154,21 +171,27 @@ so the reader can see which part of the incident band supports the comparison.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-90
+.. GENERATED FROM PYTHON SOURCE LINES 72-98
 
 .. code-block:: Python
 
     figure, (illumination, ratios) = plt.subplots(
         2, 1, sharex=True, figsize=(7, 5), layout="constrained"
     )
-    for spectrum, label in ((incident, "Upstream"), (baseline, "Downstream")):
+    for illumination_spectrum, label in ((incident, "Upstream"), (baseline, "Downstream")):
         illumination.plot(
-            frequency, abs(spectrum.power) / np.max(abs(spectrum.power)), label=label
+            frequency,
+            abs(illumination_spectrum.power) / np.max(abs(illumination_spectrum.power)),
+            label=label,
         )
     illumination.axhline(0.01, color="0.5", linestyle=":", label="Cutoff")
     illumination.set(ylabel="Relative reference power", yscale="log", ylim=(0.003, 2))
     illumination.legend()
-    for values, label in ((reflection, "Reflected"), (transmission, "Transmitted")):
+    for values, label in (
+        (reflection, "Reflected"),
+        (transmission, "Transmitted"),
+        (spectrum.scattering, "Scattered"),
+    ):
         ratios.plot(frequency, np.where(band, values, np.nan), ".-", label=label)
     ratios.set(
         xlabel="Frequency (THz)",
@@ -190,7 +213,7 @@ so the reader can see which part of the incident band supports the comparison.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-94
+.. GENERATED FROM PYTHON SOURCE LINES 99-102
 
 The minus sign gives positive reflectance for a wave traveling toward
 negative x. The two finite lines collect only part of the scattered field,
@@ -199,7 +222,7 @@ and each ratio uses its own reference aperture. Their sum need not be one.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.981 seconds)
+   **Total running time of the script:** (0 minutes 1.934 seconds)
 
 
 .. _sphx_glr_download_gallery_scattering_reference_flux.py:

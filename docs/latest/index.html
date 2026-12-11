@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>LightWave2D &#8212; LightWave2D 0.11.8 documentation</title>
+    <title>LightWave2D &#8212; LightWave2D 0.12.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=95318798" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=9b6bb9a3" />
+    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=393d37e8" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=50cfaedc"></script>
+    <script src="_static/documentation_options.js?v=b7cb6ee7"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.8" />
+  <meta name="docsearch:version" content="0.12.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -162,8 +162,8 @@
       
     
     
-    <img src="_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.11.8 documentation - Home"/>
-    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.11.8 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.12.0 documentation - Home"/>
+    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.12.0 documentation - Home"/>
   
   
 </a></div>
@@ -475,41 +475,48 @@
 <li class="toctree-l2"><a class="reference internal" href="measurements.html">Spectra and power-flux monitors</a></li>
 
 
+
 <li class="toctree-l2"><a class="reference internal" href="guided_propagation.html">Launching guided modes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="gallery.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/detector/index.html">Detector examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/detector/detector_only.html">Detector-only recording</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/detector/index.html">Detectors and field maps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/detector/detector_only.html">How often should a probe record a wave?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detector/first_measurement.html">Measure a pulse beyond a dielectric circle</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detector/fixed_duration.html">Compare pulse arrival at a fixed physical duration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detector/reopen_snapshot.html">Reopen a field snapshot at a physical time</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/detector/source_detector.html">Field-history detector trace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/detector/source_detector.html">Find a detector sample in a field snapshot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/detector/two_wavelength_maps.html">Separate two emitters by wavelength</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/scattering/index.html">Scattering Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/ellipse.html">Elliptic Scatterer</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/scattering/index.html">Materials and scattering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/ellipse.html">Rotate an ellipse and compare its transmitted field</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/scattering/material_layout.html">Check the refractive index of a patterned dielectric</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/pulse_response.html">Broadband pulse response</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/pulse_response.html">Compare a pulse and its spectrum at one probe</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/scattering/reference_flux.html">Measure a scatterer against an empty-domain reference</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/spherical.html">Circular Scatterer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/spherical_pulse.html">Circular Scatterer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/square.html">Square Scatterer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/spherical.html">Follow a wave through a dielectric circle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/spherical_pulse.html">Separate an incident pulse from the scattered field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/scattering/square.html">Scan the field behind a square inclusion</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/extra/index.html">Optical components</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/extra/guided_mode_power.html">Measure the power carried by two guided modes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/extra/lens.html">Watch a wave pass through a convex lens</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/extra/resonator.html">Couple a bus waveguide to a dielectric ring</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/waveguide.html">Waveguide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extra/waveguide.html">Trace a guided mode along a dielectric strip</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Validation benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/boundary_echo.html">How much of a pulse returns from the boundary?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/fresnel.html">Does a dielectric interface reflect the predicted field?</a></li>
 </ul>
 </details></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="reference.html">Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="theory.html">Fields, materials and numerical accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Numerical validation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code.html">Python API reference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
 </ul>
@@ -584,12 +591,15 @@ field map and a time trace.</p>
 <td><p><a class="reference internal" href="guided_propagation.html"><span class="doc">Launch and map a guided mode</span></a> connects the mode profile, source power and wavelength-resolved field.</p></td>
 </tr>
 <tr class="row-even"><td><p>Finding a runnable experiment</p></td>
-<td><p><a class="reference internal" href="gallery.html"><span class="doc">Coding examples</span></a> groups scripts and notebooks by the question they answer.</p></td>
+<td><p><a class="reference internal" href="gallery.html"><span class="doc">Examples and benchmarks</span></a> groups scripts and notebooks by the question they answer.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Looking up a parameter or return value</p></td>
+<tr class="row-odd"><td><p>Checking numerical accuracy</p></td>
+<td><p><a class="reference internal" href="gallery/validation/index.html"><span class="doc">Validation benchmarks</span></a> compare interface reflections and boundary echoes with known targets.</p></td>
+</tr>
+<tr class="row-even"><td><p>Looking up a parameter or return value</p></td>
 <td><p><a class="reference internal" href="code.html"><span class="doc">Python API reference</span></a> lists the public classes and factory methods.</p></td>
 </tr>
-<tr class="row-even"><td><p>Understanding a result that looks wrong</p></td>
+<tr class="row-odd"><td><p>Understanding a result that looks wrong</p></td>
 <td><p><a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting a simulation</span></a> gives checks for placement, sampling and boundary returns.</p></td>
 </tr>
 </tbody>

@@ -8,7 +8,7 @@ observation window fixed in physical units. Compare the signed traces on
 their own time axes.
 """
 
-# sphinx_gallery_thumbnail_number = 2
+# sphinx_gallery_thumbnail_number = 1
 
 import matplotlib.pyplot as plt
 import numpy as np

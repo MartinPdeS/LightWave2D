@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Detector-only recording &#8212; LightWave2D 0.11.8 documentation</title>
+    <title>How often should a probe record a wave? &#8212; LightWave2D 0.12.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=95318798" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=9b6bb9a3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=393d37e8" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=50cfaedc"></script>
+    <script src="../../_static/documentation_options.js?v=b7cb6ee7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,11 +64,11 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Measure a pulse beyond a dielectric circle" href="first_measurement.html" />
-    <link rel="prev" title="Detector examples" href="index.html" />
+    <link rel="prev" title="Detectors and field maps" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.8" />
+  <meta name="docsearch:version" content="0.12.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.11.8 documentation - Home"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.11.8 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.12.0 documentation - Home"/>
+    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.12.0 documentation - Home"/>
   
   
 </a></div>
@@ -470,34 +470,39 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="../../gallery.html">Coding examples</a>
+    <a href="../../gallery.html">Examples and benchmarks</a>
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Detector examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Detector-only recording</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Detectors and field maps</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">How often should a probe record a wave?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="first_measurement.html">Measure a pulse beyond a dielectric circle</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fixed_duration.html">Compare pulse arrival at a fixed physical duration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reopen_snapshot.html">Reopen a field snapshot at a physical time</a></li>
-<li class="toctree-l2"><a class="reference internal" href="source_detector.html">Field-history detector trace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="source_detector.html">Find a detector sample in a field snapshot</a></li>
 <li class="toctree-l2"><a class="reference internal" href="two_wavelength_maps.html">Separate two emitters by wavelength</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../scattering/index.html">Scattering Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../scattering/ellipse.html">Elliptic Scatterer</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../scattering/index.html">Materials and scattering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/ellipse.html">Rotate an ellipse and compare its transmitted field</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/material_layout.html">Check the refractive index of a patterned dielectric</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../scattering/pulse_response.html">Broadband pulse response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/pulse_response.html">Compare a pulse and its spectrum at one probe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scattering/reference_flux.html">Measure a scatterer against an empty-domain reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../scattering/spherical.html">Circular Scatterer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../scattering/spherical_pulse.html">Circular Scatterer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../scattering/square.html">Square Scatterer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/spherical.html">Follow a wave through a dielectric circle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/spherical_pulse.html">Separate an incident pulse from the scattered field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scattering/square.html">Scan the field behind a square inclusion</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../extra/index.html">Optical components</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../extra/guided_mode_power.html">Measure the power carried by two guided modes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extra/lens.html">Watch a wave pass through a convex lens</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extra/resonator.html">Couple a bus waveguide to a dielectric ring</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/waveguide.html">Waveguide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/waveguide.html">Trace a guided mode along a dielectric strip</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../validation/index.html">Validation benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../validation/boundary_echo.html">How much of a pulse returns from the boundary?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/fresnel.html">Does a dielectric interface reflect the predicted field?</a></li>
 </ul>
 </details></li>
 </ul></div>
@@ -541,12 +546,12 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../../gallery.html" class="nav-link">Coding examples</a></li>
+    <li class="breadcrumb-item"><a href="../../gallery.html" class="nav-link">Examples and benchmarks</a></li>
     
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Detector examples</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Detectors and field maps</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Detector-only recording</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">How often should a probe record a wave?</span></li>
   </ul>
 </nav>
 </div>
@@ -570,51 +575,65 @@
 <p><a class="reference internal" href="#sphx-glr-download-gallery-detector-detector-only-py"><span class="std std-ref">Go to the end</span></a>
 to download the full example code.</p>
 </div>
-<section class="sphx-glr-example-title" id="detector-only-recording">
-<span id="sphx-glr-gallery-detector-detector-only-py"></span><h1>Detector-only recording<a class="headerlink" href="#detector-only-recording" title="Link to this heading">#</a></h1>
-<p>Record a point-detector trace without allocating the full electric-field time
-history. This is the preferred mode for transmission, reflection, and spectral
-measurements on large grids.</p>
+<section class="sphx-glr-example-title" id="how-often-should-a-probe-record-a-wave">
+<span id="sphx-glr-gallery-detector-detector-only-py"></span><h1>How often should a probe record a wave?<a class="headerlink" href="#how-often-should-a-probe-record-a-wave" title="Link to this heading">#</a></h1>
+<p>Compare three detector sampling intervals for a 1.55 µm source. All runs
+advance the same electromagnetic field. Only the number of saved samples
+changes. A coarse recording can make the wave appear to oscillate too slowly.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D</span><span class="nn">.</span><a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.experiment.Experiment" title="LightWave2D.experiment.Experiment"><span class="nn">experiment</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-class reference internal" href="../../code.html#LightWave2D.experiment.Experiment" title="LightWave2D.experiment.Experiment"><span class="n">Experiment</span></a><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D</span><span class="nn">.</span><a class="sphx-glr-backref-module-LightWave2D-grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><span class="nn">grid</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-LightWave2D-grid sphx-glr-backref-type-py-class reference internal" href="../../code.html#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><span class="n">Grid</span></a><span class="w">
 </span><span class="w">
-</span><span class="w">
-</span><a class="sphx-glr-backref-module-LightWave2D-grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><span class="n">grid</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-grid sphx-glr-backref-type-py-class reference internal" href="../../code.html#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><span class="n">Grid</span></a><span class="p">(</span><span class="w">
-</span>    <span class="n">resolution</span><span class="o">=</span><span class="mf">0.25</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span><span class="w">
-</span>    <span class="n">size_x</span><span class="o">=</span><span class="mi">24</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span><span class="w">
-</span>    <span class="n">size_y</span><span class="o">=</span><span class="mi">12</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span><span class="w">
-</span>    <span class="n">n_steps</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span><span class="w">
-</span><span class="p">)</span><span class="w">
+</span><span class="n">um</span> <span class="o">=</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="w">
+</span><a class="sphx-glr-backref-module-LightWave2D-grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><span class="n">grid</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-grid sphx-glr-backref-type-py-class reference internal" href="../../code.html#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><span class="n">Grid</span></a><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="mf">0.1</span> <span class="o">*</span> <span class="n">um</span><span class="p">,</span> <span class="n">size_x</span><span class="o">=</span><span class="mi">16</span> <span class="o">*</span> <span class="n">um</span><span class="p">,</span> <span class="n">size_y</span><span class="o">=</span><span class="mi">10</span> <span class="o">*</span> <span class="n">um</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.experiment.Experiment" title="LightWave2D.experiment.Experiment"><span class="n">experiment</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-class reference internal" href="../../code.html#LightWave2D.experiment.Experiment" title="LightWave2D.experiment.Experiment"><span class="n">Experiment</span></a><span class="p">(</span><a class="sphx-glr-backref-module-LightWave2D-grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><span class="n">grid</span></a><span class="o">=</span><a class="sphx-glr-backref-module-LightWave2D-grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><span class="n">grid</span></a><span class="p">)</span><span class="w">
-</span><span class="w">
 </span><a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.add_line_source" title="LightWave2D.experiment.Experiment.add_line_source"><span class="n">experiment</span><span class="o">.</span><span class="n">add_line_source</span></a><span class="p">(</span><span class="w">
-</span>    <span class="n">position_0</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">15</span><span class="s2">%</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">bottom</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
-</span>    <span class="n">position_1</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">15</span><span class="s2">%</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">top</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
-</span>    <span class="n">wavelength</span><span class="o">=</span><span class="mf">1.55</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span><span class="w">
-</span>    <span class="n">amplitude</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span><span class="w">
+</span>    <span class="n">position_0</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">um</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">um</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">position_1</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">um</span><span class="p">,</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">um</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">wavelength</span><span class="o">=</span><span class="mf">1.55</span> <span class="o">*</span> <span class="n">um</span><span class="p">,</span><span class="w">
+</span>    <span class="n">amplitude</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><span class="n">detector</span> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.add_point_detector" title="LightWave2D.experiment.Experiment.add_point_detector"><span class="n">experiment</span><span class="o">.</span><span class="n">add_point_detector</span></a><span class="p">(</span><span class="n">position</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">75</span><span class="s2">%</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">center</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.add_pml" title="LightWave2D.experiment.Experiment.add_pml"><span class="n">experiment</span><span class="o">.</span><span class="n">add_pml</span></a><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">15</span><span class="s2">%</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span><span class="n">detector</span> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.add_point_detector" title="LightWave2D.experiment.Experiment.add_point_detector"><span class="n">experiment</span><span class="o">.</span><span class="n">add_point_detector</span></a><span class="p">(</span><span class="n">position</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span> <span class="o">*</span> <span class="n">um</span><span class="p">,</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">um</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.add_cpml" title="LightWave2D.experiment.Experiment.add_cpml"><span class="n">experiment</span><span class="o">.</span><span class="n">add_cpml</span></a><span class="p">(</span><span class="n">thickness</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;LightWave2D.pml.PML object at 0x7434408e2f30&gt;
-</pre></div>
-</div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.plot" title="LightWave2D.experiment.Experiment.plot"><span class="n">experiment</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
-<img src="../../_images/sphx_glr_detector_only_001.png" srcset="../../_images/sphx_glr_detector_only_001.png" alt="Simulation layout" class = "sphx-glr-single-img"/><p>Keep one sample every five solver steps. <code class="docutils literal notranslate"><span class="pre">Ez_t</span></code> remains <code class="docutils literal notranslate"><span class="pre">None</span></code> after this
-run, while the detector retains both the samples and their physical times.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.result.SimulationResult" title="LightWave2D.result.SimulationResult"><span class="n">result</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.run" title="LightWave2D.experiment.Experiment.run"><span class="n">experiment</span><span class="o">.</span><span class="n">run</span></a><span class="p">(</span><span class="n">store_fields</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">detector_every</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="w">
+<p>The optical period is about 5.17 fs. Sampling every fifth step gives
+about four samples per period. Every fifteenth step exceeds half a period
+and violates the Nyquist sampling condition.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">)</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">interval</span><span class="p">,</span> <span class="n">style</span> <span class="ow">in</span> <span class="p">[</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">-</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">s--</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">:</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.result.SimulationResult" title="LightWave2D.result.SimulationResult"><span class="n">result</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.run" title="LightWave2D.experiment.Experiment.run"><span class="n">experiment</span><span class="o">.</span><span class="n">run</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">duration</span><span class="o">=</span><span class="mi">65</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">femtosecond</span><span class="p">,</span> <span class="n">store_fields</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">detector_every</span><span class="o">=</span><span class="n">interval</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="k">assert</span> <a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.result.SimulationResult" title="LightWave2D.result.SimulationResult"><span class="n">result</span></a><span class="o">.</span><span class="n">Ez_t</span> <span class="ow">is</span> <span class="kc">None</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.result.DetectorTrace" title="LightWave2D.result.DetectorTrace"><span class="n">trace</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.result.SimulationResult.trace" title="LightWave2D.result.SimulationResult.trace"><span class="n">result</span><span class="o">.</span><span class="n">trace</span></a><span class="p">(</span><span class="n">detector</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">interval</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span><span class="w">
+</span>        <span class="n">full</span> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.result.DetectorTrace" title="LightWave2D.result.DetectorTrace"><span class="n">trace</span></a><span class="o">.</span><span class="n">ez</span><span class="w">
+</span>    <span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_array_equal</span><span class="p">(</span><a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.result.DetectorTrace" title="LightWave2D.result.DetectorTrace"><span class="n">trace</span></a><span class="o">.</span><span class="n">ez</span><span class="p">,</span> <span class="n">full</span><span class="p">[</span><span class="p">:</span><span class="p">:</span><span class="n">interval</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="n">spacing</span> <span class="o">=</span> <span class="p">(</span><a class="sphx-glr-backref-module-LightWave2D-grid sphx-glr-backref-type-py-property reference internal" href="../../code.html#LightWave2D.grid.Grid.dt" title="LightWave2D.grid.Grid.dt"><span class="n">grid</span><span class="o">.</span><span class="n">dt</span></a> <span class="o">*</span> <span class="n">interval</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">fs</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="w">
+</span>    <span class="n">axes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.result.DetectorTrace" title="LightWave2D.result.DetectorTrace"><span class="n">trace</span></a><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">fs</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.result.DetectorTrace" title="LightWave2D.result.DetectorTrace"><span class="n">trace</span></a><span class="o">.</span><span class="n">ez</span><span class="p">,</span><span class="w">
+</span>        <span class="n">style</span><span class="p">,</span><span class="w">
+</span>        <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
+</span>        <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Δt = </span><span class="si">{</span><span class="n">spacing</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> fs</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Every </span><span class="si">{</span><span class="n">interval</span><span class="si">}</span><span class="s2"> step(s) stores </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.result.DetectorTrace" title="LightWave2D.result.DetectorTrace"><span class="n">trace</span></a><span class="o">.</span><span class="n">ez</span><span class="p">)</span><span class="si">}</span><span class="s2"> samples</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.result.DetectorTrace" title="LightWave2D.result.DetectorTrace"><span class="n">trace</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.result.SimulationResult.trace" title="LightWave2D.result.SimulationResult.trace"><span class="n">result</span><span class="o">.</span><span class="n">trace</span></a><span class="p">(</span><span class="n">detector</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="n">axes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.result.DetectorTrace" title="LightWave2D.result.DetectorTrace"><span class="n">trace</span></a><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">femtosecond</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span> <a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.result.DetectorTrace" title="LightWave2D.result.DetectorTrace"><span class="n">trace</span></a><span class="o">.</span><span class="n">ez</span><span class="p">)</span><span class="w">
-</span><span class="n">axes</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Time (fs)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Electric field (solver units)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">63</span><span class="p">)</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Time (fs)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Electric field (solver units)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">ncol</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">upper center</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.17</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_detector_only_002.png" srcset="../../_images/sphx_glr_detector_only_002.png" alt="detector only" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.110 seconds)</p>
+<img src="../../_images/sphx_glr_detector_only_001.png" srcset="../../_images/sphx_glr_detector_only_001.png" alt="detector only" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Every 1 step(s) stores 277 samples
+Every 5 step(s) stores 56 samples
+Every 15 step(s) stores 19 samples
+</pre></div>
+</div>
+<p>The squares are correct individual measurements. Connecting them creates
+a false low frequency. Choose the recording interval from the highest
+frequency needed in the analysis, including any broadband transients.</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.183 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-detector-detector-only-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/6ca68d29fb0b6f6dba7ee863ff89c3c2/detector_only.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">detector_only.ipynb</span></code></a></p>

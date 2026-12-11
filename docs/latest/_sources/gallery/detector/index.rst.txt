@@ -2,17 +2,16 @@
 
 .. _detector_index:
 
-Detector examples
------------------
+Detectors and field maps
+------------------------
 
-Start with :doc:`first_measurement` to follow a pulse from a line source to a
-probe. :doc:`source_detector` records a continuous source with full field
-history. :doc:`detector_only` samples a probe every five steps with field
-recording disabled.
+Start with :doc:`first_measurement` to see the pulse and its trace. Then
+:doc:`source_detector` checks a detector against the corresponding field
+pixel. Try :doc:`detector_only` to see how sparse sampling can hide oscillations.
 
-Use :doc:`fixed_duration` to compare arrival times on different grids,
-:doc:`two_wavelength_maps` to measure the spatial distribution of two tones,
-and :doc:`reopen_snapshot` to recover a field frame from disk.
+For a mesh study, :doc:`fixed_duration` keeps the observation time fixed.
+For larger runs, :doc:`two_wavelength_maps` stores only selected Fourier
+amplitudes and :doc:`reopen_snapshot` reads a frame from disk.
 
 
 .. raw:: html
@@ -28,7 +27,7 @@ and :doc:`reopen_snapshot` to recover a field frame from disk.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Record a point-detector trace without allocating the full electric-field time history. This is the preferred mode for transmission, reflection, and spectral measurements on large grids.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare three detector sampling intervals for a 1.55 µm source. All runs advance the same electromagnetic field. Only the number of saved samples changes. A coarse recording can make the wave appear to oscillate too slowly.">
 
 .. only:: html
 
@@ -39,7 +38,7 @@ and :doc:`reopen_snapshot` to recover a field frame from disk.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Detector-only recording</div>
+      <div class="sphx-glr-thumbnail-title">How often should a probe record a wave?</div>
     </div>
 
 
@@ -96,7 +95,7 @@ and :doc:`reopen_snapshot` to recover a field frame from disk.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Record a point-detector trace while retaining the field history. The example&#x27;s single outcome is the detector signal; use detector_only.py when field frames are not needed.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Can a point trace reproduce the value in a saved frame? Record a short pulse at every step and save the full field every eighth step. Compare the probe with the corresponding pixel at every shared timestamp.">
 
 .. only:: html
 
@@ -107,7 +106,7 @@ and :doc:`reopen_snapshot` to recover a field frame from disk.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Field-history detector trace</div>
+      <div class="sphx-glr-thumbnail-title">Find a detector sample in a field snapshot</div>
     </div>
 
 

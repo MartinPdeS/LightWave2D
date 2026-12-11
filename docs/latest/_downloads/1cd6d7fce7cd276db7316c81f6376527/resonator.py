@@ -8,6 +8,9 @@ single illumination wavelength reveals whether the ring is excited; locating
 a resonance requires measuring its response across wavelength.
 """
 
+# sphinx_gallery_thumbnail_number = 2
+
+import matplotlib.pyplot as plt
 from TypedUnit import ureg
 from LightWave2D import Material
 from LightWave2D.experiment import Experiment
@@ -36,30 +39,34 @@ experiment.add_ring_resonator(
     width=ring_width,
     material=glass,
 )
-experiment.add_pml(width="10%", sigma_max=5000 * ureg.siemens / ureg.meter)
+experiment.add_cpml(thickness=12)
 experiment.add_guided_mode_source(
     position_0=(4 * um, 1.5 * um),
     position_1=(4 * um, 4.5 * um),
     wavelength=1.55 * um,
     power=1 * ureg.watt / ureg.meter,
 )
-
 # %%
 experiment.plot()
 
 # %%
 # The packet must reach the coupler and propagate around a circumference
-# of about 20 µm. Keep sparse frames over 190 fs so the movie includes both
+# of about 20 µm. Keep sparse frames over 190 fs to capture both
 # the early bus field and later circulation.
 result = experiment.run(duration=190 * ureg.femtosecond, field_every=20)
 
 # %%
-result.plot_frame(time=165 * ureg.femtosecond, quantity="abs_ez")
+result.plot_frame(
+    time=165 * ureg.femtosecond, quantity="abs_ez", colormap="magma", enhance_contrast=2
+)
+plt.show()
 
 # %%
-# Compare the early and late frames around the lower edge of the ring. When
-# changing the gap, check the rasterized layout and repeat on a finer grid:
-# here the nominal gap is only three cells wide.
-animation = result.render_propagation(
-    skip_frame=1, enhance_contrast=2, save_as="resonator.gif", fps=20
-)
+# The display clips magnitudes above half the peak to reveal the weaker
+# field in the ring. The saved field values retain their original scale.
+# To animate the stored frames locally, run the following line. Set
+# ``save_as`` to a new GIF path to export a copy.
+#
+# .. code-block:: python
+#
+#    animation = result.render_propagation(skip_frame=1, enhance_contrast=2, fps=20)

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LightWave2D.result &#8212; LightWave2D 0.11.8 documentation</title>
+    <title>LightWave2D.result &#8212; LightWave2D 0.12.0 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=95318798" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=9b6bb9a3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=393d37e8" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=50cfaedc"></script>
+    <script src="../../_static/documentation_options.js?v=b7cb6ee7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.8" />
+  <meta name="docsearch:version" content="0.12.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -160,8 +160,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.11.8 documentation - Home"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.11.8 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.12.0 documentation - Home"/>
+    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.12.0 documentation - Home"/>
   
   
 </a></div>
@@ -518,7 +518,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D</span><span class="w"> </span><span class="kn">import</span> <span class="n">visualization</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.field_maps</span><span class="w"> </span><span class="kn">import</span> <span class="n">FieldMap</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.guided_modes</span><span class="w"> </span><span class="kn">import</span> <span class="n">GuidedMode</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.monitors</span><span class="w"> </span><span class="kn">import</span> <span class="n">FieldSpectrum</span><span class="p">,</span> <span class="n">FluxRecord</span><span class="p">,</span> <span class="n">fourier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D.monitors</span><span class="w"> </span><span class="kn">import</span> <span class="n">FieldSpectrum</span><span class="p">,</span> <span class="n">FluxRecord</span><span class="p">,</span> <span class="n">FluxSpectrum</span><span class="p">,</span> <span class="n">fourier</span>
 
 
 <div class="viewcode-block" id="DetectorTrace">
@@ -558,6 +558,31 @@
         <span class="k">return</span> <span class="n">FieldSpectrum</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="n">amplitude</span><span class="p">)</span></div>
 </div>
 
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BroadbandSpectrum</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Reference-normalized measurements on a common Fourier grid.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    frequency : numpy.ndarray</span>
+<span class="sd">        One-sided frequency bins in Hz, shape (bins,).</span>
+<span class="sd">    reflection, transmission : numpy.ndarray</span>
+<span class="sd">        Dimensionless upstream and downstream aperture ratios, shape (bins,).</span>
+<span class="sd">    scattering : numpy.ndarray or None</span>
+<span class="sd">        Outward scattered power divided by upstream incident power, shape</span>
+<span class="sd">        (bins,). Only available with a flux box. Weak bins are NaN.</span>
+<span class="sd">    incident, baseline : FluxSpectrum</span>
+<span class="sd">        Reference powers at the upstream and downstream lines, respectively.</span>
+<span class="sd">    """</span>
+
+    <span class="n">frequency</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">reflection</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">transmission</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">scattering</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">incident</span><span class="p">:</span> <span class="n">FluxSpectrum</span>
+    <span class="n">baseline</span><span class="p">:</span> <span class="n">FluxSpectrum</span>
 
 
 <div class="viewcode-block" id="SimulationResult">
@@ -689,6 +714,90 @@
                 <span class="s2">"This flux monitor was not recorded in this result."</span>
             <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">flux</span><span class="p">[</span><span class="n">index</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="SimulationResult.broadband">
+<a class="viewcode-back" href="../../code.html#LightWave2D.result.SimulationResult.broadband">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">broadband</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="n">upstream</span><span class="p">,</span> <span class="n">downstream</span><span class="p">,</span> <span class="n">box</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="s2">"boxcar"</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BroadbandSpectrum</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Measure reflected, transmitted and scattered pulse power.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        reference : SimulationResult</span>
+<span class="sd">            Same source, grid, monitors and duration without the scatterer.</span>
+<span class="sd">        upstream, downstream : FluxMonitor</span>
+<span class="sd">            Distinct parallel lines oriented along incident propagation.</span>
+<span class="sd">        box : tuple of FluxMonitor, optional</span>
+<span class="sd">            Outward contour returned by add_flux_box before both runs.</span>
+<span class="sd">        cutoff : float</span>
+<span class="sd">            Mask bins at or below this fraction of peak reference power.</span>
+<span class="sd">        window : {"boxcar", "hann"}</span>
+<span class="sd">            Use boxcar when both pulses fit inside the recording.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        BroadbandSpectrum</span>
+<span class="sd">            Dimensionless finite-aperture ratios. Scattering includes</span>
+<span class="sd">            backward power and can overlap with reflection.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">upstream</span> <span class="ow">is</span> <span class="n">downstream</span>
+            <span class="ow">or</span> <span class="n">upstream</span><span class="o">.</span><span class="n">axis</span> <span class="o">!=</span> <span class="n">downstream</span><span class="o">.</span><span class="n">axis</span>
+            <span class="ow">or</span> <span class="n">upstream</span><span class="o">.</span><span class="n">normal</span> <span class="o">!=</span> <span class="n">downstream</span><span class="o">.</span><span class="n">normal</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Use distinct parallel monitors with the same normal."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">downstream</span><span class="o">.</span><span class="n">indexes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">upstream</span><span class="o">.</span><span class="n">axis</span><span class="p">]</span> <span class="o">-</span> <span class="n">upstream</span><span class="o">.</span><span class="n">indexes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">upstream</span><span class="o">.</span><span class="n">axis</span><span class="p">]</span>
+        <span class="p">)</span> <span class="o">*</span> <span class="n">upstream</span><span class="o">.</span><span class="n">normal</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"The upstream normal must point toward the downstream line."</span>
+            <span class="p">)</span>
+        <span class="n">incoming</span> <span class="o">=</span> <span class="n">reference</span><span class="o">.</span><span class="n">flux_record</span><span class="p">(</span><span class="n">upstream</span><span class="p">)</span>
+        <span class="n">outgoing</span> <span class="o">=</span> <span class="n">reference</span><span class="o">.</span><span class="n">flux_record</span><span class="p">(</span><span class="n">downstream</span><span class="p">)</span>
+        <span class="n">transmitted</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">flux_record</span><span class="p">(</span><span class="n">downstream</span><span class="p">)</span>
+        <span class="n">transmitted</span><span class="o">.</span><span class="n">check_reference</span><span class="p">(</span><span class="n">reference</span><span class="o">=</span><span class="n">outgoing</span><span class="p">)</span>
+        <span class="n">incident</span> <span class="o">=</span> <span class="n">incoming</span><span class="o">.</span><span class="n">spectrum</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="n">window</span><span class="p">)</span>
+        <span class="n">baseline</span> <span class="o">=</span> <span class="n">outgoing</span><span class="o">.</span><span class="n">spectrum</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="n">window</span><span class="p">)</span>
+        <span class="n">reflected</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">flux_record</span><span class="p">(</span><span class="n">upstream</span><span class="p">)</span><span class="o">.</span><span class="n">spectrum</span><span class="p">(</span>
+            <span class="n">window</span><span class="o">=</span><span class="n">window</span><span class="p">,</span> <span class="n">subtract</span><span class="o">=</span><span class="n">incoming</span>
+        <span class="p">)</span>
+        <span class="n">scattering</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">box</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span> <span class="ow">or</span> <span class="p">[(</span><span class="n">edge</span><span class="o">.</span><span class="n">axis</span><span class="p">,</span> <span class="n">edge</span><span class="o">.</span><span class="n">normal</span><span class="p">)</span> <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">box</span><span class="p">]</span> <span class="o">!=</span> <span class="p">[</span>
+                <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span>
+                <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+                <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span>
+                <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+            <span class="p">]:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Expected the four outward edges from add_flux_box."</span><span class="p">)</span>
+            <span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">bottom</span><span class="p">,</span> <span class="n">top</span> <span class="o">=</span> <span class="n">box</span>
+            <span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">vertical</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)):</span>
+                <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">horizontal</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">bottom</span><span class="p">,</span> <span class="n">top</span><span class="p">)):</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span>
+                        <span class="n">vertical</span><span class="o">.</span><span class="n">indexes</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">horizontal</span><span class="o">.</span><span class="n">indexes</span><span class="p">[</span><span class="n">column</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
+                    <span class="p">):</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The flux box must form a closed contour."</span><span class="p">)</span>
+            <span class="n">power</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">incident</span><span class="o">.</span><span class="n">power</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">box</span><span class="p">:</span>
+                <span class="n">scattered</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">flux_record</span><span class="p">(</span><span class="n">edge</span><span class="p">)</span><span class="o">.</span><span class="n">spectrum</span><span class="p">(</span>
+                    <span class="n">window</span><span class="o">=</span><span class="n">window</span><span class="p">,</span> <span class="n">subtract</span><span class="o">=</span><span class="n">reference</span><span class="o">.</span><span class="n">flux_record</span><span class="p">(</span><span class="n">edge</span><span class="p">)</span>
+                <span class="p">)</span>
+                <span class="n">power</span> <span class="o">+=</span> <span class="n">scattered</span><span class="o">.</span><span class="n">power</span>
+            <span class="n">scattering</span> <span class="o">=</span> <span class="n">FluxSpectrum</span><span class="p">(</span><span class="n">incident</span><span class="o">.</span><span class="n">frequency</span><span class="p">,</span> <span class="n">power</span><span class="p">)</span><span class="o">.</span><span class="n">normalized</span><span class="p">(</span>
+                <span class="n">incident</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="n">cutoff</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">BroadbandSpectrum</span><span class="p">(</span>
+            <span class="n">frequency</span><span class="o">=</span><span class="n">incident</span><span class="o">.</span><span class="n">frequency</span><span class="p">,</span>
+            <span class="n">reflection</span><span class="o">=-</span><span class="n">reflected</span><span class="o">.</span><span class="n">normalized</span><span class="p">(</span><span class="n">incident</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="n">cutoff</span><span class="p">),</span>
+            <span class="n">transmission</span><span class="o">=</span><span class="n">transmitted</span><span class="o">.</span><span class="n">spectrum</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="n">window</span><span class="p">)</span><span class="o">.</span><span class="n">normalized</span><span class="p">(</span>
+                <span class="n">baseline</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="n">cutoff</span>
+            <span class="p">),</span>
+            <span class="n">scattering</span><span class="o">=</span><span class="n">scattering</span><span class="p">,</span>
+            <span class="n">incident</span><span class="o">=</span><span class="n">incident</span><span class="p">,</span>
+            <span class="n">baseline</span><span class="o">=</span><span class="n">baseline</span><span class="p">,</span>
+        <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="SimulationResult.detector_spectrum">

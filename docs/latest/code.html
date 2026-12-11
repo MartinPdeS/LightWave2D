@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Python API reference &#8212; LightWave2D 0.11.8 documentation</title>
+    <title>Python API reference &#8212; LightWave2D 0.12.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=95318798" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=9b6bb9a3" />
+    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=393d37e8" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=50cfaedc"></script>
+    <script src="_static/documentation_options.js?v=b7cb6ee7"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,11 +64,11 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="References" href="references.html" />
-    <link rel="prev" title="Fields, materials and numerical accuracy" href="theory.html" />
+    <link rel="prev" title="Numerical validation" href="validation.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.8" />
+  <meta name="docsearch:version" content="0.12.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.11.8 documentation - Home"/>
-    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.11.8 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.12.0 documentation - Home"/>
+    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.12.0 documentation - Home"/>
   
   
 </a></div>
@@ -479,6 +479,7 @@
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="theory.html">Fields, materials and numerical accuracy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Numerical validation</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Python API reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul></div>
@@ -695,6 +696,21 @@ Native components and sources
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_cpml">
+<span class="sig-name descname"><span class="pre">add_cpml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">thickness</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_cpml"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_cpml" title="Link to this definition">#</a></dt>
+<dd><p>Replace the boundary treatment with convolutional PML on all sides.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>thickness</strong> (<em>int</em>) – Cells per edge. Leave at least three interior cells and keep
+sources and measurements outside the absorbing strips.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_ellipse">
 <span class="sig-name descname"><span class="pre">add_ellipse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">material</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_r</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lightblue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edgecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'blue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_ellipse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_ellipse" title="Link to this definition">#</a></dt>
 <dd><p>Add a dielectric ellipse.</p>
@@ -781,6 +797,40 @@ Native components and sources
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>FieldMonitor</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="LightWave2D.experiment.Experiment.add_flux_box">
+<span class="sig-name descname"><span class="pre">add_flux_box</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/experiment.html#Experiment.add_flux_box"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.experiment.Experiment.add_flux_box" title="Link to this definition">#</a></dt>
+<dd><p>Record outward flux on a rectangle enclosing a scatterer.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>lower</strong> (<em>tuple</em>)</p></td>
+<td><p>Lower left and upper right (x, y) corners in grid coordinates.
+Keep the source outside and use a homogeneous exterior.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>upper</strong> (<em>tuple</em>)</p></td>
+<td><p>Lower left and upper right (x, y) corners in grid coordinates.
+Keep the source outside and use a homogeneous exterior.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Left, right, bottom and top edges with outward normals.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of <a class="reference internal" href="#LightWave2D.monitors.FluxMonitor" title="LightWave2D.monitors.FluxMonitor">FluxMonitor</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -2631,6 +2681,51 @@ references to the configured objects; array contents remain user-editable.</p>
 <span class="sig-name descname"><span class="pre">Ez_t</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#LightWave2D.result.SimulationResult.Ez_t" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="LightWave2D.result.SimulationResult.broadband">
+<span class="sig-name descname"><span class="pre">broadband</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upstream</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">downstream</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">box</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cutoff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'boxcar'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/result.html#SimulationResult.broadband"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.result.SimulationResult.broadband" title="Link to this definition">#</a></dt>
+<dd><p>Measure reflected, transmitted and scattered pulse power.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>reference</strong> (<a class="reference internal" href="#LightWave2D.result.SimulationResult" title="LightWave2D.result.SimulationResult"><em>SimulationResult</em></a>)</p></td>
+<td><p>Same source, grid, monitors and duration without the scatterer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>upstream</strong> (<a class="reference internal" href="#LightWave2D.monitors.FluxMonitor" title="LightWave2D.monitors.FluxMonitor"><em>FluxMonitor</em></a>)</p></td>
+<td><p>Distinct parallel lines oriented along incident propagation.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>downstream</strong> (<a class="reference internal" href="#LightWave2D.monitors.FluxMonitor" title="LightWave2D.monitors.FluxMonitor"><em>FluxMonitor</em></a>)</p></td>
+<td><p>Distinct parallel lines oriented along incident propagation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>box</strong> (<em>tuple</em><em> of </em><a class="reference internal" href="#LightWave2D.monitors.FluxMonitor" title="LightWave2D.monitors.FluxMonitor"><em>FluxMonitor</em></a><em>, </em><em>optional</em>)</p></td>
+<td><p>Outward contour returned by add_flux_box before both runs.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>cutoff</strong> (<em>float</em>)</p></td>
+<td><p>Mask bins at or below this fraction of peak reference power.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>window</strong> (<em>{&quot;boxcar&quot;</em><em>, </em><em>&quot;hann&quot;}</em>)</p></td>
+<td><p>Use boxcar when both pulses fit inside the recording.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dimensionless finite-aperture ratios. Scattering includes
+backward power and can overlap with reflection.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>BroadbandSpectrum</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="LightWave2D.result.SimulationResult.components">
 <span class="sig-name descname"><span class="pre">components</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">()</span></span><a class="headerlink" href="#LightWave2D.result.SimulationResult.components" title="Link to this definition">#</a></dt>
@@ -2927,6 +3022,20 @@ normal is +1 or -1 along x for vertical lines and y for horizontal lines.</p>
 </ul>
 </dd>
 </dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="LightWave2D.monitors.FluxRecord.check_reference">
+<span class="sig-name descname"><span class="pre">check_reference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/LightWave2D/monitors.html#FluxRecord.check_reference"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#LightWave2D.monitors.FluxRecord.check_reference" title="Link to this definition">#</a></dt>
+<dd><p>Check line geometry and sampling before comparing runs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>reference</strong> (<a class="reference internal" href="#LightWave2D.monitors.FluxRecord" title="LightWave2D.monitors.FluxRecord"><em>FluxRecord</em></a>) – Baseline record on the same line and time grid.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the samples cannot be compared point by point.</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="LightWave2D.monitors.FluxRecord.data">
 <span class="sig-name descname"><span class="pre">data</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#LightWave2D.monitors.FluxRecord.data" title="Link to this definition">#</a></dt>
@@ -3169,8 +3278,10 @@ multiplied by exp(-i omega t). Coordinates and vacuum wavelengths carry units.</
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.experiment.Experiment"><code class="docutils literal notranslate"><span class="pre">Experiment</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.experiment.Experiment.add_circle"><code class="docutils literal notranslate"><span class="pre">Experiment.add_circle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.experiment.Experiment.add_cpml"><code class="docutils literal notranslate"><span class="pre">Experiment.add_cpml()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.experiment.Experiment.add_ellipse"><code class="docutils literal notranslate"><span class="pre">Experiment.add_ellipse()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.experiment.Experiment.add_field_monitor"><code class="docutils literal notranslate"><span class="pre">Experiment.add_field_monitor()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.experiment.Experiment.add_flux_box"><code class="docutils literal notranslate"><span class="pre">Experiment.add_flux_box()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.experiment.Experiment.add_flux_monitor"><code class="docutils literal notranslate"><span class="pre">Experiment.add_flux_monitor()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.experiment.Experiment.add_grating"><code class="docutils literal notranslate"><span class="pre">Experiment.add_grating()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.experiment.Experiment.add_guided_mode_source"><code class="docutils literal notranslate"><span class="pre">Experiment.add_guided_mode_source()</span></code></a></li>
@@ -3392,6 +3503,7 @@ multiplied by exp(-i omega t). Coordinates and vacuum wavelengths carry units.</
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult"><code class="docutils literal notranslate"><span class="pre">SimulationResult</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.Ez_t"><code class="docutils literal notranslate"><span class="pre">SimulationResult.Ez_t</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.broadband"><code class="docutils literal notranslate"><span class="pre">SimulationResult.broadband()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.components"><code class="docutils literal notranslate"><span class="pre">SimulationResult.components</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.detector_data"><code class="docutils literal notranslate"><span class="pre">SimulationResult.detector_data</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.result.SimulationResult.detector_spectrum"><code class="docutils literal notranslate"><span class="pre">SimulationResult.detector_spectrum()</span></code></a></li>
@@ -3423,6 +3535,7 @@ multiplied by exp(-i omega t). Coordinates and vacuum wavelengths carry units.</
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord"><code class="docutils literal notranslate"><span class="pre">FluxRecord</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.check_reference"><code class="docutils literal notranslate"><span class="pre">FluxRecord.check_reference()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.data"><code class="docutils literal notranslate"><span class="pre">FluxRecord.data</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.indexes"><code class="docutils literal notranslate"><span class="pre">FluxRecord.indexes</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#LightWave2D.monitors.FluxRecord.normal"><code class="docutils literal notranslate"><span class="pre">FluxRecord.normal</span></code></a></li>

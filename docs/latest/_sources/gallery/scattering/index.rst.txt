@@ -2,15 +2,16 @@
 
 .. _scattering_index:
 
-Scattering Examples
--------------------
-Each page isolates one scatterer geometry or one broadband response. Start
-with :doc:`spherical` for a circular scatterer, then compare the square and
-ellipse. :doc:`spherical_pulse` focuses only on pulse propagation.
+Materials and scattering
+------------------------
 
-Use :doc:`material_layout` to verify the rasterized geometry before a run.
-For a quantitative scattering measurement, :doc:`reference_flux` normalizes
-the reflected and transmitted flux to the incident spectrum.
+Inspect the material mask in :doc:`material_layout`, then follow a wave
+through glass in :doc:`spherical`. Compare the shape of the transmitted
+field in :doc:`ellipse` and :doc:`square`.
+
+For a pulse, start with the field difference in :doc:`spherical_pulse`.
+Compare that spatial picture with a single probe in :doc:`pulse_response`
+and an integrated power measurement in :doc:`reference_flux`.
 
 
 .. raw:: html
@@ -26,7 +27,7 @@ the reflected and transmitted flux to the incident spectrum.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the setup and execution of an elliptic scatterer experiment using LightWave2D. We will define the simulation grid, add an elliptic scatterer and a line source, apply a perfectly matched layer (PML), run the simulation, and visualize the results.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Turn a dielectric ellipse through 90 degrees while keeping its center, area and illumination fixed. Compare the spatial distribution of the electric-field amplitude at the driving wavelength.">
 
 .. only:: html
 
@@ -37,7 +38,7 @@ the reflected and transmitted flux to the incident spectrum.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Elliptic Scatterer</div>
+      <div class="sphx-glr-thumbnail-title">Rotate an ellipse and compare its transmitted field</div>
     </div>
 
 
@@ -60,7 +61,7 @@ the reflected and transmitted flux to the incident spectrum.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Excite a dielectric circle with a short pulse and measure the transmitted time trace. Pulse sources are useful when a single simulation must cover a range of frequencies.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A downstream probe receives waves passing through and around a dielectric circle. Compare the signed waveform and the magnitude of its Fourier amplitude with an empty-domain reference.">
 
 .. only:: html
 
@@ -71,7 +72,7 @@ the reflected and transmitted flux to the incident spectrum.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Broadband pulse response</div>
+      <div class="sphx-glr-thumbnail-title">Compare a pulse and its spectrum at one probe</div>
     </div>
 
 
@@ -94,7 +95,7 @@ the reflected and transmitted flux to the incident spectrum.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the setup and execution of a circular scatterer experiment using LightWave2D. We will define the simulation grid, add a circular scatterer and a line source, apply a perfectly matched layer (PML), run the simulation, and visualize the results.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A 1.55 µm wave enters a circle with refractive index 1.5. Look for closer wavefronts inside the glass and a curved wavefront beyond the exit surface.">
 
 .. only:: html
 
@@ -105,13 +106,13 @@ the reflected and transmitted flux to the incident spectrum.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Circular Scatterer</div>
+      <div class="sphx-glr-thumbnail-title">Follow a wave through a dielectric circle</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the setup and execution of a circular scatterer experiment using LightWave2D. We will define the simulation grid, add a circular scatterer and a line source, apply a perfectly matched layer (PML), run the simulation, and visualize the results.">
+    <div class="sphx-glr-thumbcontainer" tooltip="What part of a field map comes from the circle? Run the experiment once in vacuum and once with glass. Subtract the signed fields at the same time to reveal the wave traveling back toward the source.">
 
 .. only:: html
 
@@ -122,13 +123,13 @@ the reflected and transmitted flux to the incident spectrum.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Circular Scatterer</div>
+      <div class="sphx-glr-thumbnail-title">Separate an incident pulse from the scattered field</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Observe the field scattered by one square dielectric inclusion. The animation is the sole result; detector traces are covered in the Measurements section.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Measure a transverse line of the field 2 µm beyond a square. Compare the line with a vacuum reference to distinguish the effect of the square from the finite width of the illuminating source.">
 
 .. only:: html
 
@@ -139,7 +140,7 @@ the reflected and transmitted flux to the incident spectrum.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Square Scatterer</div>
+      <div class="sphx-glr-thumbnail-title">Scan the field behind a square inclusion</div>
     </div>
 
 

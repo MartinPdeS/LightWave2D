@@ -26,11 +26,13 @@ nearby ring. The coupling gap is measured between the material edges. A
 single illumination wavelength reveals whether the ring is excited; locating
 a resonance requires measuring its response across wavelength.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-47
+.. GENERATED FROM PYTHON SOURCE LINES 10-48
 
 .. code-block:: Python
 
 
+
+    import matplotlib.pyplot as plt
     from TypedUnit import ureg
     from LightWave2D import Material
     from LightWave2D.experiment import Experiment
@@ -59,7 +61,7 @@ a resonance requires measuring its response across wavelength.
         width=ring_width,
         material=glass,
     )
-    experiment.add_pml(width="10%", sigma_max=5000 * ureg.siemens / ureg.meter)
+    experiment.add_cpml(thickness=12)
     experiment.add_guided_mode_source(
         position_0=(4 * um, 1.5 * um),
         position_1=(4 * um, 4.5 * um),
@@ -70,17 +72,16 @@ a resonance requires measuring its response across wavelength.
 
 
 
-
 .. rst-class:: sphx-glr-script-out
 
  .. code-block:: none
 
 
-    GuidedModeSource(grid=<LightWave2D.grid.Grid object at 0x74343e733830>, position_0=(<Quantity(4, 'micrometer')>, <Quantity(1.5, 'micrometer')>), position_1=(<Quantity(4, 'micrometer')>, <Quantity(4.5, 'micrometer')>), wavelength=<Quantity(1.55, 'micrometer')>, mode_index=0, direction=1, power=<Quantity(1.0, 'watt / meter')>)
+    GuidedModeSource(grid=<LightWave2D.grid.Grid object at 0x7bd2e3c1e5f0>, position_0=(<Quantity(4, 'micrometer')>, <Quantity(1.5, 'micrometer')>), position_1=(<Quantity(4, 'micrometer')>, <Quantity(4.5, 'micrometer')>), wavelength=<Quantity(1.55, 'micrometer')>, mode_index=0, direction=1, power=<Quantity(1.0, 'watt / meter')>)
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-50
+.. GENERATED FROM PYTHON SOURCE LINES 50-52
 
 .. code-block:: Python
 
@@ -98,13 +99,13 @@ a resonance requires measuring its response across wavelength.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-54
+.. GENERATED FROM PYTHON SOURCE LINES 53-56
 
 The packet must reach the coupler and propagate around a circumference
-of about 20 µm. Keep sparse frames over 190 fs so the movie includes both
+of about 20 µm. Keep sparse frames over 190 fs to capture both
 the early bus field and later circulation.
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-56
+.. GENERATED FROM PYTHON SOURCE LINES 56-58
 
 .. code-block:: Python
 
@@ -117,11 +118,14 @@ the early bus field and later circulation.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-59
+.. GENERATED FROM PYTHON SOURCE LINES 59-64
 
 .. code-block:: Python
 
-    result.plot_frame(time=165 * ureg.femtosecond, quantity="abs_ez")
+    result.plot_frame(
+        time=165 * ureg.femtosecond, quantity="abs_ez", colormap="magma", enhance_contrast=2
+    )
+    plt.show()
 
 
 
@@ -132,44 +136,24 @@ the early bus field and later circulation.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 640x480 with 2 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-63
+.. GENERATED FROM PYTHON SOURCE LINES 65-73
 
-Compare the early and late frames around the lower edge of the ring. When
-changing the gap, check the rasterized layout and repeat on a finer grid:
-here the nominal gap is only three cells wide.
+The display clips magnitudes above half the peak to reveal the weaker
+field in the ring. The saved field values retain their original scale.
+To animate the stored frames locally, run the following line. Set
+``save_as`` to a new GIF path to export a copy.
 
-.. GENERATED FROM PYTHON SOURCE LINES 63-66
+.. code-block:: python
 
-.. code-block:: Python
-
-    animation = result.render_propagation(
-        skip_frame=1, enhance_contrast=2, save_as="resonator.gif", fps=20
-    )
-
-
-
-.. image-sg:: /gallery/extra/images/sphx_glr_resonator_003.png
-   :alt: resonator
-   :srcset: /gallery/extra/images/sphx_glr_resonator_003.png
-   :class: sphx-glr-single-img
-
-
-
-
+   animation = result.render_propagation(skip_frame=1, enhance_contrast=2, fps=20)
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 13.603 seconds)
+   **Total running time of the script:** (0 minutes 7.193 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_resonator.py:

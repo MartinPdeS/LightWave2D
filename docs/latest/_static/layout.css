@@ -87,3 +87,10 @@ html {
     height: auto;
     filter: none;
 }
+
+.example-preview .sd-card-img-top {
+    height: clamp(10rem, 19vw, 15rem);
+    object-fit: contain;
+    padding: 0.75rem;
+    background: white;
+}

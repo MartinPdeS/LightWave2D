@@ -1,61 +1,65 @@
 """
-Circular Scatterer
-==================
+Separate an incident pulse from the scattered field
+===================================================
 
-This example demonstrates the setup and execution of a circular scatterer experiment using LightWave2D.
-We will define the simulation grid, add a circular scatterer and a line source, apply a perfectly matched layer (PML), run the simulation, and visualize the results.
+What part of a field map comes from the circle? Run the experiment once
+in vacuum and once with glass. Subtract the signed fields at the same time
+to reveal the wave traveling back toward the source.
 """
 
-# %%
-# Importing the necessary packages
+import matplotlib.pyplot as plt
+import numpy as np
 from TypedUnit import ureg
-from LightWave2D import colormaps
-
-from LightWave2D.grid import Grid
 from LightWave2D.experiment import Experiment
+from LightWave2D.grid import Grid
 
-grid = Grid(
-    resolution=0.2 * ureg.micrometer,
-    size_x=52 * ureg.micrometer,
-    size_y=40 * ureg.micrometer,
-    n_steps=800,
-)
-
+um = ureg.micrometer
+grid = Grid(resolution=0.1 * um, size_x=18 * um, size_y=12 * um)
 experiment = Experiment(grid=grid)
-
-scatterer = experiment.add_circle(
-    position=("50%", "50%"),  # Center position of the scatterer
-    epsilon_r=2.5,  # Relative permittivity of the scatterer
-    radius=4 * ureg.micrometer,
-    sigma=0 * (ureg.siemens / ureg.meter),  # Conductivity of the scatterer
+experiment.add_cpml(thickness=12)
+experiment.add_line_pulse(
+    position_0=(3 * um, 2 * um),
+    position_1=(3 * um, 10 * um),
+    duration=2 * ureg.femtosecond,
+    delay=8 * ureg.femtosecond,
+    amplitude=1,
 )
-
-source = experiment.add_line_pulse(
-    duration=10 * ureg.femtosecond,
-    position_0=("30%", "60%"),  # Starting position of the source
-    position_1=("30%", "40%"),  # Ending position of the source
-    amplitude=1,  # Amplitude of the source
-    delay=0 * ureg.femtosecond,
-)
-
-experiment.add_pml(
-    order=1,  # Order of the PML polynomial profile
-    width="20%",  # Width of the PML region as a percentage of grid size
-    sigma_max=10_000 * (ureg.siemens / ureg.meter),  # Maximum conductivity for the PML
-)
+settings = dict(duration=38 * ureg.femtosecond, field_every=10)
+reference = experiment.run(**settings)
+experiment.add_circle(position=(9 * um, 6 * um), radius=2 * um, epsilon_r=2.25)
+sample = experiment.run(**settings)
 
 # %%
-experiment.plot()
-
-# %%
-experiment.run()
-
-# %%
-# Render an animation of the field propagation over time
-animation = experiment.render_propagation(
-    skip_frame=5,  # Number of frames to skip in the animation
-    colormap=colormaps.polytechnique_blue_black_red,  # Colormap for the animation
-    enhance_contrast=4,  # Enhance contrast for better visualization
-    save_as="./circular_scatterer_propagation.gif",  # Save the animation as a GIF file
-    fps=30,
+# Compare the last common frame on one symmetric color scale. The dashed
+# outline locates the circle, including its intended position in the control.
+np.testing.assert_array_equal(
+    reference.recorded_time_stamp.magnitude, sample.recorded_time_stamp.magnitude
 )
+incident = reference.Ez_t[-1]
+total = sample.Ez_t[-1]
+fields = [incident, total, total - incident]
+limit = np.max(np.abs(fields))
+figure, panels = plt.subplots(
+    1, 3, figsize=(10, 3.2), sharey=True, layout="constrained"
+)
+for panel, values, title in zip(panels, fields, ["Vacuum", "With glass", "Difference"]):
+    image = panel.pcolormesh(
+        grid.x_stamp.to("µm").magnitude,
+        grid.y_stamp.to("µm").magnitude,
+        values.T,
+        cmap="RdBu_r",
+        vmin=-limit,
+        vmax=limit,
+        shading="auto",
+    )
+    panel.add_patch(plt.Circle((9, 6), 2, fill=False, linestyle="--", color="0.3"))
+    panel.set(title=title, xlabel="x (µm)", aspect="equal")
+panels[0].set_ylabel("y (µm)")
+figure.colorbar(image, ax=panels, label="Signed field (solver units)", shrink=0.8)
+figure.suptitle(f"Pulse at {sample.recorded_time_stamp[-1].to('fs').magnitude:.1f} fs")
+plt.show()
+
+# %%
+# In the difference map the missing incident pulse also leaves a feature
+# downstream. To measure outward scattered power, subtract both electric
+# and magnetic fields on a closed contour as in :doc:`reference_flux`.

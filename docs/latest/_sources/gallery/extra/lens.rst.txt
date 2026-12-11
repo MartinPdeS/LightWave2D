@@ -26,11 +26,13 @@ past its exit surface. The incident wavefront spans the lens aperture. The
 stored time window includes propagation from the source, through the glass
 and into the region where the transmitted wavefront narrows.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-33
+.. GENERATED FROM PYTHON SOURCE LINES 10-35
 
 .. code-block:: Python
 
 
+
+    import matplotlib.pyplot as plt
     from TypedUnit import ureg
     from LightWave2D import Material
     from LightWave2D.experiment import Experiment
@@ -51,22 +53,16 @@ and into the region where the transmitted wavefront narrows.
         wavelength=1.55 * um,
         amplitude=1,
     )
-    experiment.add_pml(width="10%", sigma_max=5000 * ureg.siemens / ureg.meter)
+    experiment.add_cpml(thickness=12)
 
 
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <LightWave2D.pml.PML object at 0x74343e2d27b0>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-36
+.. GENERATED FROM PYTHON SOURCE LINES 37-39
 
 .. code-block:: Python
 
@@ -84,13 +80,13 @@ and into the region where the transmitted wavefront narrows.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-40
+.. GENERATED FROM PYTHON SOURCE LINES 40-43
 
 A 100 fs exposure lets light travel about 30 µm in vacuum. Inspect the field
 after it has crossed the lens. This is the instantaneous electric field;
 positive and negative lobes alternate as the optical phase evolves.
 
-.. GENERATED FROM PYTHON SOURCE LINES 40-42
+.. GENERATED FROM PYTHON SOURCE LINES 43-45
 
 .. code-block:: Python
 
@@ -103,11 +99,12 @@ positive and negative lobes alternate as the optical phase evolves.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-45
+.. GENERATED FROM PYTHON SOURCE LINES 46-49
 
 .. code-block:: Python
 
-    result.plot_frame(time=85 * ureg.femtosecond)
+    result.plot_frame(colormap="RdBu_r", time=85 * ureg.femtosecond)
+    plt.show()
 
 
 
@@ -118,44 +115,22 @@ positive and negative lobes alternate as the optical phase evolves.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 640x480 with 2 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-49
+.. GENERATED FROM PYTHON SOURCE LINES 50-56
 
-Animate every recorded frame. To estimate a focal position quantitatively,
-sample a wavelength-resolved field along the optical axis and compare it
-with an empty-domain run at the same illumination.
+To animate the stored frames locally, run the following line. Set
+``save_as`` to a new GIF path to export a copy.
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-52
+.. code-block:: python
 
-.. code-block:: Python
-
-    animation = result.render_propagation(
-        skip_frame=1, enhance_contrast=2, save_as="lens.gif", fps=20
-    )
-
-
-
-.. image-sg:: /gallery/extra/images/sphx_glr_lens_003.png
-   :alt: lens
-   :srcset: /gallery/extra/images/sphx_glr_lens_003.png
-   :class: sphx-glr-single-img
-
-
-
-
+   animation = result.render_propagation(skip_frame=1, enhance_contrast=2, fps=20)
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 9.755 seconds)
+   **Total running time of the script:** (0 minutes 4.614 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_lens.py:

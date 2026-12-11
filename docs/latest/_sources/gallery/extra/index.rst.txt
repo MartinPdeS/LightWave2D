@@ -5,10 +5,10 @@
 Optical components
 ------------------
 
-Use :doc:`lens` to follow a wavefront across a convex lens and
-:doc:`waveguide` to explore a straight dielectric guide.
-:doc:`guided_mode_power` compares two incident modes at the same requested
-power. :doc:`resonator` shows where the guided field couples to a nearby ring.
+:doc:`lens` shows how a curved dielectric changes an incident wavefront.
+:doc:`waveguide` compares the shape of a guided mode at two distances.
+Use :doc:`guided_mode_power` for absolute power and direction, then
+:doc:`resonator` to see the field coupled into a ring.
 
 
 .. raw:: html
@@ -75,7 +75,7 @@ power. :doc:`resonator` shows where the guided field couples to a nearby ring.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Observe guided propagation in one straight dielectric waveguide. The animation is the single result of this example.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Launch the fundamental mode toward positive x and inspect the amplitude across the core at two distances. Normalize each transverse cut separately to compare shape even when the wave reaches one section later.">
 
 .. only:: html
 
@@ -86,7 +86,7 @@ power. :doc:`resonator` shows where the guided field couples to a nearby ring.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Waveguide</div>
+      <div class="sphx-glr-thumbnail-title">Trace a guided mode along a dielectric strip</div>
     </div>
 
 

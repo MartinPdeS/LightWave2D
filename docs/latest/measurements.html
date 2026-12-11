@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Spectra and power-flux monitors &#8212; LightWave2D 0.11.8 documentation</title>
+    <title>Spectra and power-flux monitors &#8212; LightWave2D 0.12.0 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=95318798" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=9b6bb9a3" />
+    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=393d37e8" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=50cfaedc"></script>
+    <script src="_static/documentation_options.js?v=b7cb6ee7"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.8" />
+  <meta name="docsearch:version" content="0.12.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.11.8 documentation - Home"/>
-    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.11.8 documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.12.0 documentation - Home"/>
+    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.12.0 documentation - Home"/>
   
   
 </a></div>
@@ -483,6 +483,7 @@
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Spectra and power-flux monitors</a></li>
 
 
+
 <li class="toctree-l1"><a class="reference internal" href="guided_propagation.html">Launching guided modes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
 </ul></div>
@@ -594,7 +595,8 @@ downstream of the structure, outside sources and absorbing layers:</p>
     <span class="n">duration</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">femtosecond</span><span class="p">,</span>
     <span class="n">delay</span><span class="o">=</span><span class="mi">6</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">femtosecond</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">experiment</span><span class="o">.</span><span class="n">add_pml</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="s2">"10%"</span><span class="p">,</span> <span class="n">sigma_max</span><span class="o">=</span><span class="mi">5000</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">)</span>
+<span class="n">experiment</span><span class="o">.</span><span class="n">add_cpml</span><span class="p">(</span><span class="n">thickness</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">box</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">add_flux_box</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="p">(</span><span class="s2">"40%"</span><span class="p">,</span> <span class="s2">"25%"</span><span class="p">),</span> <span class="n">upper</span><span class="o">=</span><span class="p">(</span><span class="s2">"70%"</span><span class="p">,</span> <span class="s2">"75%"</span><span class="p">))</span>
 <span class="n">upstream</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">add_flux_monitor</span><span class="p">(</span>
     <span class="n">position_0</span><span class="o">=</span><span class="p">(</span><span class="s2">"30%"</span><span class="p">,</span> <span class="s2">"20%"</span><span class="p">),</span> <span class="n">position_1</span><span class="o">=</span><span class="p">(</span><span class="s2">"30%"</span><span class="p">,</span> <span class="s2">"80%"</span><span class="p">),</span> <span class="n">normal</span><span class="o">=</span><span class="mi">1</span>
 <span class="p">)</span>
@@ -609,6 +611,16 @@ downstream of the structure, outside sources and absorbing layers:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">experiment</span><span class="o">.</span><span class="n">add_circle</span><span class="p">(</span>
     <span class="n">position</span><span class="o">=</span><span class="p">(</span><span class="s2">"55%"</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">),</span> <span class="n">radius</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">um</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="n">Material</span><span class="p">(</span><span class="n">refractive_index</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sample</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">store_fields</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">spectrum</span> <span class="o">=</span> <span class="n">sample</span><span class="o">.</span><span class="n">broadband</span><span class="p">(</span>
+    <span class="n">reference</span><span class="o">=</span><span class="n">reference</span><span class="p">,</span> <span class="n">upstream</span><span class="o">=</span><span class="n">upstream</span><span class="p">,</span> <span class="n">downstream</span><span class="o">=</span><span class="n">downstream</span><span class="p">,</span> <span class="n">box</span><span class="o">=</span><span class="n">box</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.01</span>
+<span class="p">)</span>
+<span class="n">incident</span> <span class="o">=</span> <span class="n">spectrum</span><span class="o">.</span><span class="n">incident</span>
+<span class="n">baseline</span> <span class="o">=</span> <span class="n">spectrum</span><span class="o">.</span><span class="n">baseline</span>
+<span class="n">reflection</span> <span class="o">=</span> <span class="n">spectrum</span><span class="o">.</span><span class="n">reflection</span>
+<span class="n">transmission</span> <span class="o">=</span> <span class="n">spectrum</span><span class="o">.</span><span class="n">transmission</span>
 
 </pre></div>
 </div>
@@ -638,6 +650,17 @@ out-of-plane length when source amplitudes represent V/m. They are Fourier-bin
 powers, not a power spectral density; pulse spectra are most useful normalized
 to a matching reference run.</p>
 </section>
+<section id="scattered-power-through-a-closed-box">
+<h1>Scattered power through a closed box<a class="headerlink" href="#scattered-power-through-a-closed-box" title="Link to this heading">#</a></h1>
+<p>Use <code class="docutils literal notranslate"><span class="pre">add_flux_box(lower=...,</span> <span class="pre">upper=...)</span></code> before the reference run. Place the
+scatterer inside the box and keep all sources and absorbing layers outside.
+The four lines use outward normals. The <code class="docutils literal notranslate"><span class="pre">broadband</span></code> method subtracts the
+reference fields on each edge before integrating the scattered flux and
+divides the sum by the upstream reference power. The returned
+<code class="docutils literal notranslate"><span class="pre">spectrum.scattering</span></code> is a dimensionless ratio for that illumination and
+aperture. It includes backscatter, so adding it to reflection and transmission
+would double count power. Omitting the box leaves this value as <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</section>
 
 
 
@@ -666,6 +689,7 @@ to a matching reference run.</p>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Spectra and power-flux monitors</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-time-trace-to-a-spectrum">From a time trace to a spectrum</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#measure-reflected-and-transmitted-power">Measure reflected and transmitted power</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#scattered-power-through-a-closed-box">Scattered power through a closed box</a></li>
 </ul>
 
   </nav></div>

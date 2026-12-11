@@ -8,6 +8,8 @@ during a single run. Use a point detector inside the rectangle to check the
 amplitude and phase independently.
 """
 
+# sphinx_gallery_thumbnail_number = 2
+
 import matplotlib.pyplot as plt
 import numpy as np
 from TypedUnit import ureg
@@ -22,7 +24,7 @@ for height, wavelength in zip(("35%", "65%"), wavelengths):
     experiment.add_point_source(
         position=("35%", height), wavelength=wavelength, amplitude=1.0
     )
-experiment.add_pml(width="12%", sigma_max=5000 * ureg.siemens / ureg.meter)
+experiment.add_cpml(thickness=12)
 
 # %%
 # Include the emitters and a downstream observation point. Field maps use
@@ -31,7 +33,6 @@ monitor = experiment.add_field_monitor(
     wavelengths=wavelengths, position_0=("20%", "20%"), position_1=("80%", "80%")
 )
 probe = experiment.add_point_detector(position=("55%", "center"))
-
 # %%
 experiment.plot()
 
