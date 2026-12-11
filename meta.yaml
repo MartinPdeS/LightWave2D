@@ -1,6 +1,6 @@
 package:
   name: lightwave2d
-  version: "0.11.8"
+  version: "0.12.0"
 
 source:
   path: .
