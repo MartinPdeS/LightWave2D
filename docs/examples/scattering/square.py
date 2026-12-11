@@ -1,58 +1,57 @@
 """
-Square Scatterer
-================
+Scan the field behind a square inclusion
+========================================
 
-Observe the field scattered by one square dielectric inclusion. The animation is
-the sole result; detector traces are covered in the Measurements section.
+Measure a transverse line of the field 2 µm beyond a square. Compare
+the line with a vacuum reference to distinguish the effect of the square
+from the finite width of the illuminating source.
 """
 
-# %%
+import matplotlib.pyplot as plt
+import numpy as np
 from TypedUnit import ureg
-from LightWave2D import colormaps
-
-from LightWave2D.grid import Grid
 from LightWave2D.experiment import Experiment
+from LightWave2D.grid import Grid
 
-grid = Grid(
-    resolution=0.1 * ureg.micrometer,  # Grid resolution
-    size_x=32 * ureg.micrometer,  # Grid size in the x direction
-    size_y=16 * ureg.micrometer,  # Grid size in the y direction
-    n_steps=500,
-)
-
+um = ureg.micrometer
+grid = Grid(resolution=0.1 * um, size_x=18 * um, size_y=12 * um)
 experiment = Experiment(grid=grid)
-
-scatterer = experiment.add_square(
-    position=("25%", "50%"),  # Center position of the scatterer
-    epsilon_r=2,  # Relative permittivity of the scatterer
-    side_length=5 * ureg.micrometer,  # Side length of the square scatterer
+experiment.add_cpml(thickness=12)
+experiment.add_line_source(
+    position_0=(3 * um, 2 * um),
+    position_1=(3 * um, 10 * um),
+    amplitude=1,
+    wavelength=1.55 * um,
 )
-
-source = experiment.add_line_source(
-    wavelength=1550 * ureg.nanometer,  # Wavelength of the source
-    position_0=("10%", "100%"),  # Starting position of the source
-    position_1=("10%", "0%"),  # Ending position of the source
-    amplitude=10,  # Amplitude of the source
+monitor = experiment.add_field_monitor(
+    position_0=(4 * um, 2 * um), position_1=(16 * um, 10 * um), wavelengths=1.55 * um
 )
-
-experiment.add_pml(
-    order=1,  # Order of the PML polynomial profile
-    width="10%",  # Width of the PML region as a percentage of grid size
-    sigma_max=5000 * ureg.siemens / ureg.meter,  # Maximum conductivity for the PML
-)
+settings = dict(duration=120 * ureg.femtosecond, store_fields=False)
+vacuum = experiment.run(**settings).field_map(monitor)
+experiment.add_square(position=(8 * um, 6 * um), side_length=4 * um, epsilon_r=2)
+glass = experiment.run(**settings).field_map(monitor)
 
 # %%
-experiment.plot()
-
-# %%
-experiment.run()
-
-# %%
-# Animate square-scatterer propagation.
-animation = experiment.render_propagation(
-    skip_frame=5,  # Number of frames to skip in the animation
-    colormap=colormaps.polytechnique_blue_black_red,  # Colormap for the animation
-    enhance_contrast=8,  # Enhance contrast for better visualization
-    save_as="./square_scatterer.gif",  # Save the animation as a GIF file
-    fps=30,
+# Find the nearest recorded column using physical coordinates. Both line
+# profiles use the same Fourier projection and amplitude scale.
+column = np.argmin(abs(glass.x - 12 * um))
+figure, (image, profile) = plt.subplots(1, 2, figsize=(9, 3.6), layout="constrained")
+glass.plot(wavelength=1.55 * um, ax=image)
+image.axvline(glass.x[column].to("µm").magnitude, color="white", linestyle="--")
+for field, label, style in [(vacuum, "Vacuum", "--"), (glass, "Square", "-")]:
+    profile.plot(
+        field.y.to("µm").magnitude, abs(field.ez[0, column]), style, label=label
+    )
+profile.axvspan(4, 8, alpha=0.1, color="0.3", label="Projected width")
+profile.set(
+    xlabel="y (µm)",
+    ylabel="Field amplitude (solver units)",
+    title="Profile at x = 12 µm",
 )
+profile.legend()
+plt.show()
+
+# %%
+# The shaded interval projects the square onto the scan. Peaks outside
+# that interval show why a single on-axis detector cannot capture the
+# entire diffraction pattern.

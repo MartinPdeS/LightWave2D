@@ -12,7 +12,13 @@ from LightWave2D.source import Pulse
 
 
 def plane(
-    dx=1.0, dielectric=False, absorbing=False, boundary=False, monitor=False, axis=0
+    dx=1.0,
+    dielectric=False,
+    absorbing=False,
+    boundary=False,
+    monitor=False,
+    axis=0,
+    cpml=0,
 ):
     nx = int(260 / dx)
     steps = int(360 / dx)
@@ -49,6 +55,7 @@ def plane(
     sim._cpp_set_geometry_mesh(
         eps, zero, zero, sigma if axis == 0 else zero, sigma if axis == 1 else zero, 1.0
     )
+    sim._cpp_set_cpml(thickness=cpml, speed=1.0)
     sim._cpp_set_sources([Pulse(1.0, 6.0, 24.0, indexes)])
     flux_data = np.empty((steps, len(locations), 2))
     if monitor:
@@ -100,3 +107,40 @@ def test_absorbing_boundary_reduces_returning_pulse():
     bare_reflection = np.max(np.abs(bare[window]))
     assert bare_reflection > 0.95
     assert np.max(np.abs(absorbed[window])) < 0.3 * bare_reflection
+
+
+def boundary_return(*, axis, thickness):
+    """Measure peak CPML return relative to a bare wall.
+
+    Parameters
+    ----------
+    axis : int
+        Propagation direction, 0 for x and 1 for y.
+    thickness : int
+        CPML depth in cells.
+
+    Returns
+    -------
+    float
+        Dimensionless peak electric field ratio, including early echoes.
+    """
+    times, bare = plane(boundary=True, axis=axis)
+    _, absorbed = plane(boundary=True, axis=axis, cpml=thickness)
+    # Before the wall echo, subtraction removes the incident pulse tail.
+    early = times < 100
+    wall = np.max(np.abs(bare[~early]))
+    assert wall > 0.95
+    return (
+        max(
+            np.max(np.abs(absorbed[early] - bare[early])),
+            np.max(np.abs(absorbed[~early])),
+        )
+        / wall
+    )
+
+
+def test_cpml_return_below_minus_sixty_db():
+    """Bound the reflected amplitude in both directions on rectangular grids."""
+    for axis in (0, 1):
+        for thickness in (20, 49):
+            assert boundary_return(axis=axis, thickness=thickness) < 1e-3

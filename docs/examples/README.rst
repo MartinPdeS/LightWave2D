@@ -1,7 +1,7 @@
-Examples
-========
+Examples and benchmarks
+=======================
 
-Use the scattering examples to build dielectric layouts and compare their
-responses. The detector examples follow a measurement from acquisition to
-analysis. The optical component examples show how to illuminate a lens,
-launch a waveguide mode and couple a bus to a ring.
+Run each Python file independently. Begin with
+``detector/first_measurement.py`` for a field snapshot and a probe trace.
+Explore ``scattering/`` for reference subtraction, ``extra/`` for lenses and
+waveguides, and ``validation/`` for numerical checks against known results.

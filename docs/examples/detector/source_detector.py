@@ -1,66 +1,75 @@
 """
-Field-history detector trace
-============================
+Find a detector sample in a field snapshot
+==========================================
 
-Record a point-detector trace while retaining the field history. The example's
-single outcome is the detector signal; use ``detector_only.py`` when field
-frames are not needed.
+Can a point trace reproduce the value in a saved frame? Record a short
+pulse at every step and save the full field every eighth step. Compare the
+probe with the corresponding pixel at every shared timestamp.
 """
 
-# %%
-# Importing the necessary packages
 import matplotlib.pyplot as plt
+import numpy as np
 from TypedUnit import ureg
 from LightWave2D.grid import Grid
 from LightWave2D.experiment import Experiment
 
-# %%
-# Define the simulation grid
-grid = Grid(
-    resolution=0.1 * ureg.micrometer,
-    size_x=60 * ureg.micrometer,
-    size_y=30 * ureg.micrometer,
-    n_steps=300,
-)
-
-# Initialize the experiment with the defined grid
+um = ureg.micrometer
+grid = Grid(resolution=0.075 * um, size_x=15 * um, size_y=9 * um)
 experiment = Experiment(grid=grid)
-
-# %%
-# Add a point source to the experiment
-source = experiment.add_point_source(
-    wavelength=[1310] * ureg.nanometer,
-    position=("10%", "50%"),  # Position of the source
-    amplitude=10e10,  # Amplitude of the source
+experiment.add_cpml(thickness=15)
+experiment.add_point_pulse(
+    position=(3 * um, 4.5 * um),
+    amplitude=1,
+    duration=1.5 * ureg.femtosecond,
+    delay=6 * ureg.femtosecond,
 )
+probe = experiment.add_point_detector(position=(9 * um, 5.25 * um))
+result = experiment.run(duration=34 * ureg.femtosecond, field_every=8)
+trace = result.trace(probe)
 
 # %%
-# Add a point detector to the experiment
-detector = experiment.add_point_detector(
-    position=("40%", "50%")  # Position of the detector
+# Field history has axes (time, x, y). The unequal probe coordinates make
+# an axis swap visible. Transpose only when plotting against x and y.
+pixels = result.Ez_t[:, probe.p0.x_index, probe.p0.y_index]
+np.testing.assert_array_equal(pixels, trace.ez[::8])
+frames = result.recorded_time_stamp.to("fs").magnitude
+figure, (snapshot, signal) = plt.subplots(1, 2, figsize=(9, 3.3), layout="constrained")
+limit = abs(result.Ez_t[-1]).max()
+image = snapshot.pcolormesh(
+    grid.x_stamp.to("µm").magnitude,
+    grid.y_stamp.to("µm").magnitude,
+    result.Ez_t[-1].T,
+    cmap="RdBu_r",
+    shading="auto",
+    vmin=-limit,
+    vmax=limit,
 )
-
-# %%
-# Add a perfectly matched layer (PML) to absorb boundary reflections
-experiment.add_pml(
-    order=1,  # Order of the PML polynomial profile
-    width="10%",  # Width of the PML region as a percentage of grid size
-    sigma_max=5000 * (ureg.siemens / ureg.meter),  # Maximum conductivity for the PML
+snapshot.plot(
+    grid.x_stamp[probe.p0.x_index].to("µm").magnitude,
+    grid.y_stamp[probe.p0.y_index].to("µm").magnitude,
+    "ko",
+    markerfacecolor="white",
+    label="Probe",
 )
-
-# %%
-experiment.plot()
-
-# %%
-# Retain the field history while acquiring the detector trace.
-result = experiment.run()
-
-# %%
-# Plot the recorded detector signal against physical time.
-trace = result.trace(detector)
-
-# %%
-figure, axes = plt.subplots()
-axes.plot(trace.time.to("femtosecond").magnitude, trace.ez)
-axes.set(xlabel="Time (fs)", ylabel="Electric field (solver units)")
+snapshot.set(
+    aspect="equal",
+    xlabel="x (µm)",
+    ylabel="y (µm)",
+    title=f"Signed field at {frames[-1]:.1f} fs",
+)
+snapshot.legend(loc="lower right")
+signal.plot(trace.time.to("fs").magnitude, trace.ez, color="#006b83", label="Detector")
+signal.plot(
+    frames, pixels, "o", ms=4, color="#bb4d17", fillstyle="none", label="Stored pixel"
+)
+signal.set(
+    xlabel="Time (fs)",
+    ylabel="Electric field (solver units)",
+    title="Same cell, two sampling rates",
+)
+signal.legend()
 plt.show()
+
+# %%
+# Every circle lies on the continuous trace. The detector resolves the peak
+# between frames without requiring eight times as much field storage.

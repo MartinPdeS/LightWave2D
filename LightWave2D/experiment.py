@@ -45,6 +45,7 @@ class Experiment(interface_simulator.FDTDSimulator):
         self.recorded_time_stamp = None
         self.epsilon = numpy.ones(self.grid.shape) * Physics.epsilon_0
         self.pml = None
+        self.cpml_thickness = 0
 
         super().__init__()
 
@@ -105,6 +106,26 @@ class Experiment(interface_simulator.FDTDSimulator):
 
         return wrapper
 
+    def add_cpml(self, *, thickness: int = 20) -> None:
+        """Replace the boundary treatment with convolutional PML on all sides.
+
+        Parameters
+        ----------
+        thickness : int
+            Cells per edge. Leave at least three interior cells and keep
+            sources and measurements outside the absorbing strips.
+        """
+        if (
+            isinstance(thickness, bool)
+            or not isinstance(thickness, (int, numpy.integer))
+            or not 1 <= thickness <= (min(self.grid.shape) - 3) // 2
+        ):
+            raise ValueError(
+                "CPML thickness must be a positive cell count leaving three interior cells."
+            )
+        self.cpml_thickness = int(thickness)
+        self.pml = None
+
     def add_pml(
         self,
         *,
@@ -134,6 +155,7 @@ class Experiment(interface_simulator.FDTDSimulator):
             sigma_max=sigma_max,
             order=order,
         )
+        self.cpml_thickness = 0
         return self.pml
 
     @add_to_component
@@ -914,6 +936,39 @@ class Experiment(interface_simulator.FDTDSimulator):
             direction=direction,
             power=power,
         )
+
+    def add_flux_box(self, *, lower, upper) -> tuple[FluxMonitor, ...]:
+        """Record outward flux on a rectangle enclosing a scatterer.
+
+        Parameters
+        ----------
+        lower, upper : tuple
+            Lower left and upper right (x, y) corners in grid coordinates.
+            Keep the source outside and use a homogeneous exterior.
+
+        Returns
+        -------
+        tuple of FluxMonitor
+            Left, right, bottom and top edges with outward normals.
+        """
+        left, bottom = lower
+        right, top = upper
+        edges = tuple(
+            FluxMonitor(grid=self.grid, position_0=start, position_1=end, normal=normal)
+            for start, end, normal in (
+                (lower, (left, top), -1),
+                ((right, bottom), upper, 1),
+                (lower, (right, bottom), -1),
+                ((left, top), upper, 1),
+            )
+        )
+        if (
+            edges[0].p0.x_index >= edges[1].p0.x_index
+            or edges[2].p0.y_index >= edges[3].p0.y_index
+        ):
+            raise ValueError("Flux box corners must increase along both axes.")
+        self.flux_monitors.extend(edges)
+        return edges
 
     def add_flux_monitor(
         self,

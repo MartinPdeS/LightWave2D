@@ -54,7 +54,16 @@ A curved interface therefore changes in discrete steps as the grid is refined.
 In a lossless nonmagnetic material, the local wavelength is the vacuum
 wavelength divided by the square root of the relative permittivity.
 
-The boundary layer grades the conductivity toward the edges. Its width is a
+Use ``experiment.add_cpml(thickness=20)`` for a convolutional perfectly
+matched layer on all four edges. Thickness counts cells per edge. Each
+direction has a separate convolution history for the electric and magnetic
+curl terms, sampled at the staggered field positions. The layer uses cubic
+grading, a frequency shift and unit stretching factor. Keep the source,
+probes and scattering structures in the interior. Increase the thickness
+and compare the observable of interest to check convergence.
+See :doc:`validation` for measured normal-incidence returns.
+
+The older ``add_pml()`` boundary layer grades the conductivity toward the edges. Its width is a
 percentage of each axis, so a rectangular domain can have different physical
 layer thicknesses along x and y. Components that extend into the layer can
 overwrite its conductivity within their masks.

@@ -7,6 +7,8 @@ as a pulse crosses the domain. Keep a sparse field history so that a detector
 measurement can also be located in the field map.
 """
 
+# sphinx_gallery_thumbnail_number = 2
+
 # %%
 # Define the domain
 from TypedUnit import ureg
@@ -36,7 +38,7 @@ experiment.add_circle(
     position=("50%", "center"), radius=1 * ureg.micrometer, epsilon_r=2.25
 )
 probe = experiment.add_point_detector(position=("75%", "center"))
-experiment.add_pml(width="12%", sigma_max=5000 * ureg.siemens / ureg.meter)
+experiment.add_cpml(thickness=12)
 
 # %%
 experiment.plot()
@@ -49,8 +51,18 @@ assert result.Ez_t.shape == (30, 128, 64)
 assert trace.time.shape == trace.ez.shape == (240,)
 
 # %%
+# Locate the pulse as it passes the probe. The requested time is rounded
+# to the nearest stored frame.
+
+# %%
+result.plot_frame(colormap="RdBu_r", time=36 * ureg.femtosecond)
+plt.show()
+
+# %%
 # Inspect the signed electric field
 figure, axes = plt.subplots()
 axes.plot(trace.time.to("femtosecond").magnitude, trace.ez)
+axes.axvline(36, color="0.35", linestyle=":", label="Snapshot request")
+axes.legend()
 axes.set(xlabel="Time (fs)", ylabel="Electric field (solver units)")
 plt.show()

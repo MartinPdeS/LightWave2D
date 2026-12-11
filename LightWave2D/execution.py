@@ -138,6 +138,9 @@ def run(
         time_stamp=times.to("second").magnitude,
     )
 
+    self._cpp_set_cpml(
+        thickness=self.cpml_thickness, speed=Physics.c.to("meter/second").magnitude
+    )
     self._cpp_set_geometry_mesh(
         epsilon=epsilon.to("farad/meter").magnitude,
         n2=(epsilon * 0)

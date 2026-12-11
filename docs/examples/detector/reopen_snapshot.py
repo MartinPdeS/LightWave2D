@@ -7,6 +7,8 @@ session. Write every eighth field frame to disk, keep dense probe samples
 during the run, and check what survives when the field file is reopened.
 """
 
+# sphinx_gallery_thumbnail_number = 2
+
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import matplotlib.pyplot as plt
@@ -26,7 +28,7 @@ experiment.add_point_pulse(
     duration=1.5 * ureg.femtosecond,
 )
 probe = experiment.add_point_detector(position=("60%", "center"))
-experiment.add_pml(width="12%", sigma_max=5000 * ureg.siemens / ureg.meter)
+experiment.add_cpml(thickness=12)
 
 # %%
 experiment.plot()
@@ -50,7 +52,7 @@ with TemporaryDirectory() as directory:
         f"{len(original.trace(probe).ez)} detector samples; {len(reopened.Ez_t)} field frames"
     )
     print(f"Nearest stored time: {stored_time.to('fs'):.2f~P}")
-    reopened.plot_frame(time=requested)
+    reopened.plot_frame(colormap="RdBu_r", time=requested)
     plt.show()
     # Release both memory maps before the temporary files are removed on Windows.
     del reopened, original, experiment

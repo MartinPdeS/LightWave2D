@@ -12,8 +12,8 @@ A package for finite-difference time-domain simulation of light propagation.
 |mps-conda| |mps-conda-downloads| |mps-conda-release|
 
 Set the grid, material boundaries, source, and absorbing layers to model propagation
-of an electromagnetic pulse in two dimensions. The circular-scatterer example shows
-the incident and scattered waves evolving together.
+of an electromagnetic wave in two dimensions. The circular-scatterer example shows
+how the wavefront changes as it crosses a dielectric inclusion.
 
 See the `usage guide <https://github.com/MartinPdeS/LightWave2D/blob/HEAD/USAGE.rst>`__ for further examples and implementation details.
 
@@ -39,61 +39,47 @@ Requires Python ``>=3.10``.
 Scatter a wave from a circular inclusion
 ----------------------------------------
 
-This example demonstrates the setup and execution of a circular scatterer experiment using LightWave2D.
-We will define the simulation grid, add a circular scatterer and a line source, apply a perfectly matched layer (PML), run the simulation, and visualize the results.
+A 1.55 µm wave enters a circle with refractive index 1.5. Look for closer
+wavefronts inside the glass and a curved wavefront beyond the exit surface.
 
 .. code-block:: python
 
-   # %%
-   from LightWave2D.grid import Grid
-   from LightWave2D.experiment import Experiment
-   from LightWave2D import colormaps
+   import matplotlib.pyplot as plt
    from TypedUnit import ureg
+   from LightWave2D import Material
+   from LightWave2D.experiment import Experiment
+   from LightWave2D.grid import Grid
 
-   grid = Grid(
-       resolution=0.03 * ureg.micrometer,
-       size_x=32 * ureg.micrometer,
-       size_y=20 * ureg.micrometer,
-       n_steps=500,
-   )
-
+   # %%
+   # The wavelength in glass is about 1.03 µm. A 0.1 µm cell gives roughly
+   # ten samples per wavelength there, enough for a first qualitative view.
+   um = ureg.micrometer
+   grid = Grid(resolution=0.1 * um, size_x=18 * um, size_y=12 * um)
    experiment = Experiment(grid=grid)
-
-   scatterer = experiment.add_circle(
-       position=("30%", "50%"),  # Center position of the scatterer
-       epsilon_r=1.5,  # Relative permittivity of the scatterer
-       radius=3 * ureg.micrometer,
-       sigma=0 * (ureg.siemens / ureg.meter),  # Conductivity of the scatterer
+   experiment.add_cpml(thickness=12)
+   experiment.add_circle(
+       position=(9 * um, 6 * um), radius=2 * um, material=Material(refractive_index=1.5)
    )
-
-   source = experiment.add_line_source(
-       wavelength=1550 * ureg.nanometer,
-       position_0=("10%", "80%"),  # Starting position of the source
-       position_1=("10%", "20%"),  # Ending position of the source
-       amplitude=10,  # Amplitude of the source
-   )
-
-   experiment.add_pml(
-       order=1,  # Order of the PML polynomial profile
-       width="10%",  # Width of the PML region as a percentage of grid size
-       sigma_max=5000 * (ureg.siemens / ureg.meter),  # Maximum conductivity for the PML
+   experiment.add_line_source(
+       wavelength=1.55 * um,
+       position_0=(3 * um, 2 * um),
+       position_1=(3 * um, 10 * um),
+       amplitude=1,
    )
 
    # %%
-   experiment.plot()
+   # Save every fifth step. Positive and negative lobes show the instantaneous
+   # signed field. The line source has finite height, so its ends also diffract.
+   result = experiment.run(duration=75 * ureg.femtosecond, field_every=5)
+   result.plot_frame(colormap="RdBu_r", time=65 * ureg.femtosecond)
+   plt.show()
 
    # %%
-   result = experiment.run(field_every=5)
-
-   # %%
-   # Render an animation of the field propagation over time
-   animation = result.render_propagation(
-       skip_frame=1,  # Animate every stored field frame
-       colormap=colormaps.polytechnique_blue_black_red,  # Colormap for the animation
-       enhance_contrast=3,  # Enhance contrast for better visualization
-       save_as="./circular_scatterer.gif",  # Save the animation as a GIF file
-       fps=30,
-   )
+   # To save the full sequence, run the following line locally.
+   #
+   # .. code-block:: python
+   #
+   #    animation = result.render_propagation(save_as="circle.gif", fps=20, skip_frame=1)
 
 .. figure:: https://raw.githubusercontent.com/MartinPdeS/LightWave2D/HEAD/docs/images/spherical_scatterer.gif
 

@@ -124,22 +124,37 @@ class FluxRecord:
     spacing: float
     normal: int
 
+    def check_reference(self, *, reference):
+        """Check line geometry and sampling before comparing runs.
+
+        Parameters
+        ----------
+        reference : FluxRecord
+            Baseline record on the same line and time grid.
+
+        Raises
+        ------
+        ValueError
+            If the samples cannot be compared point by point.
+        """
+        if (
+            self.data.shape != reference.data.shape
+            or not np.array_equal(self.indexes, reference.indexes)
+            or self.spacing != reference.spacing
+            or self.normal != reference.normal
+            or not np.array_equal(
+                self.time_stamp.to("second").magnitude,
+                reference.time_stamp.to("second").magnitude,
+            )
+        ):
+            raise ValueError(
+                "Measurement reference must have matching geometry and sampling."
+            )
+
     def spectrum(self, *, window="hann", subtract=None):
         data = self.data
         if subtract is not None:
-            if (
-                data.shape != subtract.data.shape
-                or not np.array_equal(self.indexes, subtract.indexes)
-                or self.spacing != subtract.spacing
-                or self.normal != subtract.normal
-                or not np.array_equal(
-                    self.time_stamp.to("second").magnitude,
-                    subtract.time_stamp.to("second").magnitude,
-                )
-            ):
-                raise ValueError(
-                    "Subtracted reference must have matching geometry and sampling."
-                )
+            self.check_reference(reference=subtract)
             # Subtract fields before forming power to isolate reflected waves.
             data = data - subtract.data
         frequency, amplitude = fourier(data, self.time_stamp, window)

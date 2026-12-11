@@ -43,6 +43,11 @@ downstream of the structure, outside sources and absorbing layers:
    :start-after: # Measure the circle
    :end-before: # %%
 
+.. literalinclude:: ../examples/scattering/reference_flux.py
+   :language: python
+   :start-after: # Run the sample
+   :end-before: # %%
+
 See the :doc:`reference powers and normalized spectra <gallery/scattering/reference_flux>`
 for the resulting plots and downloadable script.
 
@@ -72,3 +77,15 @@ vertical lines, ``Hx`` for horizontal lines). Flux spectra report W/m per unit
 out-of-plane length when source amplitudes represent V/m. They are Fourier-bin
 powers, not a power spectral density; pulse spectra are most useful normalized
 to a matching reference run.
+
+Scattered power through a closed box
+------------------------------------
+
+Use ``add_flux_box(lower=..., upper=...)`` before the reference run. Place the
+scatterer inside the box and keep all sources and absorbing layers outside.
+The four lines use outward normals. The ``broadband`` method subtracts the
+reference fields on each edge before integrating the scattered flux and
+divides the sum by the upstream reference power. The returned
+``spectrum.scattering`` is a dimensionless ratio for that illumination and
+aperture. It includes backscatter, so adding it to reflection and transmission
+would double count power. Omitting the box leaves this value as ``None``.

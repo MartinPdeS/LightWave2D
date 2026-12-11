@@ -7,7 +7,7 @@ import numpy as np
 from LightWave2D import visualization
 from LightWave2D.field_maps import FieldMap
 from LightWave2D.guided_modes import GuidedMode
-from LightWave2D.monitors import FieldSpectrum, FluxRecord, fourier
+from LightWave2D.monitors import FieldSpectrum, FluxRecord, FluxSpectrum, fourier
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -41,6 +41,31 @@ class DetectorTrace:
         """
         frequency, amplitude = fourier(self.ez, self.time, window)
         return FieldSpectrum(frequency, amplitude)
+
+
+@dataclass(frozen=True, kw_only=True)
+class BroadbandSpectrum:
+    """Reference-normalized measurements on a common Fourier grid.
+
+    Attributes
+    ----------
+    frequency : numpy.ndarray
+        One-sided frequency bins in Hz, shape (bins,).
+    reflection, transmission : numpy.ndarray
+        Dimensionless upstream and downstream aperture ratios, shape (bins,).
+    scattering : numpy.ndarray or None
+        Outward scattered power divided by upstream incident power, shape
+        (bins,). Only available with a flux box. Weak bins are NaN.
+    incident, baseline : FluxSpectrum
+        Reference powers at the upstream and downstream lines, respectively.
+    """
+
+    frequency: np.ndarray
+    reflection: np.ndarray
+    transmission: np.ndarray
+    scattering: np.ndarray | None
+    incident: FluxSpectrum
+    baseline: FluxSpectrum
 
 
 @dataclass(frozen=True)
@@ -159,6 +184,87 @@ class SimulationResult:
                 "This flux monitor was not recorded in this result."
             ) from None
         return self.flux[index]
+
+    def broadband(
+        self, *, reference, upstream, downstream, box=None, cutoff=1e-6, window="boxcar"
+    ) -> BroadbandSpectrum:
+        """Measure reflected, transmitted and scattered pulse power.
+
+        Parameters
+        ----------
+        reference : SimulationResult
+            Same source, grid, monitors and duration without the scatterer.
+        upstream, downstream : FluxMonitor
+            Distinct parallel lines oriented along incident propagation.
+        box : tuple of FluxMonitor, optional
+            Outward contour returned by add_flux_box before both runs.
+        cutoff : float
+            Mask bins at or below this fraction of peak reference power.
+        window : {"boxcar", "hann"}
+            Use boxcar when both pulses fit inside the recording.
+
+        Returns
+        -------
+        BroadbandSpectrum
+            Dimensionless finite-aperture ratios. Scattering includes
+            backward power and can overlap with reflection.
+        """
+        if (
+            upstream is downstream
+            or upstream.axis != downstream.axis
+            or upstream.normal != downstream.normal
+        ):
+            raise ValueError("Use distinct parallel monitors with the same normal.")
+        if (
+            downstream.indexes[0, upstream.axis] - upstream.indexes[0, upstream.axis]
+        ) * upstream.normal <= 0:
+            raise ValueError(
+                "The upstream normal must point toward the downstream line."
+            )
+        incoming = reference.flux_record(upstream)
+        outgoing = reference.flux_record(downstream)
+        transmitted = self.flux_record(downstream)
+        transmitted.check_reference(reference=outgoing)
+        incident = incoming.spectrum(window=window)
+        baseline = outgoing.spectrum(window=window)
+        reflected = self.flux_record(upstream).spectrum(
+            window=window, subtract=incoming
+        )
+        scattering = None
+        if box is not None:
+            if len(box) != 4 or [(edge.axis, edge.normal) for edge in box] != [
+                (0, -1),
+                (0, 1),
+                (1, -1),
+                (1, 1),
+            ]:
+                raise ValueError("Expected the four outward edges from add_flux_box.")
+            left, right, bottom, top = box
+            for column, vertical in zip((0, -1), (left, right)):
+                for row, horizontal in zip((0, -1), (bottom, top)):
+                    if not np.array_equal(
+                        vertical.indexes[row, :2], horizontal.indexes[column, :2]
+                    ):
+                        raise ValueError("The flux box must form a closed contour.")
+            power = np.zeros_like(incident.power)
+            for edge in box:
+                scattered = self.flux_record(edge).spectrum(
+                    window=window, subtract=reference.flux_record(edge)
+                )
+                power += scattered.power
+            scattering = FluxSpectrum(incident.frequency, power).normalized(
+                incident, cutoff=cutoff
+            )
+        return BroadbandSpectrum(
+            frequency=incident.frequency,
+            reflection=-reflected.normalized(incident, cutoff=cutoff),
+            transmission=transmitted.spectrum(window=window).normalized(
+                baseline, cutoff=cutoff
+            ),
+            scattering=scattering,
+            incident=incident,
+            baseline=baseline,
+        )
 
     def detector_spectrum(self, detector=0, *, window="hann"):
         """Return Hz bins and complex field amplitudes for a detector or column."""

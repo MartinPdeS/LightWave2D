@@ -44,6 +44,7 @@ PYBIND11_MODULE(interface_simulator, m) {
                 Initialize an empty FDTDSimulator instance.
             )pbdoc"
         )
+        .def("_cpp_set_cpml", &FDTDSimulator::set_cpml, py::arg("thickness"), py::arg("speed"))
         .def("_cpp_set_monitors", &FDTDSimulator::set_monitors, py::arg("data"), py::arg("indexes"))
         .def("_cpp_set_sources",
             &FDTDSimulator::set_sources,

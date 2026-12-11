@@ -1,69 +1,63 @@
 """
-Waveguide
-=========
+Trace a guided mode along a dielectric strip
+============================================
 
-Observe guided propagation in one straight dielectric waveguide. The animation
-is the single result of this example.
+Launch the fundamental mode toward positive x and inspect the amplitude
+across the core at two distances. Normalize each transverse cut separately
+to compare shape even when the wave reaches one section later.
 """
 
-# %%
-# Importing the necessary packages
+import matplotlib.pyplot as plt
+import numpy as np
 from TypedUnit import ureg
-from LightWave2D import colormaps
-
-from LightWave2D.grid import Grid
+from LightWave2D import Material
 from LightWave2D.experiment import Experiment
+from LightWave2D.grid import Grid
 
-# %%
-# Define the simulation grid
-grid = Grid(
-    resolution=0.1 * ureg.micrometer,  # Grid resolution in meters
-    size_x=50 * ureg.micrometer,  # Grid size in the x direction in meters
-    size_y=15 * ureg.micrometer,  # Grid size in the y direction in meters
-    n_steps=100,  # Number of time steps for the simulation
-)
-
-# Initialize the experiment with the defined grid
+um = ureg.micrometer
+grid = Grid(resolution=0.05 * um, size_x=20 * um, size_y=8 * um)
 experiment = Experiment(grid=grid)
-
-# %%
-# Add a waveguide to the experiment
-scatterer = experiment.add_waveguide(
-    position_0=("0%", "50%"),  # Starting position of the waveguide
-    position_1=("100%", "50%"),  # Ending position of the waveguide
-    width=2 * ureg.micrometer,  # Width of the waveguide in meters
-    epsilon_r=2,  # Relative permittivity of the waveguide
+experiment.add_waveguide(
+    position_0=("left", "center"),
+    position_1=("right", "center"),
+    width=1 * um,
+    material=Material(refractive_index=1.6),
 )
-
-# Add a line source to the experiment
-source = experiment.add_line_source(
-    wavelength=1550 * ureg.nanometer,  # Wavelength of the source in meters
-    position_0=("20%", "45%"),  # Starting position of the source
-    position_1=("20%", "55%"),  # Ending position of the source
-    amplitude=10,  # Amplitude of the source
+experiment.add_cpml(thickness=16)
+source = experiment.add_guided_mode_source(
+    position_0=(3 * um, 1 * um),
+    position_1=(3 * um, 7 * um),
+    wavelength=1.55 * um,
+    mode_index=0,
+    direction=1,
 )
-
-# %%
-# Add a perfectly matched layer (PML) to absorb boundary reflections
-experiment.add_pml(
-    order=1,  # Order of the PML polynomial profile
-    width="10%",  # Width of the PML region as a percentage of grid size
-    sigma_max=5000 * (ureg.siemens / ureg.meter),  # Maximum conductivity for the PML
+monitor = experiment.add_field_monitor(
+    position_0=(4 * um, 1 * um), position_1=(18 * um, 7 * um), wavelengths=1.55 * um
 )
+result = experiment.run(duration=135 * ureg.femtosecond, store_fields=False)
+field = result.field_map(monitor)
+print(f"Effective index {result.guided_mode(source).effective_index:.4f}")
 
 # %%
-experiment.plot()
+# The field extends into the vacuum cladding. Look for one maximum near
+# y = 4 µm and decaying tails on both sides of the shaded core.
+figure, (image, cuts) = plt.subplots(1, 2, figsize=(9, 3.6), layout="constrained")
+field.plot(wavelength=1.55 * um, ax=image)
+cuts.axvspan(3.5, 4.5, color="0.9", label="Core")
+for position, style in [(7, "-"), (14, "--")]:
+    column = np.argmin(abs(field.x - position * um))
+    profile = abs(field.ez[0, column])
+    image.axvline(position, color="white", linestyle=style)
+    cuts.plot(
+        field.y.to("µm").magnitude,
+        profile / profile.max(),
+        style,
+        label=f"x = {position} µm",
+    )
+cuts.set(xlabel="y (µm)", ylabel="Amplitude / local peak", title="Transverse profiles")
+cuts.legend()
+plt.show()
 
 # %%
-# Run the FDTD simulation
-experiment.run()
-
-# %%
-# Animate guided propagation.
-animation = experiment.render_propagation(
-    skip_frame=5,  # Number of frames to skip in the animation
-    colormap=colormaps.polytechnique_blue_black_red,  # Colormap for the animation
-    enhance_contrast=4,  # Enhance contrast for better visualization
-    save_as="./waveguide.gif",  # Save the animation as a GIF file
-    fps=30,
-)
+# Independent normalization removes information about propagation loss.
+# For signed power in both directions, continue to :doc:`guided_mode_power`.

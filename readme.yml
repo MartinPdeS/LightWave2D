@@ -1,7 +1,7 @@
 introduction: |-
   Set the grid, material boundaries, source, and absorbing layers to model propagation
-  of an electromagnetic pulse in two dimensions. The circular-scatterer example shows
-  the incident and scattered waves evolving together.
+  of an electromagnetic wave in two dimensions. The circular-scatterer example shows
+  how the wavefront changes as it crosses a dielectric inclusion.
 
   See the `usage guide <https://github.com/MartinPdeS/LightWave2D/blob/HEAD/USAGE.rst>`__ for further examples and implementation details.
 logo: docs/source/_static/logo-readme.png

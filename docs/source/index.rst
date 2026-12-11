@@ -36,6 +36,8 @@ field map and a time trace.
      - :doc:`guided_propagation` connects the mode profile, source power and wavelength-resolved field.
    * - Finding a runnable experiment
      - :doc:`gallery` groups scripts and notebooks by the question they answer.
+   * - Checking numerical accuracy
+     - :doc:`Validation benchmarks <gallery/validation/index>` compare interface reflections and boundary echoes with known targets.
    * - Looking up a parameter or return value
      - :doc:`code` lists the public classes and factory methods.
    * - Understanding a result that looks wrong

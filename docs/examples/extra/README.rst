@@ -3,7 +3,7 @@
 Optical components
 ------------------
 
-Use :doc:`lens` to follow a wavefront across a convex lens and
-:doc:`waveguide` to explore a straight dielectric guide.
-:doc:`guided_mode_power` compares two incident modes at the same requested
-power. :doc:`resonator` shows where the guided field couples to a nearby ring.
+:doc:`lens` shows how a curved dielectric changes an incident wavefront.
+:doc:`waveguide` compares the shape of a guided mode at two distances.
+Use :doc:`guided_mode_power` for absolute power and direction, then
+:doc:`resonator` to see the field coupled into a ring.

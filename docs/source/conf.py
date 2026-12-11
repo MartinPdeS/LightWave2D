@@ -1,5 +1,6 @@
 """LightWave2D documentation configuration."""
 
+import runpy
 import sys
 from pathlib import Path
 from matplotlib import rcParams
@@ -28,7 +29,7 @@ def reset_mpl(gallery_conf, fname):
     rcParams["font.serif"] = ["DejaVu Serif"]
 
 
-examples_files = ["scattering", "detector", "extra"]
+examples_files = ["detector", "scattering", "extra", "validation"]
 
 globals().update(
     configure(
@@ -51,3 +52,18 @@ globals().update(
 )
 
 html_theme_options["logo"]["image_dark"] = "_static/logo-dark.png"
+
+
+def render_validation(app, docname, source):
+    """Fill the validation page from the installed solver during the Sphinx build."""
+    if docname == "validation":
+        script = ROOT / "tools/validation_report.py"
+        app.env.note_dependency(str(script))
+        app.env.note_dependency(str(ROOT / "tests/physics/test_physics_accuracy.py"))
+        table = runpy.run_path(str(script))["validation_table"]()
+        source[0] = source[0].replace(".. numerical-results", table)
+
+
+def setup(app):
+    """Register the Sphinx source callback for release validation."""
+    app.connect("source-read", render_validation)
