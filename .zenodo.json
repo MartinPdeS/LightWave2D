@@ -9,7 +9,7 @@
   "license": "MIT",
   "upload_type": "software",
   "access_right": "open",
-  "version": "0.11.7",
+  "version": "0.11.8",
   "keywords": [
     "finite-difference time-domain",
     "light propagation",
@@ -17,5 +17,5 @@
     "electromagnetics",
     "simulation"
   ],
-  "publication_date": "2026-12-10"
+  "publication_date": "2026-12-11"
 }
