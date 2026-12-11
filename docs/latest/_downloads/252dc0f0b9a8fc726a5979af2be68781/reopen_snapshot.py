@@ -28,6 +28,7 @@ experiment.add_point_pulse(
 probe = experiment.add_point_detector(position=("60%", "center"))
 experiment.add_pml(width="12%", sigma_max=5000 * ureg.siemens / ureg.meter)
 
+# %%
 experiment.plot()
 
 # %%

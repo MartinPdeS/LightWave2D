@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Measure a scatterer against an empty-domain reference &#8212; LightWave2D 0.11.5 documentation</title>
+    <title>Measure a scatterer against an empty-domain reference &#8212; LightWave2D 0.11.8 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=95318798" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=cb7b8a55" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
     <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=9b6bb9a3" />
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=7b49b116"></script>
+    <script src="../../_static/documentation_options.js?v=50cfaedc"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.8';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.5" />
+  <meta name="docsearch:version" content="0.11.8" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.11.5 documentation - Home"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.11.5 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.11.8 documentation - Home"/>
+    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.11.8 documentation - Home"/>
   
   
 </a></div>
@@ -563,6 +563,8 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
+  
+  
   <div class="sphx-glr-download-link-note admonition note">
 <p class="admonition-title">Note</p>
 <p><a class="reference internal" href="#sphx-glr-download-gallery-scattering-reference-flux-py"><span class="std std-ref">Go to the end</span></a>
@@ -607,9 +609,13 @@ the incident electric and magnetic fields before forming the reflected power.</p
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.add_circle" title="LightWave2D.experiment.Experiment.add_circle"><span class="n">experiment</span><span class="o">.</span><span class="n">add_circle</span></a><span class="p">(</span><span class="w">
 </span>    <span class="n">position</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">55</span><span class="s2">%</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">center</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">um</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><a class="sphx-glr-backref-module-LightWave2D sphx-glr-backref-type-py-class reference internal" href="../../code.html#LightWave2D.Material" title="LightWave2D.Material"><span class="n">Material</span></a><span class="p">(</span><span class="n">refractive_index</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.plot" title="LightWave2D.experiment.Experiment.plot"><span class="n">experiment</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.result.SimulationResult" title="LightWave2D.result.SimulationResult"><span class="n">sample</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.run" title="LightWave2D.experiment.Experiment.run"><span class="n">experiment</span><span class="o">.</span><span class="n">run</span></a><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">store_fields</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;LightWave2D.components.Circle object at 0x743442cbe5b0&gt;
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.plot" title="LightWave2D.experiment.Experiment.plot"><span class="n">experiment</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_reference_flux_001.png" srcset="../../_images/sphx_glr_reference_flux_001.png" alt="Simulation layout" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.result.SimulationResult" title="LightWave2D.result.SimulationResult"><span class="n">sample</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.run" title="LightWave2D.experiment.Experiment.run"><span class="n">experiment</span><span class="o">.</span><span class="n">run</span></a><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">,</span> <span class="n">store_fields</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-LightWave2D-monitors sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.monitors.FluxSpectrum" title="LightWave2D.monitors.FluxSpectrum"><span class="n">incident</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.result.SimulationResult.flux_record" title="LightWave2D.result.SimulationResult.flux_record"><span class="n">reference</span><span class="o">.</span><span class="n">flux_record</span></a><span class="p">(</span><a class="sphx-glr-backref-module-LightWave2D-monitors sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.monitors.FluxMonitor" title="LightWave2D.monitors.FluxMonitor"><span class="n">upstream</span></a><span class="p">)</span><span class="o">.</span><span class="n">spectrum</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">boxcar</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-LightWave2D-monitors sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.monitors.FluxSpectrum" title="LightWave2D.monitors.FluxSpectrum"><span class="n">reflected</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.result.SimulationResult.flux_record" title="LightWave2D.result.SimulationResult.flux_record"><span class="n">sample</span><span class="o">.</span><span class="n">flux_record</span></a><span class="p">(</span><a class="sphx-glr-backref-module-LightWave2D-monitors sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.monitors.FluxMonitor" title="LightWave2D.monitors.FluxMonitor"><span class="n">upstream</span></a><span class="p">)</span><span class="o">.</span><span class="n">spectrum</span><span class="p">(</span><span class="w">
 </span>    <span class="n">window</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">boxcar</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">subtract</span><span class="o">=</span><a class="sphx-glr-backref-module-LightWave2D-result sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.result.SimulationResult.flux_record" title="LightWave2D.result.SimulationResult.flux_record"><span class="n">reference</span><span class="o">.</span><span class="n">flux_record</span></a><span class="p">(</span><a class="sphx-glr-backref-module-LightWave2D-monitors sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.monitors.FluxMonitor" title="LightWave2D.monitors.FluxMonitor"><span class="n">upstream</span></a><span class="p">)</span><span class="w">
@@ -619,13 +625,14 @@ the incident electric and magnetic fields before forming the reflected power.</p
 </span><span class="n">reflection</span> <span class="o">=</span> <span class="o">-</span><a class="sphx-glr-backref-module-LightWave2D-monitors sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.monitors.FluxSpectrum.normalized" title="LightWave2D.monitors.FluxSpectrum.normalized"><span class="n">reflected</span><span class="o">.</span><span class="n">normalized</span></a><span class="p">(</span><a class="sphx-glr-backref-module-LightWave2D-monitors sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.monitors.FluxSpectrum" title="LightWave2D.monitors.FluxSpectrum"><span class="n">incident</span></a><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span><span class="w">
 </span><span class="n">transmission</span> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-monitors sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.monitors.FluxSpectrum.normalized" title="LightWave2D.monitors.FluxSpectrum.normalized"><span class="n">outgoing</span><span class="o">.</span><span class="n">normalized</span></a><span class="p">(</span><a class="sphx-glr-backref-module-LightWave2D-monitors sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.monitors.FluxSpectrum" title="LightWave2D.monitors.FluxSpectrum"><span class="n">baseline</span></a><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_reference_flux_001.png" srcset="../../_images/sphx_glr_reference_flux_001.png" alt="Simulation layout" class = "sphx-glr-single-img"/><p>Keep positive-frequency bins where both reference powers exceed 1% of their
+<p>Keep positive-frequency bins where both reference powers exceed 1% of their
 respective peak magnitudes. Show the reference spectra alongside the ratios
 so the reader can see which part of the incident band supports the comparison.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">frequency</span> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-monitors sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.monitors.FluxSpectrum" title="LightWave2D.monitors.FluxSpectrum"><span class="n">incident</span></a><span class="o">.</span><span class="n">frequency</span> <span class="o">/</span> <span class="mf">1e12</span><span class="w">
 </span><span class="n">band</span> <span class="o">=</span> <span class="p">(</span><span class="n">frequency</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">reflection</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">transmission</span><span class="p">)</span><span class="w">
 </span><span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">band</span><span class="p">)</span> <span class="o">&gt;</span><span class="o">=</span> <span class="mi">3</span><span class="w">
-</span><span class="n">figure</span><span class="p">,</span> <span class="p">(</span><span class="n">illumination</span><span class="p">,</span> <span class="n">ratios</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="p">(</span><span class="n">illumination</span><span class="p">,</span> <span class="n">ratios</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="w">
 </span>    <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span><span class="k">for</span> <a class="sphx-glr-backref-module-LightWave2D-monitors sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.monitors.FluxSpectrum" title="LightWave2D.monitors.FluxSpectrum"><span class="n">spectrum</span></a><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><a class="sphx-glr-backref-module-LightWave2D-monitors sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.monitors.FluxSpectrum" title="LightWave2D.monitors.FluxSpectrum"><span class="n">incident</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Upstream</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><a class="sphx-glr-backref-module-LightWave2D-monitors sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.monitors.FluxSpectrum" title="LightWave2D.monitors.FluxSpectrum"><span class="n">baseline</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Downstream</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
@@ -648,7 +655,7 @@ so the reader can see which part of the incident band supports the comparison.</
 <img src="../../_images/sphx_glr_reference_flux_002.png" srcset="../../_images/sphx_glr_reference_flux_002.png" alt="reference flux" class = "sphx-glr-single-img"/><p>The minus sign gives positive reflectance for a wave traveling toward
 negative x. The two finite lines collect only part of the scattered field,
 and each ratio uses its own reference aperture. Their sum need not be one.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.646 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.981 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-scattering-reference-flux-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/d4a5f48249bcb8600317e9d1870f257f/reference_flux.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">reference_flux.ipynb</span></code></a></p>
@@ -661,6 +668,7 @@ and each ratio uses its own reference aperture. Their sum need not be one.</p>
 </div>
 </div>
 </section>
+
 
 
                 </article>

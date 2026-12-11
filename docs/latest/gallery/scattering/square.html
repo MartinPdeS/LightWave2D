@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Square Scatterer &#8212; LightWave2D 0.11.5 documentation</title>
+    <title>Square Scatterer &#8212; LightWave2D 0.11.8 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=95318798" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=cb7b8a55" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
     <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=9b6bb9a3" />
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=7b49b116"></script>
+    <script src="../../_static/documentation_options.js?v=50cfaedc"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/LightWave2D/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.11.8';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.11.5" />
+  <meta name="docsearch:version" content="0.11.8" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -163,8 +163,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.11.5 documentation - Home"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.11.5 documentation - Home"/>
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="LightWave2D 0.11.8 documentation - Home"/>
+    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="LightWave2D 0.11.8 documentation - Home"/>
   
   
 </a></div>
@@ -563,6 +563,8 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
+  
+  
   <div class="sphx-glr-download-link-note admonition note">
 <p class="admonition-title">Note</p>
 <p><a class="reference internal" href="#sphx-glr-download-gallery-scattering-square-py"><span class="std std-ref">Go to the end</span></a>
@@ -573,7 +575,7 @@ to download the full example code.</p>
 <p>Observe the field scattered by one square dielectric inclusion. The animation is
 the sole result; detector traces are covered in the Measurements section.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">TypedUnit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">MPSPlots</span><span class="nn">.</span><span class="nn">colormaps</span><span class="w"> </span><span class="kn">import</span> <span class="n">polytechnique</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D</span><span class="w"> </span><span class="kn">import</span> <span class="n">colormaps</span><span class="w">
 </span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D</span><span class="nn">.</span><a class="sphx-glr-backref-module-LightWave2D-grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><span class="nn">grid</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-LightWave2D-grid sphx-glr-backref-type-py-class reference internal" href="../../code.html#LightWave2D.grid.Grid" title="LightWave2D.grid.Grid"><span class="n">Grid</span></a><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">LightWave2D</span><span class="nn">.</span><a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#LightWave2D.experiment.Experiment" title="LightWave2D.experiment.Experiment"><span class="nn">experiment</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-class reference internal" href="../../code.html#LightWave2D.experiment.Experiment" title="LightWave2D.experiment.Experiment"><span class="n">Experiment</span></a><span class="w">
@@ -605,12 +607,15 @@ the sole result; detector traces are covered in the Measurements section.</p>
 </span>    <span class="n">width</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">10</span><span class="s2">%</span><span class="s2">&quot;</span><span class="p">,</span>  <span class="c1"># Width of the PML region as a percentage of grid size</span><span class="w">
 </span>    <span class="n">sigma_max</span><span class="o">=</span><span class="mi">5000</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">siemens</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>  <span class="c1"># Maximum conductivity for the PML</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.plot" title="LightWave2D.experiment.Experiment.plot"><span class="n">experiment</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.run" title="LightWave2D.experiment.Experiment.run"><span class="n">experiment</span><span class="o">.</span><span class="n">run</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_square_001.png" srcset="../../_images/sphx_glr_square_001.png" alt="Simulation layout" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>SimulationResult(Ez_t=array([[[ 0.        ,  0.        ,  0.        , ...,  0.        ,
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;LightWave2D.pml.PML object at 0x7434404137b0&gt;
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.plot" title="LightWave2D.experiment.Experiment.plot"><span class="n">experiment</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_square_001.png" srcset="../../_images/sphx_glr_square_001.png" alt="Simulation layout" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.run" title="LightWave2D.experiment.Experiment.run"><span class="n">experiment</span><span class="o">.</span><span class="n">run</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>SimulationResult(Ez_t=array([[[ 0.        ,  0.        ,  0.        , ...,  0.        ,
           0.        ,  0.        ],
         [ 0.        ,  0.        ,  0.        , ...,  0.        ,
           0.        ,  0.        ],
@@ -851,7 +856,7 @@ the sole result; detector traces are covered in the Measurements section.</p>
  11.2 11.3 11.4 11.5 11.6 11.7 11.8 11.9 12.  12.1 12.2 12.3 12.4 12.5
  12.6 12.7 12.8 12.9 13.  13.1 13.2 13.3 13.4 13.5 13.6 13.7 13.8 13.9
  14.  14.1 14.2 14.3 14.4 14.5 14.6 14.7 14.8 14.9 15.  15.1 15.2 15.3
- 15.4 15.5 15.6 15.7 15.8 15.9], 'micrometer')&gt;), components=(&lt;LightWave2D.components.Square object at 0x7ff17f4d4b30&gt;,), sources=(&lt;LightWave2D.source.LineWaveSource object at 0x7ff17f4d6770&gt;,), detectors=(), detector_time_stamp=&lt;Quantity([0.00000000e+00 2.35865434e-16 4.71730867e-16 7.07596301e-16
+ 15.4 15.5 15.6 15.7 15.8 15.9], 'micrometer')&gt;), components=(&lt;LightWave2D.components.Square object at 0x743440413630&gt;,), sources=(&lt;LightWave2D.source.LineWaveSource object at 0x743440407330&gt;,), detectors=(), detector_time_stamp=&lt;Quantity([0.00000000e+00 2.35865434e-16 4.71730867e-16 7.07596301e-16
  9.43461735e-16 1.17932717e-15 1.41519260e-15 1.65105804e-15
  1.88692347e-15 2.12278890e-15 2.35865434e-15 2.59451977e-15
  2.83038520e-15 3.06625064e-15 3.30211607e-15 3.53798151e-15
@@ -981,13 +986,13 @@ the sole result; detector traces are covered in the Measurements section.</p>
 <p>Animate square-scatterer propagation.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">animation</span> <span class="o">=</span> <a class="sphx-glr-backref-module-LightWave2D-experiment sphx-glr-backref-type-py-method reference internal" href="../../code.html#LightWave2D.experiment.Experiment.render_propagation" title="LightWave2D.experiment.Experiment.render_propagation"><span class="n">experiment</span><span class="o">.</span><span class="n">render_propagation</span></a><span class="p">(</span><span class="w">
 </span>    <span class="n">skip_frame</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>  <span class="c1"># Number of frames to skip in the animation</span><span class="w">
-</span>    <span class="n">colormap</span><span class="o">=</span><span class="n">polytechnique</span><span class="o">.</span><span class="n">red_black_blue</span><span class="p">,</span>  <span class="c1"># Colormap for the animation</span><span class="w">
+</span>    <span class="n">colormap</span><span class="o">=</span><span class="n">colormaps</span><span class="o">.</span><span class="n">polytechnique_blue_black_red</span><span class="p">,</span>  <span class="c1"># Colormap for the animation</span><span class="w">
 </span>    <span class="n">enhance_contrast</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>  <span class="c1"># Enhance contrast for better visualization</span><span class="w">
 </span>    <span class="n">save_as</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">./square_scatterer.gif</span><span class="s2">&quot;</span><span class="p">,</span>  <span class="c1"># Save the animation as a GIF file</span><span class="w">
 </span>    <span class="n">fps</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_square_002.png" srcset="../../_images/sphx_glr_square_002.png" alt="square" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 32.273 seconds)</p>
+<img src="../../_images/sphx_glr_square_002.png" srcset="../../_images/sphx_glr_square_002.png" alt="square" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 16.629 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-scattering-square-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/2a72475ee5541660d3e65a4289197731/square.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">square.ipynb</span></code></a></p>
@@ -1000,6 +1005,7 @@ the sole result; detector traces are covered in the Measurements section.</p>
 </div>
 </div>
 </section>
+
 
 
                 </article>

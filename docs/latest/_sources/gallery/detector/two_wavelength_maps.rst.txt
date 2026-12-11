@@ -56,7 +56,7 @@ amplitude and phase independently.
  .. code-block:: none
 
 
-    <LightWave2D.pml.PML object at 0x7ff17d6f2d30>
+    <LightWave2D.pml.PML object at 0x74343e677e30>
 
 
 
@@ -65,7 +65,7 @@ amplitude and phase independently.
 Include the emitters and a downstream observation point. Field maps use
 every solver step even when storage of time-domain field frames is disabled.
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-40
+.. GENERATED FROM PYTHON SOURCE LINES 30-35
 
 .. code-block:: Python
 
@@ -73,11 +73,19 @@ every solver step even when storage of time-domain field frames is disabled.
         wavelengths=wavelengths, position_0=("20%", "20%"), position_1=("80%", "80%")
     )
     probe = experiment.add_point_detector(position=("55%", "center"))
-    experiment.plot()
 
-    result = experiment.run(duration=150 * ureg.femtosecond, store_fields=False)
-    field = result.field_map(monitor)
-    assert result.Ez_t is None
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 36-38
+
+.. code-block:: Python
+
+    experiment.plot()
 
 
 
@@ -91,13 +99,28 @@ every solver step even when storage of time-domain field frames is disabled.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-44
+.. GENERATED FROM PYTHON SOURCE LINES 39-43
+
+.. code-block:: Python
+
+    result = experiment.run(duration=150 * ureg.femtosecond, store_fields=False)
+    field = result.field_map(monitor)
+    assert result.Ez_t is None
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 44-47
 
 The amplitude is largest near the emitter at the selected wavelength.
 Wrapped phase shows the advancing wavefronts. Phase in weak-field regions
 is sensitive to small perturbations.
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-50
+.. GENERATED FROM PYTHON SOURCE LINES 47-53
 
 .. code-block:: Python
 
@@ -119,13 +142,13 @@ is sensitive to small perturbations.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 51-54
+.. GENERATED FROM PYTHON SOURCE LINES 54-57
 
 At the probe cell, project the signed trace using the same finite observation
 window. Keeping the complex values checks the Fourier sign as well as the
 magnitude. The time vector is in seconds and the frequency is in Hz.
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-63
+.. GENERATED FROM PYTHON SOURCE LINES 57-66
 
 .. code-block:: Python
 
@@ -155,7 +178,7 @@ magnitude. The time vector is in seconds and the frequency is in Hz.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.909 seconds)
+   **Total running time of the script:** (0 minutes 0.503 seconds)
 
 
 .. _sphx_glr_download_gallery_detector_two_wavelength_maps.py:

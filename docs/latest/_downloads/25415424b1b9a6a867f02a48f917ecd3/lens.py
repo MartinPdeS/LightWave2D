@@ -30,6 +30,7 @@ experiment.add_line_source(
 )
 experiment.add_pml(width="10%", sigma_max=5000 * ureg.siemens / ureg.meter)
 
+# %%
 experiment.plot()
 
 # %%
@@ -37,6 +38,8 @@ experiment.plot()
 # after it has crossed the lens. This is the instantaneous electric field;
 # positive and negative lobes alternate as the optical phase evolves.
 result = experiment.run(duration=100 * ureg.femtosecond, field_every=10)
+
+# %%
 result.plot_frame(time=85 * ureg.femtosecond)
 
 # %%

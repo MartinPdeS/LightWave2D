@@ -31,6 +31,7 @@ experiment.add_line_source(
 detector = experiment.add_point_detector(position=("75%", "center"))
 experiment.add_pml(width="15%", order=3)
 
+# %%
 experiment.plot()
 
 # %%
@@ -39,6 +40,8 @@ experiment.plot()
 result = experiment.run(store_fields=False, detector_every=5)
 
 trace = result.trace(detector)
+
+# %%
 figure, axes = plt.subplots()
 axes.plot(trace.time.to("femtosecond").magnitude, trace.ez)
 axes.set(xlabel="Time (fs)", ylabel="Electric field (solver units)")

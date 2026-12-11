@@ -33,7 +33,7 @@ Importing the necessary packages
 .. code-block:: Python
 
     from TypedUnit import ureg
-    from MPSPlots import colormaps
+    from LightWave2D import colormaps
 
     from LightWave2D.grid import Grid
     from LightWave2D.experiment import Experiment
@@ -104,7 +104,7 @@ Add a waveguide to the experiment
 
 Add a perfectly matched layer (PML) to absorb boundary reflections
 
-.. GENERATED FROM PYTHON SOURCE LINES 48-56
+.. GENERATED FROM PYTHON SOURCE LINES 48-54
 
 .. code-block:: Python
 
@@ -113,6 +113,23 @@ Add a perfectly matched layer (PML) to absorb boundary reflections
         width="10%",  # Width of the PML region as a percentage of grid size
         sigma_max=5000 * (ureg.siemens / ureg.meter),  # Maximum conductivity for the PML
     )
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <LightWave2D.pml.PML object at 0x74343e8c5e30>
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 55-57
+
+.. code-block:: Python
 
     experiment.plot()
 
@@ -128,11 +145,11 @@ Add a perfectly matched layer (PML) to absorb boundary reflections
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-58
+.. GENERATED FROM PYTHON SOURCE LINES 58-59
 
 Run the FDTD simulation
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-60
+.. GENERATED FROM PYTHON SOURCE LINES 59-61
 
 .. code-block:: Python
 
@@ -264,7 +281,7 @@ Run the FDTD simulation
       9.8  9.9 10.  10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 11.  11.1
      11.2 11.3 11.4 11.5 11.6 11.7 11.8 11.9 12.  12.1 12.2 12.3 12.4 12.5
      12.6 12.7 12.8 12.9 13.  13.1 13.2 13.3 13.4 13.5 13.6 13.7 13.8 13.9
-     14.  14.1 14.2 14.3 14.4 14.5 14.6 14.7 14.8 14.9], 'micrometer')>), components=(<LightWave2D.components.Waveguide object at 0x7ff168c3a470>,), sources=(<LightWave2D.source.LineWaveSource object at 0x7ff168c3ae70>,), detectors=(), detector_time_stamp=<Quantity([0.00000000e+00 2.35865434e-16 4.71730867e-16 7.07596301e-16
+     14.  14.1 14.2 14.3 14.4 14.5 14.6 14.7 14.8 14.9], 'micrometer')>), components=(<LightWave2D.components.Waveguide object at 0x74343e8c6af0>,), sources=(<LightWave2D.source.LineWaveSource object at 0x74343e8c4bb0>,), detectors=(), detector_time_stamp=<Quantity([0.00000000e+00 2.35865434e-16 4.71730867e-16 7.07596301e-16
      9.43461735e-16 1.17932717e-15 1.41519260e-15 1.65105804e-15
      1.88692347e-15 2.12278890e-15 2.35865434e-15 2.59451977e-15
      2.83038520e-15 3.06625064e-15 3.30211607e-15 3.53798151e-15
@@ -292,17 +309,17 @@ Run the FDTD simulation
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-62
+.. GENERATED FROM PYTHON SOURCE LINES 62-63
 
 Animate guided propagation.
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-69
+.. GENERATED FROM PYTHON SOURCE LINES 63-70
 
 .. code-block:: Python
 
     animation = experiment.render_propagation(
         skip_frame=5,  # Number of frames to skip in the animation
-        colormap=colormaps.polytechnique.red_black_blue,  # Colormap for the animation
+        colormap=colormaps.polytechnique_blue_black_red,  # Colormap for the animation
         enhance_contrast=4,  # Enhance contrast for better visualization
         save_as="./waveguide.gif",  # Save the animation as a GIF file
         fps=30,
@@ -322,7 +339,7 @@ Animate guided propagation.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.384 seconds)
+   **Total running time of the script:** (0 minutes 2.402 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_waveguide.py:

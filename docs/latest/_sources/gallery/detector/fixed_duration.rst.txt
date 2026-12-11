@@ -52,13 +52,25 @@ wave in vacuum needs about 10 fs to cross that gap. The source peaks at 4 fs,
 so look for the first positive peak near 14 fs. The plotted window ends before
 a reflection from the x boundaries can return to the probe.
 
-.. GENERATED FROM PYTHON SOURCE LINES 24-60
+.. GENERATED FROM PYTHON SOURCE LINES 24-28
 
 .. code-block:: Python
 
     um = ureg.micrometer
     fs = ureg.femtosecond
     duration = 19 * fs
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 29-62
+
+.. code-block:: Python
+
     figure, axes = plt.subplots(figsize=(6.6, 3.4), layout="constrained")
 
     for spacing in (0.2, 0.1, 0.05):
@@ -112,11 +124,11 @@ a reflection from the x boundaries can return to the probe.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-62
+.. GENERATED FROM PYTHON SOURCE LINES 63-64
 
 The comparisons above share this physical layout.
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-64
+.. GENERATED FROM PYTHON SOURCE LINES 64-66
 
 .. code-block:: Python
 
@@ -134,7 +146,7 @@ The comparisons above share this physical layout.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-70
+.. GENERATED FROM PYTHON SOURCE LINES 67-72
 
 The three traces have 42, 82 and 163 samples. Their first peaks arrive at
 14.15, 13.92 and 13.92 fs, respectively. The final timestamps can differ by
@@ -145,7 +157,7 @@ coordinate for interpolation if you need a pointwise difference.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.406 seconds)
+   **Total running time of the script:** (0 minutes 0.169 seconds)
 
 
 .. _sphx_glr_download_gallery_detector_fixed_duration.py:

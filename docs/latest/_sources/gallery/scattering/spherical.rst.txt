@@ -24,13 +24,13 @@ Circular Scatterer
 This example demonstrates the setup and execution of a circular scatterer experiment using LightWave2D.
 We will define the simulation grid, add a circular scatterer and a line source, apply a perfectly matched layer (PML), run the simulation, and visualize the results.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-48
+.. GENERATED FROM PYTHON SOURCE LINES 10-44
 
 .. code-block:: Python
 
     from LightWave2D.grid import Grid
     from LightWave2D.experiment import Experiment
-    from MPSPlots import colormaps
+    from LightWave2D import colormaps
     from TypedUnit import ureg
 
     grid = Grid(
@@ -62,9 +62,24 @@ We will define the simulation grid, add a circular scatterer and a line source, 
         sigma_max=5000 * (ureg.siemens / ureg.meter),  # Maximum conductivity for the PML
     )
 
-    experiment.plot()
 
-    result = experiment.run(field_every=5)
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <LightWave2D.pml.PML object at 0x7434409ac6b0>
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 45-47
+
+.. code-block:: Python
+
+    experiment.plot()
 
 
 
@@ -78,17 +93,30 @@ We will define the simulation grid, add a circular scatterer and a line source, 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-50
+.. GENERATED FROM PYTHON SOURCE LINES 48-50
+
+.. code-block:: Python
+
+    result = experiment.run(field_every=5)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 51-52
 
 Render an animation of the field propagation over time
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-57
+.. GENERATED FROM PYTHON SOURCE LINES 52-59
 
 .. code-block:: Python
 
     animation = result.render_propagation(
         skip_frame=1,  # Animate every stored field frame
-        colormap=colormaps.polytechnique.red_black_blue,  # Colormap for the animation
+        colormap=colormaps.polytechnique_blue_black_red,  # Colormap for the animation
         enhance_contrast=3,  # Enhance contrast for better visualization
         save_as="./circular_scatterer.gif",  # Save the animation as a GIF file
         fps=30,
@@ -108,7 +136,7 @@ Render an animation of the field propagation over time
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (2 minutes 49.093 seconds)
+   **Total running time of the script:** (2 minutes 14.136 seconds)
 
 
 .. _sphx_glr_download_gallery_scattering_spherical.py:

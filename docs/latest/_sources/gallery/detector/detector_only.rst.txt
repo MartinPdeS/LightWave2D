@@ -25,7 +25,7 @@ Record a point-detector trace without allocating the full electric-field time
 history. This is the preferred mode for transmission, reflection, and spectral
 measurements on large grids.
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-36
+.. GENERATED FROM PYTHON SOURCE LINES 11-34
 
 .. code-block:: Python
 
@@ -52,6 +52,23 @@ measurements on large grids.
     detector = experiment.add_point_detector(position=("75%", "center"))
     experiment.add_pml(width="15%", order=3)
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <LightWave2D.pml.PML object at 0x7434408e2f30>
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 35-37
+
+.. code-block:: Python
+
     experiment.plot()
 
 
@@ -66,18 +83,30 @@ measurements on large grids.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-39
+.. GENERATED FROM PYTHON SOURCE LINES 38-40
 
 Keep one sample every five solver steps. ``Ez_t`` remains ``None`` after this
 run, while the detector retains both the samples and their physical times.
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-46
+.. GENERATED FROM PYTHON SOURCE LINES 40-44
 
 .. code-block:: Python
 
     result = experiment.run(store_fields=False, detector_every=5)
 
     trace = result.trace(detector)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 45-49
+
+.. code-block:: Python
+
     figure, axes = plt.subplots()
     axes.plot(trace.time.to("femtosecond").magnitude, trace.ez)
     axes.set(xlabel="Time (fs)", ylabel="Electric field (solver units)")
@@ -97,7 +126,7 @@ run, while the detector retains both the samples and their physical times.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.343 seconds)
+   **Total running time of the script:** (0 minutes 0.110 seconds)
 
 
 .. _sphx_glr_download_gallery_detector_detector_only.py:

@@ -51,7 +51,7 @@ Use 40 solver samples per optical period so cycle averages need no
 interpolation. The launch is halfway along a long guide. The monitors are
 close to the launch and the run ends before a return from either end.
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-95
+.. GENERATED FROM PYTHON SOURCE LINES 23-31
 
 .. code-block:: Python
 
@@ -62,6 +62,18 @@ close to the launch and the run ends before a return from either end.
     wavelength = period * (299792458 * ureg.meter / ureg.second)
     power = 2 * ureg.watt / ureg.meter
     glass = Material(refractive_index=1.6)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 32-97
+
+.. code-block:: Python
+
     figure, (profiles, powers) = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
 
     for order in (0, 1):
@@ -148,11 +160,11 @@ close to the launch and the run ends before a return from either end.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 96-97
+.. GENERATED FROM PYTHON SOURCE LINES 98-99
 
 The comparisons above share this physical layout.
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-99
+.. GENERATED FROM PYTHON SOURCE LINES 99-101
 
 .. code-block:: Python
 
@@ -170,7 +182,7 @@ The comparisons above share this physical layout.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 100-106
+.. GENERATED FROM PYTHON SOURCE LINES 102-108
 
 Over the last five periods, the right monitor reads 1.9990 W/m for mode
 zero and 2.0007 W/m for mode one. The fundamental keeps one sign across
@@ -182,7 +194,7 @@ or verify boundary absorption before interpreting late arrivals.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.759 seconds)
+   **Total running time of the script:** (0 minutes 0.427 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_guided_mode_power.py:

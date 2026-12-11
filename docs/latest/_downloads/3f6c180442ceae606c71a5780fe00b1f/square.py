@@ -8,7 +8,7 @@ the sole result; detector traces are covered in the Measurements section.
 
 # %%
 from TypedUnit import ureg
-from MPSPlots.colormaps import polytechnique
+from LightWave2D import colormaps
 
 from LightWave2D.grid import Grid
 from LightWave2D.experiment import Experiment
@@ -41,15 +41,17 @@ experiment.add_pml(
     sigma_max=5000 * ureg.siemens / ureg.meter,  # Maximum conductivity for the PML
 )
 
+# %%
 experiment.plot()
 
+# %%
 experiment.run()
 
 # %%
 # Animate square-scatterer propagation.
 animation = experiment.render_propagation(
     skip_frame=5,  # Number of frames to skip in the animation
-    colormap=polytechnique.red_black_blue,  # Colormap for the animation
+    colormap=colormaps.polytechnique_blue_black_red,  # Colormap for the animation
     enhance_contrast=8,  # Enhance contrast for better visualization
     save_as="./square_scatterer.gif",  # Save the animation as a GIF file
     fps=30,

@@ -26,7 +26,7 @@ past its exit surface. The incident wavefront spans the lens aperture. The
 stored time window includes propagation from the source, through the glass
 and into the region where the transmitted wavefront narrows.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-35
+.. GENERATED FROM PYTHON SOURCE LINES 10-33
 
 .. code-block:: Python
 
@@ -53,6 +53,23 @@ and into the region where the transmitted wavefront narrows.
     )
     experiment.add_pml(width="10%", sigma_max=5000 * ureg.siemens / ureg.meter)
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <LightWave2D.pml.PML object at 0x74343e2d27b0>
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 34-36
+
+.. code-block:: Python
+
     experiment.plot()
 
 
@@ -67,17 +84,29 @@ and into the region where the transmitted wavefront narrows.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-39
+.. GENERATED FROM PYTHON SOURCE LINES 37-40
 
 A 100 fs exposure lets light travel about 30 µm in vacuum. Inspect the field
 after it has crossed the lens. This is the instantaneous electric field;
 positive and negative lobes alternate as the optical phase evolves.
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-42
+.. GENERATED FROM PYTHON SOURCE LINES 40-42
 
 .. code-block:: Python
 
     result = experiment.run(duration=100 * ureg.femtosecond, field_every=10)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 43-45
+
+.. code-block:: Python
+
     result.plot_frame(time=85 * ureg.femtosecond)
 
 
@@ -94,17 +123,17 @@ positive and negative lobes alternate as the optical phase evolves.
  .. code-block:: none
 
 
-    <Figure size 800x500 with 2 Axes>
+    <Figure size 640x480 with 2 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-46
+.. GENERATED FROM PYTHON SOURCE LINES 46-49
 
 Animate every recorded frame. To estimate a focal position quantitatively,
 sample a wavelength-resolved field along the optical axis and compare it
 with an empty-domain run at the same illumination.
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-49
+.. GENERATED FROM PYTHON SOURCE LINES 49-52
 
 .. code-block:: Python
 
@@ -126,7 +155,7 @@ with an empty-domain run at the same illumination.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 17.620 seconds)
+   **Total running time of the script:** (0 minutes 9.755 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_lens.py:

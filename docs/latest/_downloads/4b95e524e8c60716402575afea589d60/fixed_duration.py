@@ -24,6 +24,8 @@ from LightWave2D.grid import Grid
 um = ureg.micrometer
 fs = ureg.femtosecond
 duration = 19 * fs
+
+# %%
 figure, axes = plt.subplots(figsize=(6.6, 3.4), layout="constrained")
 
 for spacing in (0.2, 0.1, 0.05):

@@ -25,7 +25,7 @@ Suppose you want a frame near 25 fs after closing the original analysis
 session. Write every eighth field frame to disk, keep dense probe samples
 during the run, and check what survives when the field file is reopened.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-33
+.. GENERATED FROM PYTHON SOURCE LINES 9-31
 
 .. code-block:: Python
 
@@ -51,6 +51,23 @@ during the run, and check what survives when the field file is reopened.
     probe = experiment.add_point_detector(position=("60%", "center"))
     experiment.add_pml(width="12%", sigma_max=5000 * ureg.siemens / ureg.meter)
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <LightWave2D.pml.PML object at 0x74342f90c370>
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 32-34
+
+.. code-block:: Python
+
     experiment.plot()
 
 
@@ -65,13 +82,13 @@ during the run, and check what survives when the field file is reopened.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-37
+.. GENERATED FROM PYTHON SOURCE LINES 35-38
 
 A temporary directory makes the example repeatable. For a persistent run,
 supply a new path in your results directory and keep the metadata companion
 beside it. Save the detector trace separately if it is needed later.
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-57
+.. GENERATED FROM PYTHON SOURCE LINES 38-58
 
 .. code-block:: Python
 
@@ -114,7 +131,7 @@ beside it. Save the detector trace separately if it is needed later.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 58-64
+.. GENERATED FROM PYTHON SOURCE LINES 59-65
 
 The run keeps 171 probe samples and 22 frames. The closest frame to 25 fs
 is at 24.53 fs. The title uses the stored timestamp. Recording fewer frames
@@ -126,7 +143,7 @@ signals belong to the original run.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.474 seconds)
+   **Total running time of the script:** (0 minutes 0.174 seconds)
 
 
 .. _sphx_glr_download_gallery_detector_reopen_snapshot.py:

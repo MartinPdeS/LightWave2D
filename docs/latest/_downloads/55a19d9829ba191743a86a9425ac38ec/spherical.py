@@ -9,7 +9,7 @@ We will define the simulation grid, add a circular scatterer and a line source, 
 # %%
 from LightWave2D.grid import Grid
 from LightWave2D.experiment import Experiment
-from MPSPlots import colormaps
+from LightWave2D import colormaps
 from TypedUnit import ureg
 
 grid = Grid(
@@ -41,15 +41,17 @@ experiment.add_pml(
     sigma_max=5000 * (ureg.siemens / ureg.meter),  # Maximum conductivity for the PML
 )
 
+# %%
 experiment.plot()
 
+# %%
 result = experiment.run(field_every=5)
 
 # %%
 # Render an animation of the field propagation over time
 animation = result.render_propagation(
     skip_frame=1,  # Animate every stored field frame
-    colormap=colormaps.polytechnique.red_black_blue,  # Colormap for the animation
+    colormap=colormaps.polytechnique_blue_black_red,  # Colormap for the animation
     enhance_contrast=3,  # Enhance contrast for better visualization
     save_as="./circular_scatterer.gif",  # Save the animation as a GIF file
     fps=30,

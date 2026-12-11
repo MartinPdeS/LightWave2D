@@ -26,7 +26,7 @@ nearby ring. The coupling gap is measured between the material edges. A
 single illumination wavelength reveals whether the ring is excited; locating
 a resonance requires measuring its response across wavelength.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-48
+.. GENERATED FROM PYTHON SOURCE LINES 10-47
 
 .. code-block:: Python
 
@@ -66,6 +66,24 @@ a resonance requires measuring its response across wavelength.
         wavelength=1.55 * um,
         power=1 * ureg.watt / ureg.meter,
     )
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    GuidedModeSource(grid=<LightWave2D.grid.Grid object at 0x74343e733830>, position_0=(<Quantity(4, 'micrometer')>, <Quantity(1.5, 'micrometer')>), position_1=(<Quantity(4, 'micrometer')>, <Quantity(4.5, 'micrometer')>), wavelength=<Quantity(1.55, 'micrometer')>, mode_index=0, direction=1, power=<Quantity(1.0, 'watt / meter')>)
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 48-50
+
+.. code-block:: Python
+
     experiment.plot()
 
 
@@ -80,17 +98,29 @@ a resonance requires measuring its response across wavelength.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-52
+.. GENERATED FROM PYTHON SOURCE LINES 51-54
 
 The packet must reach the coupler and propagate around a circumference
 of about 20 µm. Keep sparse frames over 190 fs so the movie includes both
 the early bus field and later circulation.
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-55
+.. GENERATED FROM PYTHON SOURCE LINES 54-56
 
 .. code-block:: Python
 
     result = experiment.run(duration=190 * ureg.femtosecond, field_every=20)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 57-59
+
+.. code-block:: Python
+
     result.plot_frame(time=165 * ureg.femtosecond, quantity="abs_ez")
 
 
@@ -107,17 +137,17 @@ the early bus field and later circulation.
  .. code-block:: none
 
 
-    <Figure size 800x500 with 2 Axes>
+    <Figure size 640x480 with 2 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-59
+.. GENERATED FROM PYTHON SOURCE LINES 60-63
 
 Compare the early and late frames around the lower edge of the ring. When
 changing the gap, check the rasterized layout and repeat on a finer grid:
 here the nominal gap is only three cells wide.
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-62
+.. GENERATED FROM PYTHON SOURCE LINES 63-66
 
 .. code-block:: Python
 
@@ -139,7 +169,7 @@ here the nominal gap is only three cells wide.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 23.015 seconds)
+   **Total running time of the script:** (0 minutes 13.603 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_resonator.py:

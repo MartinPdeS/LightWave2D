@@ -43,8 +43,11 @@ reference = experiment.run(duration=duration, store_fields=False)
 experiment.add_circle(
     position=("55%", "center"), radius=1 * um, material=Material(refractive_index=2)
 )
+
+# %%
 experiment.plot()
 
+# %%
 sample = experiment.run(duration=duration, store_fields=False)
 incident = reference.flux_record(upstream).spectrum(window="boxcar")
 reflected = sample.flux_record(upstream).spectrum(
@@ -62,6 +65,8 @@ transmission = outgoing.normalized(baseline, cutoff=0.01)
 frequency = incident.frequency / 1e12
 band = (frequency > 0) & np.isfinite(reflection) & np.isfinite(transmission)
 assert np.count_nonzero(band) >= 3
+
+# %%
 figure, (illumination, ratios) = plt.subplots(
     2, 1, sharex=True, figsize=(7, 5), layout="constrained"
 )

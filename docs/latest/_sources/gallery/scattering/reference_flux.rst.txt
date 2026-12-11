@@ -73,14 +73,48 @@ Build the reference
 
 Measure the circle
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-58
+.. GENERATED FROM PYTHON SOURCE LINES 43-47
 
 .. code-block:: Python
 
     experiment.add_circle(
         position=("55%", "center"), radius=1 * um, material=Material(refractive_index=2)
     )
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <LightWave2D.components.Circle object at 0x743442cbe5b0>
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 48-50
+
+.. code-block:: Python
+
     experiment.plot()
+
+
+
+
+.. image-sg:: /gallery/scattering/images/sphx_glr_reference_flux_001.png
+   :alt: Simulation layout
+   :srcset: /gallery/scattering/images/sphx_glr_reference_flux_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 51-61
+
+.. code-block:: Python
 
     sample = experiment.run(duration=duration, store_fields=False)
     incident = reference.flux_record(upstream).spectrum(window="boxcar")
@@ -95,28 +129,35 @@ Measure the circle
 
 
 
-.. image-sg:: /gallery/scattering/images/sphx_glr_reference_flux_001.png
-   :alt: Simulation layout
-   :srcset: /gallery/scattering/images/sphx_glr_reference_flux_001.png
-   :class: sphx-glr-single-img
 
 
 
 
-
-.. GENERATED FROM PYTHON SOURCE LINES 59-62
+.. GENERATED FROM PYTHON SOURCE LINES 62-65
 
 Keep positive-frequency bins where both reference powers exceed 1% of their
 respective peak magnitudes. Show the reference spectra alongside the ratios
 so the reader can see which part of the incident band supports the comparison.
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-85
+.. GENERATED FROM PYTHON SOURCE LINES 65-69
 
 .. code-block:: Python
 
     frequency = incident.frequency / 1e12
     band = (frequency > 0) & np.isfinite(reflection) & np.isfinite(transmission)
     assert np.count_nonzero(band) >= 3
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 70-90
+
+.. code-block:: Python
+
     figure, (illumination, ratios) = plt.subplots(
         2, 1, sharex=True, figsize=(7, 5), layout="constrained"
     )
@@ -149,7 +190,7 @@ so the reader can see which part of the incident band supports the comparison.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 86-89
+.. GENERATED FROM PYTHON SOURCE LINES 91-94
 
 The minus sign gives positive reflectance for a wave traveling toward
 negative x. The two finite lines collect only part of the scattered field,
@@ -158,7 +199,7 @@ and each ratio uses its own reference aperture. Their sum need not be one.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.646 seconds)
+   **Total running time of the script:** (0 minutes 1.981 seconds)
 
 
 .. _sphx_glr_download_gallery_scattering_reference_flux.py:

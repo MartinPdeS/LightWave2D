@@ -48,6 +48,7 @@ experiment.add_pml(
     sigma_max=5000 * (ureg.siemens / ureg.meter),  # Maximum conductivity for the PML
 )
 
+# %%
 experiment.plot()
 
 # %%
@@ -57,6 +58,8 @@ result = experiment.run()
 # %%
 # Plot the recorded detector signal against physical time.
 trace = result.trace(detector)
+
+# %%
 figure, axes = plt.subplots()
 axes.plot(trace.time.to("femtosecond").magnitude, trace.ez)
 axes.set(xlabel="Time (fs)", ylabel="Electric field (solver units)")
