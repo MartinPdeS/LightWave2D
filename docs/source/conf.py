@@ -37,7 +37,7 @@ globals().update(
         package=package,
         version="auto",
         repository=repository,
-        logo="_static/logo.png",
+        logo="../images/logo-light.svg",
         favicon="_static/favicon.ico",
         gallery_default_thumb=str(ROOT / "docs/source/_static/icon.png"),
         prefer_installed_package=True,
@@ -51,7 +51,7 @@ globals().update(
     )
 )
 
-html_theme_options["logo"]["image_dark"] = "_static/logo-dark.png"
+html_theme_options["logo"]["image_dark"] = "../images/logo-dark.svg"
 
 
 def render_validation(app, docname, source):

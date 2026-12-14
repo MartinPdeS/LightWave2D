@@ -1,7 +1,11 @@
 LightWave2D
 ===========
 
-.. image:: https://raw.githubusercontent.com/MartinPdeS/LightWave2D/HEAD/docs/source/_static/logo-readme.png
+.. image:: https://raw.githubusercontent.com/MartinPdeS/LightWave2D/HEAD/docs/images/logo-light.svg#gh-light-mode-only
+   :alt: LightWave2D logo
+   :width: 100%
+
+.. image:: https://raw.githubusercontent.com/MartinPdeS/LightWave2D/HEAD/docs/images/logo-dark.svg#gh-dark-mode-only
    :alt: LightWave2D logo
    :width: 100%
 
