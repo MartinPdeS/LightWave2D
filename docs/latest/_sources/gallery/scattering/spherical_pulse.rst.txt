@@ -116,7 +116,7 @@ and magnetic fields on a closed contour as in :doc:`reference_flux`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.964 seconds)
+   **Total running time of the script:** (0 minutes 1.930 seconds)
 
 
 .. _sphx_glr_download_gallery_scattering_spherical_pulse.py:

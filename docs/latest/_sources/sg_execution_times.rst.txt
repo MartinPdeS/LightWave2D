@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:30.085** total execution time for 19 files **from all galleries**:
+**00:29.854** total execution time for 19 files **from all galleries**:
 
 .. container::
 
@@ -33,59 +33,59 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_extra_resonator.py` (``../examples/extra/resonator.py``)
-     - 00:07.193
+     - 00:07.187
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_lens.py` (``../examples/extra/lens.py``)
-     - 00:04.614
+     - 00:04.603
      - 0.0
    * - :ref:`sphx_glr_gallery_scattering_ellipse.py` (``../examples/scattering/ellipse.py``)
-     - 00:03.641
+     - 00:03.618
      - 0.0
    * - :ref:`sphx_glr_gallery_scattering_spherical.py` (``../examples/scattering/spherical.py``)
-     - 00:02.415
+     - 00:02.398
      - 0.0
    * - :ref:`sphx_glr_gallery_scattering_spherical_pulse.py` (``../examples/scattering/spherical_pulse.py``)
-     - 00:01.964
-     - 0.0
-   * - :ref:`sphx_glr_gallery_scattering_square.py` (``../examples/scattering/square.py``)
-     - 00:01.946
+     - 00:01.930
      - 0.0
    * - :ref:`sphx_glr_gallery_scattering_reference_flux.py` (``../examples/scattering/reference_flux.py``)
-     - 00:01.934
+     - 00:01.929
+     - 0.0
+   * - :ref:`sphx_glr_gallery_scattering_square.py` (``../examples/scattering/square.py``)
+     - 00:01.924
      - 0.0
    * - :ref:`sphx_glr_gallery_scattering_pulse_response.py` (``../examples/scattering/pulse_response.py``)
-     - 00:01.880
+     - 00:01.855
      - 0.0
    * - :ref:`sphx_glr_gallery_detector_first_measurement.py` (``../examples/detector/first_measurement.py``)
-     - 00:01.277
+     - 00:01.288
      - 0.0
    * - :ref:`sphx_glr_gallery_scattering_material_layout.py` (``../examples/scattering/material_layout.py``)
-     - 00:00.666
+     - 00:00.648
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_fresnel.py` (``../examples/validation/fresnel.py``)
-     - 00:00.563
+     - 00:00.596
      - 0.0
    * - :ref:`sphx_glr_gallery_detector_two_wavelength_maps.py` (``../examples/detector/two_wavelength_maps.py``)
-     - 00:00.435
+     - 00:00.426
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_guided_mode_power.py` (``../examples/extra/guided_mode_power.py``)
-     - 00:00.407
+     - 00:00.321
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_waveguide.py` (``../examples/extra/waveguide.py``)
-     - 00:00.317
+     - 00:00.314
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_boundary_echo.py` (``../examples/validation/boundary_echo.py``)
-     - 00:00.196
+     - 00:00.190
      - 0.0
    * - :ref:`sphx_glr_gallery_detector_detector_only.py` (``../examples/detector/detector_only.py``)
      - 00:00.183
      - 0.0
    * - :ref:`sphx_glr_gallery_detector_source_detector.py` (``../examples/detector/source_detector.py``)
-     - 00:00.172
+     - 00:00.166
      - 0.0
    * - :ref:`sphx_glr_gallery_detector_fixed_duration.py` (``../examples/detector/fixed_duration.py``)
-     - 00:00.146
+     - 00:00.142
      - 0.0
    * - :ref:`sphx_glr_gallery_detector_reopen_snapshot.py` (``../examples/detector/reopen_snapshot.py``)
-     - 00:00.136
+     - 00:00.134
      - 0.0

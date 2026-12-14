@@ -77,7 +77,7 @@ a resonance requires measuring its response across wavelength.
  .. code-block:: none
 
 
-    GuidedModeSource(grid=<LightWave2D.grid.Grid object at 0x7bd2e3c1e5f0>, position_0=(<Quantity(4, 'micrometer')>, <Quantity(1.5, 'micrometer')>), position_1=(<Quantity(4, 'micrometer')>, <Quantity(4.5, 'micrometer')>), wavelength=<Quantity(1.55, 'micrometer')>, mode_index=0, direction=1, power=<Quantity(1.0, 'watt / meter')>)
+    GuidedModeSource(grid=<LightWave2D.grid.Grid object at 0x718de8ef36f0>, position_0=(<Quantity(4, 'micrometer')>, <Quantity(1.5, 'micrometer')>), position_1=(<Quantity(4, 'micrometer')>, <Quantity(4.5, 'micrometer')>), wavelength=<Quantity(1.55, 'micrometer')>, mode_index=0, direction=1, power=<Quantity(1.0, 'watt / meter')>)
 
 
 
@@ -153,7 +153,7 @@ To animate the stored frames locally, run the following line. Set
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 7.193 seconds)
+   **Total running time of the script:** (0 minutes 7.187 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_resonator.py:

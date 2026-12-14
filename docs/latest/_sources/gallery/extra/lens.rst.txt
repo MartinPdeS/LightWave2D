@@ -130,7 +130,7 @@ To animate the stored frames locally, run the following line. Set
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.614 seconds)
+   **Total running time of the script:** (0 minutes 4.603 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_lens.py:

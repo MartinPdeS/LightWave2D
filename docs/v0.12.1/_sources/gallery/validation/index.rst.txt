@@ -1,0 +1,71 @@
+:orphan:
+
+.. _validation_index:
+
+Validation benchmarks
+---------------------
+
+Run :doc:`fresnel` to compare a signed field ratio with an analytical
+prediction. Run :doc:`boundary_echo` to measure a numerical artifact against
+a bare-wall control. Both scripts print a metric, plot the discrepancy and
+check a tolerance. See :doc:`/validation` for the native solver results.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An echo can look like a second scatterer. Leave the domain empty and send a pulse toward the left wall. Compare the bare wall with a 20-cell convolutional perfectly matched layer (CPML) using the same source, probe and time step.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_boundary_echo_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/boundary_echo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How much of a pulse returns from the boundary?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A pulse traveling from vacuum into glass returns with the opposite sign. Measure that sign and amplitude for five refractive indices, then repeat with half the cell spacing. This benchmark uses only the public Python API.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_fresnel_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/fresnel`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Does a dielectric interface reflect the predicted field?</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/validation/boundary_echo
+   /gallery/validation/fresnel
+

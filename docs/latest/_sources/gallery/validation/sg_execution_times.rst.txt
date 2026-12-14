@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.759** total execution time for 2 files **from gallery/validation**:
+**00:00.786** total execution time for 2 files **from gallery/validation**:
 
 .. container::
 
@@ -33,8 +33,8 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_validation_fresnel.py` (``fresnel.py``)
-     - 00:00.563
+     - 00:00.596
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_boundary_echo.py` (``boundary_echo.py``)
-     - 00:00.196
+     - 00:00.190
      - 0.0
